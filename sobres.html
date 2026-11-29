@@ -5884,7 +5884,7 @@ function bsobreTermica(row, sem){
   const com=num(row.comision),food=num(row.food),merch=num(row.merch),bono=num(row.bono),ahorro=Math.abs(num(row.ahorro||0));
   const entrena=num(row.extra||0);
   const foodEf=foodEfectivo(row);
-  const total=com+entrena-foodEf-merch-ahorro-desc;
+  const total=com+entrena+bono-foodEf-merch-ahorro-desc;   // igual que la tabla (calcT): el bono se suma
   const pagoLabel=d&&d.numPagos>1?` (P${d.pagoActual||1}/${d.numPagos})`:"";
   const resta=d?Math.max(0,d.total-desc*(d.pagoActual||1)):0;
   const DASH="------------------------------------";
@@ -5894,9 +5894,9 @@ function bsobreTermica(row, sem){
   const TKF="Arial,Helvetica,sans-serif";
   const rowS=`display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:400;line-height:1.5;color:#000;font-family:${TKF};font-variant-numeric:tabular-nums`;
   const subS=`display:flex;justify-content:space-between;font-size:10px;font-weight:400;line-height:1.4;color:#000;font-family:${TKF};font-variant-numeric:tabular-nums`;
-  if(bono>0&&food>0){
-    dc+=`<div style="${rowS}"><span>Bono Food</span><span>+${fmt(bono)}</span></div>`;
-    dc+=`<div style="${rowS}"><span>Food</span><span>-${fmt(food)}</span></div>`;
+  if(bono>0){
+    dc+=`<div style="${rowS}"><span>Bono</span><span>+${fmt(bono)}</span></div>`;
+    if(food>0) dc+=`<div style="${subS}"><span>Food cubierto por el bono</span><span>${fmt(food)}</span></div>`;
   } else if(food>0&&foodEf<food){
     dc+=`<div style="${rowS}"><span>Food (cubre bono)</span><span>${fmt(food-foodEf)}</span></div>`;
     if(foodEf>0) dc+=`<div style="${rowS}"><span>Food</span><span>-${fmt(foodEf)}</span></div>`;
@@ -6098,14 +6098,13 @@ function bsobre(row,sem){
   const entrena=num(row.extra||0);
   const bruto=com;
   const foodEf=foodEfectivo(row);
-  const total=com+entrena-foodEf-merch-ahorro-desc;
+  const total=com+entrena+bono-foodEf-merch-ahorro-desc;   // igual que la tabla (calcT): el bono se suma
   const pagoLabel=d&&d.numPagos>1?` (Pago ${d.pagoActual||1} de ${d.numPagos})`:"";
   const resta=d?Math.max(0,d.total-desc*(d.pagoActual||1)):0;
   let dc="";
-  if(bono>0&&food>0){
-    dc+=`<div class="sr" style="color:#888;font-style:italic"><span class="sl2" style="font-size:9px">— solo informativo —</span></div>`;
-    dc+=`<div class="sr" style="color:#38a169"><span class="sl2">Bono Food</span><span class="sv">+${fmt(bono)}</span></div>`;
-    dc+=`<div class="sr"><span class="sl2">Food</span><span class="sv">-${fmt(food)}</span></div>`;
+  if(bono>0){
+    dc+=`<div class="sr" style="color:#38a169"><span class="sl2">Bono</span><span class="sv">+${fmt(bono)}</span></div>`;
+    if(food>0) dc+=`<div class="sr ssm" style="color:#38a169"><span>Food cubierto por el bono</span><span>${fmt(food)}</span></div>`;
   } else if(food>0&&foodEf<food){
     dc+=`<div class="sr ssm" style="color:#38a169"><span>Food cubierto por bono</span><span>${fmt(food-foodEf)}</span></div>`;
     if(foodEf>0) dc+=`<div class="sr"><span class="sl2">Food</span><span class="sv">-${fmt(foodEf)}</span></div>`;
