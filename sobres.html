@@ -4767,7 +4767,7 @@ function renderT(){
   poblarDatosSemSel();
   const datosSemSel=document.getElementById("datos-sem-sel")?.value||"";
   document.querySelectorAll(".ph-toolbar .bg button").forEach(b=>{ b.style.opacity=datosSemSel?"0.4":""; b.style.pointerEvents=datosSemSel?"none":""; });
-  if(datosSemSel){ renderTHistorico(datosSemSel, tb); return; }
+  if(datosSemSel){ renderTHistorico(datosSemSel, tb); try{renderResumen();renderResumenEfectivoNomina();}catch(e){console.warn(e);} return; }
   let vis=0;
 
   // Detectar lavadores en dos sucursales
@@ -5135,23 +5135,36 @@ function utg(){
 }
 
 // ── RESUMEN: Efectivo de la semana (Flujo) vs Total a pagar (Nómina) ────────
+// Semana vista en Comisiones: si eliges una semana del historial, las tarjetas usan
+// lo guardado de esa semana (no la captura actual ni las deudas de hoy)
+function datosHistSel(){
+  const s=document.getElementById("datos-sem-sel")?.value||"";
+  if(!s) return null;
+  const h=(historial&&historial.length?historial:ld("pc4_hist",[])).find(w=>String(w.semana||w.sem)===s);
+  return h?{sem:s,rows:(h.rows||[]).filter(r=>r&&r.nombre)}:{sem:s,rows:[]};
+}
 function renderResumenEfectivoNomina(){
   const box=document.getElementById("resumen-efec-nom");
   if(!box)return;
+  const _hs=datosHistSel();
   // El efectivo de la semana que se está pagando en Datos viene del HISTORIAL
   // de Flujo (la semana ya cerrada), no de la vista "actual" de Flujo — esa
   // vista actual corresponde a la semana siguiente, que apenas está en curso.
-  const semActiva=document.getElementById("sem")?.value||"";
+  const semActiva=_hs?_hs.sem:(document.getElementById("sem")?.value||"");
   const histFlujo=(typeof flujoHist!=="undefined"?flujoHist:[]);
   const entradaHist=histFlujo.find(h=>String(h.semana).trim()===semActiva.trim());
   let efectivo;
   if(entradaHist){
     efectivo=(entradaHist.dias||[]).reduce((s,d)=>s+montoRef(d)-(d.ref?.gasto||0)+montoAla(d)-(d.ala?.gasto||0),0);
+  } else if(_hs){
+    efectivo=0;   // esa semana no tiene Flujo guardado
   } else {
     // Fallback: si no hay entrada archivada para esta semana, usar la vista actual de Flujo
     efectivo=(typeof flujoDias!=="undefined"?flujoDias:[]).reduce((s,d)=>s+montoRef(d)-(d.ref.gasto||0)+montoAla(d)-(d.ala.gasto||0),0);
   }
-  const nomina=rows.filter(r=>rowVisible(r)&&!esCoordLavador(r.nombre)).reduce((s,r)=>s+calcT(r,r.nombre),0); // coordinadores que lavan: se pagan en Sueldos
+  const nomina=_hs
+    ? _hs.rows.filter(r=>!esCoordLavador(r.nombre)).reduce((s,r)=>s+num(r.total),0)
+    : rows.filter(r=>rowVisible(r)&&!esCoordLavador(r.nombre)).reduce((s,r)=>s+calcT(r,r.nombre),0); // coordinadores que lavan: se pagan en Sueldos
   const dif=efectivo-nomina;
   const ok=dif>=0;
   box.innerHTML=`
@@ -5171,27 +5184,30 @@ function renderResumenEfectivoNomina(){
     </div>`;
 }
 function renderResumen(){
-  const vis=rows.filter(r=>rowVisible(r));
-  const tP=vis.reduce((s,r)=>s+calcT(r,r.nombre),0);
+  const _hs=datosHistSel();
+  const _tot=r=>_hs?num(r.total):calcT(r,r.nombre);
+  const vis=_hs?_hs.rows:rows.filter(r=>rowVisible(r));
+  const tP=vis.reduce((s,r)=>s+_tot(r),0);
   const tC=vis.reduce((s,r)=>s+num(r.comision),0);
-  const tF=vis.reduce((s,r)=>s+foodEfectivo(r),0);
+  const tF=vis.reduce((s,r)=>s+(_hs?(num(r.bono)>0?0:num(r.food)):foodEfectivo(r)),0);
   const tM=vis.reduce((s,r)=>s+num(r.merch),0);
   const tB=vis.reduce((s,r)=>s+num(r.bono),0);
   const rowsRef=vis.filter(r=>r.sucursal==="PC Refugio");
   const rowsAla=vis.filter(r=>r.sucursal==="PC Álamos");
   const nR=rowsRef.length, nA=rowsAla.length;
-  const nD=vis.filter(r=>dActivas(r.nombre).length>0).length;
+  const nD=_hs?vis.filter(r=>num(r.deudaDesc)>0).length:vis.filter(r=>dActivas(r.nombre).length>0).length;
   const tAutos=vis.reduce((s,r)=>s+num(r.autos),0);
 
   // ── Flujo para calcular margen nómina/ingresos ──
-  const fd=flujoDias||[];
+  const _fh=_hs?(typeof flujoHist!=="undefined"?flujoHist:[]).find(h=>String(h.semana).trim()===_hs.sem):null;
+  const fd=_hs?((_fh&&_fh.dias)||[]):(flujoDias||[]);
   const CASH_SHARE_EST=0.525; // Efectivo ~= 52.5% del ingreso real; tarjeta ~47.5% (estimado)
   const totIngRefCash=fd.reduce((s,d)=>s+montoRef(d),0);
   const totIngAlaCash=fd.reduce((s,d)=>s+montoAla(d),0);
   const totIngRef=totIngRefCash/CASH_SHARE_EST;
   const totIngAla=totIngAlaCash/CASH_SHARE_EST;
-  const nomRef=rowsRef.reduce((s,r)=>s+calcT(r,r.nombre),0);
-  const nomAla=rowsAla.reduce((s,r)=>s+calcT(r,r.nombre),0);
+  const nomRef=rowsRef.reduce((s,r)=>s+_tot(r),0);
+  const nomAla=rowsAla.reduce((s,r)=>s+_tot(r),0);
   const margenRef=totIngRef>0?Math.round(nomRef/totIngRef*100):null;
   const margenAla=totIngAla>0?Math.round(nomAla/totIngAla*100):null;
   const margenColor=p=>p===null?"#999":p>45?"#c0392b":p>35?"#d4850a":"#27ae60";
@@ -5204,7 +5220,7 @@ function renderResumen(){
       <span style="font-size:14px">${medals[i]}</span>
       <span style="font-weight:600;color:#111;flex:1">${r.nombre}</span>
       <span style="color:#555">${num(r.autos)} autos</span>
-      <span style="color:#1c3a61;font-weight:700;margin-left:6px">${fmt(calcT(r,r.nombre))}</span>
+      <span style="color:#1c3a61;font-weight:700;margin-left:6px">${fmt(_tot(r))}</span>
     </div>`).join("");
 
   document.getElementById("resumen").innerHTML=`
