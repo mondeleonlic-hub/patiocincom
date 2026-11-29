@@ -12258,14 +12258,28 @@ function pf_load(){
   return pfData;
 }
 // Correcciones de Montse a la base de AppSheet (se aplican una sola vez)
-const PF_CORR_VER = 2;
+const PF_CORR_VER = 3;
 const PF_CORR = {'Valente':3795,'Jose Jr':2975,'Juan Lopez':1630,'Toño':4335,'Gio':2478,'Luis Ángel':652,'Pablo R':23};
 function pf_aplicarCorrecciones(){
   if(!pfData || (pfData.corrVer||0) >= PF_CORR_VER) return;
-  Object.entries(PF_CORR).forEach(([n,base])=>{
-    const k = Object.keys(pfData.lav).find(x=>normN(x)===normN(n));
-    if(k && (pfData.lav[k].semBase||PF_SEM_INICIO)===PF_SEM_INICIO) pfData.lav[k].base = base;
-  });
+  const v=pfData.corrVer||0;
+  if(v<2){
+    Object.entries(PF_CORR).forEach(([n,base])=>{
+      const k = Object.keys(pfData.lav).find(x=>normN(x)===normN(n));
+      if(k && (pfData.lav[k].semBase||PF_SEM_INICIO)===PF_SEM_INICIO) pfData.lav[k].base = base;
+    });
+  }
+  if(v<3){
+    // La captura de AppSheet del 29/oct llegaba hasta la S42 (no la S43): a los que conservan
+    // esa base sin corregir se les deben sumar también los autos de la S43.
+    // Comprobado contra AppSheet del 23/nov (cuadra a ±13, lo de los primeros días de la S48).
+    const corr=new Set(Object.keys(PF_CORR).map(normN));
+    Object.entries(pfData.lav).forEach(([n,d])=>{
+      if(corr.has(normN(n))) return;
+      const seed=Object.entries(PF_SEED.lav).find(([sn])=>normN(sn)===normN(n));
+      if(seed && (d.semBase||PF_SEM_INICIO)===PF_SEM_INICIO && pf_n(d.base)===pf_n(seed[1].base)) d.semBase='42/2026';
+    });
+  }
   pfData.corrVer = PF_CORR_VER;
   sv(PF_KEY, pfData);
 }
