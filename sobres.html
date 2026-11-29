@@ -891,6 +891,7 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .fdv-alerta{margin-top:10px;background:#fdf3f3;border-radius:8px;padding:7px 9px;font-size:10.5px;color:#9b2c2c;line-height:1.45;}
 .fd-corte-meta{display:flex;justify-content:space-between;gap:6px;font-size:9.5px;font-weight:600;color:#999;padding:2px 4px 0;}
 .fd-cambio{color:#dd6b20;font-weight:800;white-space:nowrap;}
+.fd-gasto-res{text-align:right;font-size:9.5px;font-weight:700;color:#e53e3e;margin:-2px 0 4px;min-height:0;}
 .fd-card.fd-flash{box-shadow:0 0 0 2px var(--gold);transition:box-shadow .3s;}
 @media(max-width:1100px){.fd-layout{grid-template-columns:1fr;}.fd-visor{position:static;order:-1;}}
 .fd-elim-corte{background:none;border:none;color:#ddd;cursor:pointer;font-size:12px;padding:0 1px;line-height:1;flex:none;}
@@ -902,7 +903,7 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .fd-col-divider{border-top:1px solid #eee;margin:6px 0;}
 .fd-gasto-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;}
 .fd-gasto-lbl{font-size:9px;font-weight:600;color:#999;white-space:nowrap;}
-.fd-inp-gasto-card{width:84px;text-align:right;color:#e53e3e;font-weight:700;font-size:11px;padding:4px 6px;}
+.fd-inp-gasto-card{width:120px;text-align:right;color:#e53e3e;font-weight:700;font-size:11px;padding:4px 6px;}
 .fd-inp-concepto-card{width:100%;font-size:10px;color:#888;margin-bottom:8px;padding:4px 6px;}
 .fd-col-total{font-size:10.5px;font-weight:600;text-align:right;padding-top:6px;border-top:1px solid #eee;}
 .fd-col-total b{font-size:13px;font-weight:800;}
@@ -7330,10 +7331,12 @@ function renderFlujoTabla(){
         <div class="fd-col-divider"></div>
         <div class="fd-gasto-row">
           <span class="fd-gasto-lbl">Gasto al sobre</span>
-          <input type="number" value="${d[suc].gasto||""}" placeholder="0"
-            oninput="ufd(${i},'${suc}.gasto',+this.value);calcFlujoTotales()"
+          <input type="text" inputmode="decimal" value="${esc(d[suc].gastoExpr||d[suc].gasto||"")}" placeholder="0"
+            title="Puedes sumar o restar: 120+51-20"
+            oninput="fdGastoExpr(${i},'${suc}',this.value)"
             class="fd-inp-gasto-card">
         </div>
+        <div class="fd-gasto-res" id="fd-gres-${i}-${suc}">${d[suc].gastoExpr?"= "+fmt(+d[suc].gasto||0):""}</div>
         <input type="text" value="${d[suc].gastoNota||""}" placeholder="Concepto del gasto"
           oninput="ufd(${i},'${suc}.gastoNota',this.value)" class="fd-inp-concepto-card">
         <div class="fd-col-total" style="color:${color}">Neto: <b id="fd-neto-${i}-${suc}">${fmt(neto)}</b></div>
@@ -7388,6 +7391,22 @@ function elimCorte(i,suc,ci){
   renderFlujoTabla();
 }
 
+// "Gasto al sobre" acepta sumas y restas (120+51-20): se guarda el resultado y la fórmula
+function fdEvalExpr(t){
+  const x=String(t||"").replace(/\$/g,"").replace(/,/g,"").replace(/\s+/g,"");
+  if(!x) return 0;
+  if(!/^[-+]?\d*\.?\d+([-+]\d*\.?\d+)*[-+]?$/.test(x)) return null;
+  return Math.round((x.match(/[-+]?\d*\.?\d+/g)||[]).reduce((a,n)=>a+parseFloat(n),0)*100)/100;
+}
+function fdGastoExpr(i,suc,txt){
+  const v=fdEvalExpr(txt); const col=flujoDias[i][suc];
+  const res=document.getElementById(`fd-gres-${i}-${suc}`);
+  if(v===null){ if(res) res.textContent="revisa la cuenta"; return; }
+  col.gasto=v;
+  if(/\d\s*[-+]\s*\d/.test(txt)) col.gastoExpr=String(txt).trim(); else delete col.gastoExpr;
+  if(res) res.textContent=col.gastoExpr?"= "+fmt(v):"";
+  fdPersist(); calcFlujoTotales();
+}
 function ufd(i, campo, val){
   const parts=campo.split(".");
   if(parts.length===2){ flujoDias[i][parts[0]][parts[1]]=val; }
