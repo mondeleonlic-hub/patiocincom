@@ -889,6 +889,8 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .fdv-c.dif{color:#c53030;background:#fdf3f3;border-color:#f3d3d3;}
 .fdv-c.dif .dot{background:#e53e3e;}
 .fdv-alerta{margin-top:10px;background:#fdf3f3;border-radius:8px;padding:7px 9px;font-size:10.5px;color:#9b2c2c;line-height:1.45;}
+.fd-corte-meta{display:flex;justify-content:space-between;gap:6px;font-size:9.5px;font-weight:600;color:#999;padding:2px 4px 0;}
+.fd-cambio{color:#dd6b20;font-weight:800;white-space:nowrap;}
 .fd-card.fd-flash{box-shadow:0 0 0 2px var(--gold);transition:box-shadow .3s;}
 @media(max-width:1100px){.fd-layout{grid-template-columns:1fr;}.fd-visor{position:static;order:-1;}}
 .fd-elim-corte{background:none;border:none;color:#ddd;cursor:pointer;font-size:12px;padding:0 1px;line-height:1;flex:none;}
@@ -2597,6 +2599,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
         <select class="ph-btn ph-outline" id="flujo-sem-sel" onchange="cambiarSemanaFlujo()" title="Selecciona una semana para ver su flujo de efectivo">
           <option value="">Semana actual</option>
         </select>
+        <button class="btn bn" id="fd-sync-btn" onclick="fdSyncCortes()" title="Trae los cortes del ERP (pestaña CORTE): cangurera − $1,000">↻ Cortes ERP</button>
         <button class="btn bn" onclick="cargarSemanaFlujoVacia()">Semana completa</button>
         <button class="btn by" onclick="agregarDiaFlujo()">+ Día</button>
         <button class="btn bk" onclick="guardarFlujo()">Guardar</button>
@@ -6998,6 +7001,61 @@ function initFlujo(){
   else renderFlujoTabla();
   renderFlujoHist();
   popularSelectorFlujo();
+  // Trae solo los cortes del ERP al abrir Flujo (una vez cada 10 min)
+  if(!window._fdSyncAt||Date.now()-window._fdSyncAt>6e5) fdSyncCortes(true);
+}
+
+// ── Cortes del ERP (AppSheet, pestaña CORTE) → Flujo ─────────────────────────
+// Lo que va al sobre = EFECTIVO_CANGURERA − $1,000 de fondo. Solo Refugio y Álamos.
+const FD_FONDO=1000;
+const FD_USUARIOS={nanicg210:"NANI",hugssango:"HUGO",tomaspatiocinco:"MACHIZ",patiocincoqro:"JESUS"};
+function fdFechaDia(txt){
+  const meses={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11};
+  const m=String(txt||"").toLowerCase().match(/(\d{1,2})\s+de\s+([a-zá]{3})/);
+  if(!m||meses[m[2]]===undefined) return null;
+  const hoy=new Date(); let f=new Date(hoy.getFullYear(),meses[m[2]],+m[1]);
+  if(f-hoy>60*864e5) f=new Date(hoy.getFullYear()-1,meses[m[2]],+m[1]);
+  return f.getFullYear()+"-"+String(f.getMonth()+1).padStart(2,"0")+"-"+String(f.getDate()).padStart(2,"0");
+}
+async function fdSyncCortes(silencioso){
+  const fechas=flujoDias.map(d=>fdFechaDia(d.dia));
+  const val=fechas.filter(Boolean).sort();
+  if(!val.length){ if(!silencioso) flash("Primero agrega los días de la semana"); return; }
+  const btn=document.getElementById("fd-sync-btn"); if(btn){btn.disabled=true;btn.textContent="↻ Trayendo…";}
+  window._fdSyncAt=Date.now();
+  try{
+    const res=await fetch(GS_URL+"?sheet=__cortes&desde="+val[0]+"&hasta="+val[val.length-1]).then(r=>r.json());
+    if(res.error) throw new Error(res.error);
+    let nuevos=0,actualizados=0;
+    (res.data||[]).forEach(c=>{
+      const suc=c.sucursal==="REFUGIO"?"ref":c.sucursal==="ALAMOS"?"ala":null;
+      const i=fechas.indexOf(c.fecha);
+      if(!suc||i<0) return;
+      const col=flujoDias[i][suc]; if(!Array.isArray(col.cortes)) col.cortes=[];
+      const gastoErp=Math.round(num(c.gastos)*100)/100;
+      const monto=Math.round((num(c.cangurera)-FD_FONDO-gastoErp)*100)/100;   // lo que debe traer el sobre
+      const coord=FD_USUARIOS[c.usuario]||String(c.usuario||"").toUpperCase();
+      let k=col.cortes.find(x=>x.erpId===c.id);
+      if(!k) k=col.cortes.find(x=>!x.erpId&&String(x.coord||"").trim().toUpperCase()===coord);   // capturado a mano antes
+      if(!k) k=col.cortes.find(x=>!x.erpId&&(x.val===""||x.val===undefined||+x.val===0)&&!String(x.coord||"").trim());
+      if(!k){ k={val:"",coincide:false,coord:""}; col.cortes.push(k); nuevos++; }
+      // Solo se toca el monto si el corte es nuevo o el ERP cambió desde la última vez
+      // (si lo corregiste a mano después, se respeta)
+      if(k.erpId!==c.id||k.erpVal!==monto){
+        const antes=(k.val===""||k.val===undefined||k.val===null)?null:+k.val;
+        if(antes!==null&&Math.abs(antes-monto)>=0.01){ k.cambio=Math.round((monto-antes)*100)/100; k.antes=antes; k.coincide=false; actualizados++; }
+        k.val=monto;
+      }
+      k.erpVal=monto; k.coord=coord; k.erpId=c.id; k.hora=c.hora;
+      k.gastoErp=gastoErp; k.gastoCon=c.concepto||"";
+    });
+    fdPersist(); renderFlujoTabla();
+    if(!silencioso||nuevos||actualizados) flash("✓ Cortes del ERP: "+(res.data||[]).filter(c=>c.sucursal!=="LA LOMA").length+" ("+nuevos+" nuevos"+(actualizados?", "+actualizados+" actualizados":"")+")");
+  }catch(e){
+    if(!silencioso) flash("⚠️ No se pudieron traer los cortes: "+e.message);
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent="↻ Cortes ERP";}
+  }
 }
 
 // Guarda lo que se edita: si estás viendo una semana del historial se actualiza ESA
@@ -7211,11 +7269,11 @@ function migrarFlujoDia(d){
       delete d[k].monto;
     }
     // migrar cortes viejos (nota / fisico) al nuevo formato {val,coincide,coord}
-    d[k].cortes = d[k].cortes.map(c=>({
-      val: c.val ?? "",
-      coincide: c.coincide!=null ? c.coincide : false,
-      coord: c.coord ?? ""
-    }));
+    d[k].cortes = d[k].cortes.map(c=>{
+      const o={...c, val: c.val ?? "", coincide: c.coincide!=null ? c.coincide : false, coord: c.coord ?? ""};
+      delete o.nota; delete o.fisico;   // formato viejo; se conservan erpId, gastoErp, cambio, etc.
+      return o;
+    });
   });
   return d;
 }
@@ -7251,6 +7309,7 @@ function renderFlujoTabla(){
               oninput="ufdCorte(${i},'${suc}',${ci},'coord',this.value)" class="fd-corte-coord" title="Coordinador">
             ${cortes.length>1?`<button onclick="elimCorte(${i},'${suc}',${ci})" class="fd-elim-corte">✕</button>`:""}
           </div>
+          ${(c.gastoErp>0||c.cambio)?`<div class="fd-corte-meta">${c.gastoErp>0?`<span>Gastó ${fmt(c.gastoErp)}${c.gastoCon?" · "+esc(c.gastoCon):""}</span>`:"<span></span>"}${c.cambio?`<span class="fd-cambio" title="El ERP cambió este corte">${c.cambio>0?"+":"−"}${fmt(Math.abs(c.cambio))} · antes ${fmt(c.antes)}</span>`:""}</div>`:""}
         </div>`).join("");
       return `
       <div class="fd-col">
@@ -7262,7 +7321,7 @@ function renderFlujoTabla(){
         <div class="fd-corte-sum" id="fd-sum-${i}-${suc}" style="color:${color};display:${cortes.length>1?"block":"none"}">Suma: ${fmt(monto)}</div>
         <div class="fd-col-divider"></div>
         <div class="fd-gasto-row">
-          <span class="fd-gasto-lbl">Gasto</span>
+          <span class="fd-gasto-lbl">Gasto al sobre</span>
           <input type="number" value="${d[suc].gasto||""}" placeholder="0"
             oninput="ufd(${i},'${suc}.gasto',+this.value);calcFlujoTotales()"
             class="fd-inp-gasto-card">
@@ -7300,7 +7359,9 @@ function renderFlujoTabla(){
 
 function ufdCorte(i,suc,ci,campo,val){
   if(!flujoDias[i][suc].cortes)flujoDias[i][suc].cortes=[{val:"",coincide:false,coord:""}];
-  flujoDias[i][suc].cortes[ci][campo]=val;
+  const _c=flujoDias[i][suc].cortes[ci];
+  _c[campo]=val;
+  if((campo==="coincide"&&val)||campo==="val"){ if(_c.cambio){ delete _c.cambio; delete _c.antes; if(campo==="coincide") setTimeout(renderFlujoTabla,0); } }
   fdPersist();
   calcFlujoTotales();
 }
