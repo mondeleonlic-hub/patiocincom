@@ -7045,7 +7045,7 @@ async function fdSyncCortes(silencioso){
       // Solo se toca el monto si el corte es nuevo o el ERP cambió desde la última vez
       // (si lo corregiste a mano después, se respeta)
       if(k.erpId!==c.id||k.erpVal!==monto){
-        const antes=(k.val===""||k.val===undefined||k.val===null)?null:+k.val;
+        const antes=(k.val===""||k.val===undefined||k.val===null||+k.val===0)?null:+k.val;   // vacío o 0 = no había nada
         // Aviso naranja solo si el monto anterior lo habías puesto tú (no si venía del ERP)
         const eraDelErp=k.erpVal!==undefined&&antes!==null&&Math.abs(antes-k.erpVal)<0.01;
         if(antes!==null&&Math.abs(antes-monto)>=0.01){
@@ -7272,6 +7272,7 @@ function agregarDiaFlujo(silent){
 
 // Migración silenciosa: días viejos con monto → convertir a cortes[]
 function migrarFlujoDia(d){
+  ["ref","ala"].forEach(k=>{ (d[k]?.cortes||[]).forEach(c=>{ if(c.cambio&&!+c.antes){ delete c.cambio; delete c.antes; } }); });
   ["ref","ala"].forEach(k=>{
     if(!d[k].cortes){
       d[k].cortes = d[k].monto ? [{val:d[k].monto,coincide:false,coord:""}] : [{val:"",coincide:false,coord:""}];
