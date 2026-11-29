@@ -2064,6 +2064,11 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
 #cierre-isla .ci-name:hover{color:#e0a614}
 #cierre-isla .ci-btn{width:100%;margin-top:10px;padding:10px;border:none;border-radius:12px;background:#f0eee6;color:#a8a495;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer}
 #cierre-isla .ci-btn.ready{background:#e0a614;color:#111}
+.pnl h2 .sob-guardado,.sob-guardado{margin-left:10px;font-size:11px;font-weight:700;letter-spacing:.2px;color:#1e9e5a !important;opacity:0;transition:opacity .4s;vertical-align:middle}
+.sob-guardado.on{opacity:1}
+#cierre-isla .ci-bar{display:flex;align-items:center;gap:6px}
+#cierre-isla .ci-next{border:none;border-radius:999px;background:#111;color:#fff;padding:9px 16px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+#cierre-isla .ci-next:active{transform:scale(.96)}
 .tk-lock{opacity:.45}
 @media(max-width:768px){#cierre-isla{bottom:calc(66px + env(safe-area-inset-bottom))}}
 </style>
@@ -3869,6 +3874,14 @@ function _sobFbLimpio(v){
     return x;
   });
 }
+// "✓ Guardado" discreto junto al título de la pestaña abierta, cuando la nube confirma
+function sobMarcaGuardado(){
+  const h=document.querySelector('.pnl.on h2'); if(!h) return;
+  let t=h.querySelector('.sob-guardado');
+  if(!t){ t=document.createElement('span'); t.className='sob-guardado'; h.appendChild(t); }
+  t.textContent='✓ Guardado'; t.classList.add('on');
+  clearTimeout(window._sobGuardT); window._sobGuardT=setTimeout(()=>t.classList.remove('on'),2200);
+}
 function _sobSaveToFirebase(k){
   if(!_sobFbReady||!_sobFbDb) return;
   if(!k){ _SOB_KEYS.forEach(kk=>{ if(_cache[kk]!==undefined) _sobSaveToFirebase(kk); }); return; }
@@ -3876,6 +3889,7 @@ function _sobSaveToFirebase(k){
   clearTimeout(_sobFbTimers[k]);
   _sobFbTimers[k]=setTimeout(()=>{
     _sobFbDb.collection('pc_sobres').doc(k).set({data:_sobFbLimpio(_cache[k]), updatedAt:new Date().toISOString()})
+      .then(()=>{ try{ sobMarcaGuardado(); }catch(_){} })
       .catch(e=>{
         console.warn('FB write error ('+k+'):',e);
         // Antes fallaba en silencio (así se perdieron semanas de Sueldos): ahora avisa
@@ -14076,6 +14090,15 @@ function cierreListo(){const c=cierreGet();return cierreAreas().every(a=>c.ok[a[
 function cierreFaltan(){const c=cierreGet();return cierreAreas().filter(a=>!c.ok[a[0]]).map(a=>a[1]);}
 function cierreToggle(k){const c=cierreGet();c.ok[k]=!c.ok[k];sv("pc4_cierre",c);cierreRender();}
 function cierreAbrir(v){const el=document.getElementById("cierre-isla");if(el)el.classList.toggle("open",v===undefined?!el.classList.contains("open"):!!v);}
+// Botón "Listo →" junto a la isla: marca el área en la que estás y te lleva a la siguiente
+function cierreSiguiente(k){
+  const A=cierreAreas(),i=A.findIndex(a=>a[0]===k);if(i<0)return;
+  const c=cierreGet();c.ok[k]=true;sv("pc4_cierre",c);
+  const sig=A[i+1];
+  goTab(sig?sig[2]:"sobres");
+  try{window.scrollTo({top:0,behavior:"smooth"});}catch(_){window.scrollTo(0,0);}
+  flash("✓ "+A[i][1]+" listo");
+}
 function cierreIr(k){const a=cierreAreas().find(x=>x[0]===k);if(!a)return;cierreAbrir(false);goTab(a[2]);}
 function cierreRender(){
   try{
@@ -14086,7 +14109,10 @@ function cierreRender(){
       ${A.map(a=>`<div class="ci-row"><button type="button" class="ci-chk${c.ok[a[0]]?" on":""}" onclick="cierreToggle('${a[0]}')" aria-label="Marcar ${a[1]}">${c.ok[a[0]]?"✓":""}</button><span class="ci-name" onclick="cierreIr('${a[0]}')">${a[1]}</span></div>`).join("")}
       <button type="button" class="ci-btn${listo?" ready":""}" onclick="cierreCerrarSemana()">Cerrar semana</button>
     </div>
-    <button type="button" class="ci-pill" onclick="cierreAbrir()"><span>Semana <b>${esc(c.sem||"—")}</b></span><span class="ci-dots">${A.map(a=>`<i class="${c.ok[a[0]]?"on":""}"></i>`).join("")}</span></button>`;
+    <div class="ci-bar"><button type="button" class="ci-pill" onclick="cierreAbrir()"><span>Semana <b>${esc(c.sem||"—")}</b></span><span class="ci-dots">${A.map(a=>`<i class="${c.ok[a[0]]?"on":""}"></i>`).join("")}</span></button>${(()=>{
+      const i=A.findIndex(a=>a[2]===window._tabActual); if(i<0) return "";
+      const sig=A[i+1]; return `<button type="button" class="ci-next" onclick="cierreSiguiente('${A[i][0]}')">${c.ok[A[i][0]]?"":"✓ "}${sig?sig[1]:"Tickets"} →</button>`;
+    })()}</div>`;
     document.querySelectorAll('#pnl-sobres [onclick*="printTermica"],#pnl-sobres [onclick*="printSeleccionado"],#pnl-sobres [onclick*="guardarTicketsHTML"]').forEach(b=>b.classList.toggle("tk-lock",!listo));
   }catch(e){console.warn("cierreRender:",e);}
 }
@@ -14115,11 +14141,12 @@ function cierreCerrarSemana(){
   cierreAbrir(false);
   cerrarSemana(true);
 }
+window._tabActual=window._tabActual||"flujo";
 cierreRender();
 
 // Patch goTab to also update mobile nav
 const _origGoTab=goTab;
-window.goTab=function(id){_origGoTab(id);if(typeof window.syncMobNav==="function")window.syncMobNav(id);if(id==='finanzas'&&typeof dash_init==='function')dash_init();};
+window.goTab=function(id){window._tabActual=id;_origGoTab(id);if(typeof cierreRender==="function")cierreRender();if(typeof window.syncMobNav==="function")window.syncMobNav(id);if(id==='finanzas'&&typeof dash_init==='function')dash_init();};
 </script>
 </body>
 </html>
