@@ -7007,7 +7007,7 @@ function initFlujo(){
 
 // ── Cortes del ERP (AppSheet, pestaña CORTE) → Flujo ─────────────────────────
 // Lo que va al sobre = EFECTIVO_CANGURERA − $1,000 de fondo. Solo Refugio y Álamos.
-const FD_FONDO=1000;
+const FD_FONDO=1000;   // sobre = EFECTIVO_CANGURERA − 1000
 const FD_USUARIOS={nanicg210:"NANI",hugssango:"HUGO",tomaspatiocinco:"MACHIZ",patiocincoqro:"JESUS"};
 function fdFechaDia(txt){
   const meses={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11};
@@ -7033,7 +7033,9 @@ async function fdSyncCortes(silencioso){
       if(!suc||i<0) return;
       const col=flujoDias[i][suc]; if(!Array.isArray(col.cortes)) col.cortes=[];
       const gastoErp=Math.round(num(c.gastos)*100)/100;
-      const monto=Math.round((num(c.cangurera)-FD_FONDO-gastoErp)*100)/100;   // lo que debe traer el sobre
+      // Lo que debe traer el sobre = cangurera − fondo. El gasto ya salió de la cangurera
+      // (solo se muestra como referencia, no se vuelve a restar).
+      const monto=Math.round((num(c.cangurera)-FD_FONDO)*100)/100;
       const coord=FD_USUARIOS[c.usuario]||String(c.usuario||"").toUpperCase();
       let k=col.cortes.find(x=>x.erpId===c.id);
       if(!k) k=col.cortes.find(x=>!x.erpId&&String(x.coord||"").trim().toUpperCase()===coord);   // capturado a mano antes
@@ -7043,7 +7045,13 @@ async function fdSyncCortes(silencioso){
       // (si lo corregiste a mano después, se respeta)
       if(k.erpId!==c.id||k.erpVal!==monto){
         const antes=(k.val===""||k.val===undefined||k.val===null)?null:+k.val;
-        if(antes!==null&&Math.abs(antes-monto)>=0.01){ k.cambio=Math.round((monto-antes)*100)/100; k.antes=antes; k.coincide=false; actualizados++; }
+        // Aviso naranja solo si el monto anterior lo habías puesto tú (no si venía del ERP)
+        const eraDelErp=k.erpVal!==undefined&&antes!==null&&Math.abs(antes-k.erpVal)<0.01;
+        if(antes!==null&&Math.abs(antes-monto)>=0.01){
+          if(!eraDelErp){ k.cambio=Math.round((monto-antes)*100)/100; k.antes=antes; k.coincide=false; }
+          else if(k.cambio){ k.cambio=Math.round((monto-k.antes)*100)/100; if(Math.abs(k.cambio)<0.01){delete k.cambio;delete k.antes;} }
+          actualizados++;
+        }
         k.val=monto;
       }
       k.erpVal=monto; k.coord=coord; k.erpId=c.id; k.hora=c.hora;
