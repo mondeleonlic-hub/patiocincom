@@ -649,6 +649,9 @@ const CATALOG_REMOVED = ['salsa inglesa','salsa maggi','tisana moras','tisiana m
  ['GAS ROSA','MVI','BUNA'].forEach(p=>{ if(!PROVIDERS_LIST.includes(p)) PROVIDERS_LIST.push(p); });
 })();
 // Insumos que están INACTIVOS en el inventario pero Montse sí compra
+// Precio por unidad (calculado de la presentación; [precio, 1=seguro / 0=revisar])
+const UNITP = {"alcohol": [72, 1], "endulzante mascabada": [119.5, 1], "tanque de gas": [210, 1], "cafe grano": [250, 1], "guantes l": [83, 1], "guantes m": [83, 1], "manga de carton": [1.06, 1], "charola almeja": [3.5, 1], "papel de cuadros": [0.26, 1], "popotes": [0.31, 1], "tapa expresso": [1.05, 1], "tapa bebida caliente": [1.13, 1], "tapa boquilla": [1.83, 1], "tapa domo": [1.11, 1], "vaso 32 oz reyma": [8.8, 1], "vaso cristal 16oz": [2.56, 1], "vaso papel 12oz": [2.67, 1], "vaso papel 16oz": [2.67, 1], "vaso papel 4oz": [2.67, 1], "vaso salsas": [0.34, 1], "desengrasante": [25, 1], "cubetas": [80, 1], "escoba": [100, 1], "recogedor": [100, 1], "trapeador": [150, 1], "aceite de canola": [37.4, 1], "carne para hamburguesa": [15.62, 1], "croissant": [11, 1], "fibra para trastes": [14, 0], "jabon limpia pisos": [50.89, 1], "jabon liquido para manos": [42.25, 1], "jabon liquido para trastes": [42.25, 1], "jamon serrano": [295.64, 1], "leche de almendra": [26.85, 1], "leche deslactosada ligth": [23.36, 1], "leche entera": [23.36, 1], "lechuga": [23.83, 1], "mezcla de 4 quesos": [161.12, 1], "pan hamburguesa brioche": [117.64, 1], "pan multigrano": [132, 0], "papas a la francesa": [102.13, 1], "papel de bano": [76.5, 0], "sanitas": [19.88, 1], "tocino": [264.95, 1], "crema acida": [101.88, 1], "jamon ahumado de pavo": [156, 1], "jamon de pavo": [99, 1], "queso amarillo": [1.69, 0], "queso fresco": [104, 1], "queso oaxaca": [185, 1], "polvo capuchino chillout": [242.01, 1], "polvo chai te negro chillout": [284.26, 1], "polvo matcha chillout": [416.26, 1], "polvo taro chillout": [281.61, 1], "agua mineral sifon": [16.86, 1], "boing fresa": [19.96, 1], "boing mango": [27.29, 1], "botella agua mineral lourdes": [13.25, 1], "checolines": [46.94, 1], "chile miguelito": [83.4, 1], "chocolate morelia": [100.69, 1], "cloro": [13.51, 1], "coca cola": [17.84, 1], "coca cola ligth": [17.84, 1], "coca cola sin azucar": [18.92, 1], "delaware": [16.67, 1], "fanta": [16.67, 1], "fibra de metal": [8.9, 1], "fibra lavatrastes": [7, 1], "knorr pollo": [114, 0], "manzana mundet": [17.84, 1], "pimienta": [64, 1], "pinol": [13.55, 1], "refresco squirt": [32.52, 1], "sal la fina": [19.99, 1], "salsa michelada": [213.22, 1], "serpentinas": [23.64, 0], "sprite": [17.84, 1], "ajo": [24, 1], "cebolla": [54.5, 1], "cerveza 0 0": [17.5, 1], "chile habanero": [156, 0], "chile serrano": [52, 0], "cilantro": [13, 1], "huevo": [2.13, 1], "jitomate saladet": [41, 1], "knorr jitomate": [56, 0], "limon": [44.6, 1], "manzana": [64.34, 0], "manzana con cubierta": [64.34, 0], "microdyn": [74, 1], "pepino": [24.95, 1], "te limon": [20, 0], "te manzanilla": [20, 1], "te verde": [20, 0], "te yerbabuena": [20, 0], "tomate verde": [41.9, 1], "tortillas": [18.5, 1], "azucar refinada": [22.08, 1], "bolsas de basura": [43.6, 1], "cacahuates": [75.85, 1], "catsup": [49, 1], "chamoy liquido": [24.31, 1], "chile en polvo escarchar": [86, 0], "chiles jalapenos": [44.17, 1], "cubiertos cuchara pastelera": [0.5, 1], "cubiertos cuchara": [0.5, 1], "cubiertos cuchillo": [0.5, 1], "cubiertos tenedor": [0.5, 1], "endulzante stevia": [493.5, 1], "galleta oreo a granel": [185, 1], "gomitas de mango": [94, 1], "mayonesa": [295.48, 0], "mostaza": [145.23, 0], "papel aluminio": [89.48, 0], "popote de tamarindo": [1.22, 1], "pulpa para escarchar": [66.58, 1], "servilletas": [38.39, 1], "cubierta de manzana": [352, 0], "garrafon de agua purificada": [37, 1], "hielo 5kg": [35, 1], "palito mezclador": [120, 0], "salsa macha": [400, 1], "guantes": [83, 1]};
+function unitPrice(name){ for (const k of keyCands(name)){ if (UNITP[k]) return {p:UNITP[k][0], ok:!!UNITP[k][1]}; } return null; }
 const FORCE_ACTIVE = ['palillo banderilla','papas kirkland','azucar mascabado','escoba'];
 function findProvider(name, row){
   if (row && row.useAlt){ const a = getAlt(name); if (a) return a.proveedor; }
@@ -875,7 +878,7 @@ function renderResults(fromSync){
   comprasBody.innerHTML = '';
   const provNames = Object.keys(groups).sort();
   let grandTotal = 0;
-  let hasAnyPrice = false;
+  let hasAnyPrice = false; let anyDudoso = false;
 
   if (provNames.length === 0 && unmatched.length === 0){
     comprasBody.innerHTML = '<div class="empty">No hay insumos para mostrar.</div>';
@@ -883,16 +886,19 @@ function renderResults(fromSync){
 
   provNames.forEach(prov => {
     const items = groups[prov];
-    let provTotal = 0;
+    let provTotal = 0; let provDudoso = false;
     items.forEach(r => {
       const alt = r.useAlt ? getAlt(r.i) : null;
-      const pr = alt ? alt.precio : ((getOverride(r.i) || {}).precio);
-      if (pr) { provTotal += (Number(pr)||0) * ((r.cr||0)+(r.ca||0)); hasAnyPrice = true; }
+      let pr = alt ? alt.precio : ((getOverride(r.i) || {}).precio);
+      let seguro = true;
+      if (!pr && !alt){ const up = unitPrice(r.i); if (up){ pr = up.p; seguro = up.ok; } }
+      if (pr) { provTotal += (Number(pr)||0) * ((r.cr||0)+(r.ca||0)); hasAnyPrice = true; if (!seguro) provDudoso = true; }
+      else provDudoso = true;
     });
-    grandTotal += provTotal;
+    grandTotal += provTotal; if (provDudoso) anyDudoso = true;
     const div = document.createElement('div');
     div.className = 'provider-group';
-    const totalHtml = provTotal > 0 ? `<span class="total">$${provTotal.toFixed(2)}</span>` : '';
+    const totalHtml = provTotal > 0 ? `<span class="total"${provDudoso?' title="Aproximado: algún insumo no tiene precio o hay que revisarlo"':''}>$${provTotal.toFixed(2)}${provDudoso?'*':''}</span>` : '';
     div.innerHTML = `<div class="provider-title">${prov} <span class="count">${items.length} insumo${items.length===1?'':'s'}</span>${totalHtml}</div>` +
       buildComprasTable(items, transferSet);
     comprasBody.appendChild(div);
@@ -909,7 +915,7 @@ function renderResults(fromSync){
   const gtEl = document.getElementById('grandTotal');
   if (hasAnyPrice){
     gtEl.style.display = 'flex';
-    gtEl.innerHTML = `<span>Total estimado</span><span>$${grandTotal.toFixed(2)}</span>`;
+    gtEl.innerHTML = `<span>Total estimado</span><span>$${grandTotal.toFixed(2)}${anyDudoso?'*':''}</span>`;
   } else {
     gtEl.style.display = 'none';
   }
