@@ -34,3 +34,13 @@ h1,h2,h3,.card h2,.card h3,.provider-group h3{font-family:'Montserrat',sans-seri
 .transfer-card .t-qty{border:1px solid var(--line)}
 .transfer-card .t-qty .n{color:var(--text)}
 th{font-family:var(--pc-cond);font-weight:500!important;letter-spacing:1.2px}
+
+/* Proporción en celular: las tablas se ajustan al ancho de la pantalla */
+@media(max-width:640px){
+  table.compact-list{display:table;width:100%!important;max-width:100%;table-layout:auto;font-size:12.5px}
+  table.compact-list th,table.compact-list td{padding:6px 5px!important;word-break:normal;overflow-wrap:break-word;hyphens:manual}
+  table.compact-list th{font-size:11px;letter-spacing:.4px;white-space:nowrap}
+  table.compact-list:has(th:nth-child(5)){font-size:12px;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.compact-list:has(th:nth-child(5)) th,table.compact-list:has(th:nth-child(5)) td{padding:6px 3px!important}
+  table.compact-list .qty-input{width:52px!important}
+}
