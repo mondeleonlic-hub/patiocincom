@@ -7028,7 +7028,7 @@ function initFlujo(){
   flujoHist = ld("pc4_flujo",[]);
   flujoDias = ld("pc4_flujo_dias",[]);
   if(!flujoDias.length) cargarSemanaFlujoVacia();
-  else renderFlujoTabla();
+  else if(!fdRolarSemana()) renderFlujoTabla();
   renderFlujoHist();
   popularSelectorFlujo();
   // Trae solo los cortes del ERP al abrir Flujo (una vez cada 10 min)
@@ -7127,16 +7127,42 @@ function fdSemanaDeDias(dias){
   return null;
 }
 
+// "49/2026" → domingo con el que empieza esa semana (Dom–Sáb)
+function fdDomingoDeSemana(sem){
+  const m=String(sem||"").match(/(\d{1,2})\s*\/\s*(\d{4})/); if(!m) return null;
+  const w=+m[1], y=+m[2];
+  const j4=new Date(y,0,4); const lun=new Date(j4); lun.setDate(j4.getDate()-((j4.getDay()+6)%7)+(w-1)*7);
+  lun.setDate(lun.getDate()-1); return lun;
+}
+const fdSemNum=s=>{const m=String(s||"").match(/(\d{1,2})\s*\/\s*(\d{4})/);return m?(+m[2])*100+(+m[1]):0;};
+// Si la captura es de una semana anterior a la actual, se guarda en el historial
+// (si trae datos) y se abre la semana actual vacía. Devuelve true si cambió.
+function fdRolarSemana(){
+  const sem=document.getElementById("sem")?.value;
+  const semDias=fdSemanaDeDias(flujoDias);
+  if(!sem||!semDias||fdSemNum(semDias)>=fdSemNum(sem)) return false;
+  const conDatos=flujoDias.some(d=>montoRef(d)+montoAla(d)+(+d.ref?.gasto||0)+(+d.ala?.gasto||0)>0);
+  if(conDatos){
+    const idx=flujoHist.findIndex(w=>w&&w.semana===semDias);
+    const entry={semana:semDias,fecha:new Date().toLocaleDateString("es-MX"),dias:JSON.parse(JSON.stringify(flujoDias))};
+    _recalcFlujoEntry(entry);
+    if(idx>=0) flujoHist[idx]=entry; else flujoHist=[entry,...flujoHist].slice(0,30);
+    sv("pc4_flujo",flujoHist);
+  }
+  flujoDias=[]; flujoVerHist=null;
+  cargarSemanaFlujoVacia();
+  popularSelectorFlujo(); renderFlujoHist();
+  return true;
+}
+
 function cargarSemanaFlujoVacia(){
   const hayDatos=flujoVerHist===null&&flujoDias.some(d=>montoRef(d)+montoAla(d)+(+d.ref?.gasto||0)+(+d.ala?.gasto||0)>0);
   if(hayDatos&&!confirm("Esto borra la captura de la semana actual y pone una semana vacía.\n¿Ya guardaste esta semana?"))return;
   flujoVerHist=null;
   const _sel=document.getElementById("flujo-sem-sel"); if(_sel) _sel.value="";
-  const today = new Date();
-  const anchorDate = new Date(today);
-  anchorDate.setDate(today.getDate() - 1);
-  const sun = new Date(anchorDate);
-  sun.setDate(anchorDate.getDate() - anchorDate.getDay());
+  // Domingo de la semana que marca la app arriba (Dom–Sáb); si no se puede leer, la de hoy
+  let sun=fdDomingoDeSemana(document.getElementById("sem")?.value);
+  if(!sun){ sun=new Date(); sun.setDate(sun.getDate()-sun.getDay()); }
   const dias = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
   const meses = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
   flujoDias = [];
@@ -7164,7 +7190,8 @@ function cambiarSemanaFlujo(){
     flujoVerHist=null;
     flujoDias = ld("pc4_flujo_dias",[]);
     if(!flujoDias.length) cargarSemanaFlujoVacia();
-    else renderFlujoTabla();
+    else if(!fdRolarSemana()) renderFlujoTabla();
+    fdSyncCortes(true);
     // Restaurar label con semana actual
     const curSem = document.getElementById("sem").value;
     if(lbl) lbl.textContent = "";
