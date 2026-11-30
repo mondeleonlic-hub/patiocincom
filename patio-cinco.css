@@ -17,8 +17,8 @@ body {
 input, select, textarea, button { font-family: inherit; }
 
 /* ── Barra de navegación / header ── */
-nav  { background: #111; border-bottom: none; box-shadow: none; }
-.hdr { background: #111 !important; box-shadow: none !important; }
+nav  { background: #2E2E2E; border-bottom: none; box-shadow: none; }
+.hdr { background: #2E2E2E !important; box-shadow: none !important; }
 
 
 /* ── Marca PATIO CINCO ── */
@@ -29,7 +29,7 @@ nav  { background: #111; border-bottom: none; box-shadow: none; }
 .nav-period { font-size: 12px; font-weight: 500; letter-spacing: .3px; color: #C8960C; }
 
 /* ── Barra de pestañas ── */
-.tabs { background: #111; border-bottom: 1px solid #222; }
+.tabs { background: #2E2E2E; border-bottom: 1px solid #2E2E2E; }
 .tabs-inner {
   max-width: 100%;
   display: flex;
@@ -61,11 +61,11 @@ nav  { background: #111; border-bottom: none; box-shadow: none; }
 
 /* ── Botones — pill style ── */
 .btn           { border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: .3px; }
-.btn-gold      { background: #C8960C; color: #111; }
-.btn-dark      { background: #111; color: #fff; }
+.btn-gold      { background: #C8960C; color: #2E2E2E; }
+.btn-dark      { background: #2E2E2E; color: #fff; }
 .ph-btn        { border-radius: 20px !important; font-size: 12px !important; font-weight: 700 !important; }
 .ph-gold       { background: #C8960C !important; color: #fff !important; }
-.ph-dark       { background: #111 !important; color: #fff !important; }
+.ph-dark       { background: #2E2E2E !important; color: #fff !important; }
 .fil-btn       { border-radius: 20px; font-size: 11px; font-weight: 700; }
 .fil-btn.on    { background: #C8960C; color: #fff; border-color: #C8960C; }
 .fil-btn:hover { border-color: #C8960C; color: #C8960C; }
@@ -115,7 +115,7 @@ nav  { background: #111; border-bottom: none; box-shadow: none; }
   font-weight: 700;
   letter-spacing: 1.5px;
   background: #fff !important;
-  color: #111 !important; /* default: negro */
+  color: #2E2E2E !important; /* default: negro */
 }
 
 /* Verde */
@@ -141,19 +141,19 @@ nav  { background: #111; border-bottom: none; box-shadow: none; }
 /* Oscuro (dark) */
 .detail-card-header.dark,  .form-card-header.dark,
 .chart-card-header.dark,   .cmp-header.dark,
-.cmp-vs-header, .notes-card-header            { color: #111 !important; }
+.cmp-vs-header, .notes-card-header            { color: #2E2E2E !important; }
 
 /* Insight — naranja */
 .insight-header { color: #E65100 !important; }
 
 /* ── Tabla CMP (dashboard) ── */
 table.cmp thead th               { font-size: 9px; font-weight: 700; letter-spacing: 1px; padding: 10px 14px; }
-table.cmp thead th.th-label      { background: #111; color: #fff; }
+table.cmp thead th.th-label      { background: #2E2E2E; color: #fff; }
 table.cmp td                     { font-size: 12px; padding: 7px 14px; }
-table.cmp tbody tr.total-row td  { background: #111 !important; }
+table.cmp tbody tr.total-row td  { background: #2E2E2E !important; }
 
 /* ── Save bar ── */
-.save-bar       { background: #111; }
+.save-bar       { background: #2E2E2E; }
 .save-kpi-label { letter-spacing: .5px; }
 
 /* ── Comparison inputs (dashboard) ── */
@@ -178,7 +178,7 @@ table.cmp tbody tr.total-row td  { background: #111 !important; }
 /* ── Rows de detalle / formulario (dashboard) ── */
 .detail-row            { font-size: 12px; }
 .detail-row .amount    { font-weight: 500; }
-.detail-row.total-row  { background: #111 !important; }
+.detail-row.total-row  { background: #2E2E2E !important; }
 .form-row label        { font-size: 12px; }
 .vs-row                { font-size: 12px; }
 

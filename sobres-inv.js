@@ -128,7 +128,7 @@
     const cell=(k,label,type,rec)=>{
       const p=parts(k,label,type,rec);if(!p)return '<span style="color:#bbb">—</span>';
       const s=statusOf(label,k,rec);
-      const sty=s===0?'color:#b3261e;font-weight:700':s===1?'color:#8a5a00;font-weight:700':'color:#111;font-weight:600';
+      const sty=s===0?'color:#b3261e;font-weight:700':s===1?'color:#8a5a00;font-weight:700':'color:#2E2E2E;font-weight:600';
       const bat=(type==='j'||type==='a'||type==='t')?battery(rec.v[k],s):'';
       return bat+'<span style="'+sty+'">'+esc(p.q)+'</span>'+(s===0||s===1?' <span style="font-size:10px;padding:1px 6px;border-radius:99px;background:'+(s===0?'#fde7e4;color:#b3261e':'#fff3dc;color:#8a5a00')+'">comprar</span>':'')+(p.l?' <span style="font-size:11px;color:#aaa">'+esc(p.l)+'</span>':'');
     };
@@ -191,7 +191,7 @@
         return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #f0ebdc"><span style="font-weight:600;font-size:14px;flex:1">'+esc(clean(label))+(rec&&rec.ed&&rec.ed[k]?' <span style="font-size:10px;color:#2e7d4f">corregido</span>':'')+'</span><input data-fk="'+k+'" data-cur="'+(cv==null?'':cv)+'" type="number" step="any" min="0" inputmode="decimal" value="'+(cv==null?'':cv)+'" placeholder="—" style="width:92px;padding:8px;border:1.5px solid #e8e0cc;border-radius:10px;font-size:14px;text-align:center"><span style="width:56px;font-size:12px;color:#888">'+esc(minUnit(k,type,label))+'</span></div>';
       }).join('')+'</div>';
     });
-    html+='<button id="fix-save" style="width:100%;padding:15px;border:0;border-radius:12px;background:#111;color:#fff;font-weight:800;font-size:15px;cursor:pointer">Guardar correcciones de '+esc(SUCS.find(x=>x[0]===fixSuc)[1])+'</button>';
+    html+='<button id="fix-save" style="width:100%;padding:15px;border:0;border-radius:12px;background:#2E2E2E;color:#fff;font-weight:800;font-size:15px;cursor:pointer">Guardar correcciones de '+esc(SUCS.find(x=>x[0]===fixSuc)[1])+'</button>';
     return html;
   }
   async function saveFix(box){
@@ -237,7 +237,7 @@
   function paint(){
     const box=document.getElementById('inv-body');if(!box)return;
     box.innerHTML=sub==='todo'?viewCompras()+'<h3 style="margin:18px 0 8px;font-size:17px">Existencias</h3>'+viewExist():sub==='units'?viewUnits():sub==='mins'?viewMins():sub==='fix'?viewFix():viewLiga();
-    document.querySelectorAll('#inv-subs button').forEach(b=>{const on=b.dataset.sub===sub;b.style.background=on?'#111':'#f0ede6';b.style.color=on?'#fff':'#555';});
+    document.querySelectorAll('#inv-subs button').forEach(b=>{const on=b.dataset.sub===sub;b.style.background=on?'#2E2E2E':'#f0ede6';b.style.color=on?'#fff':'#555';});
     box.querySelectorAll('input[type=checkbox][data-s]').forEach(c=>c.onchange=()=>{
       const st=done(),sl=c.dataset.s,sig=sigOf(sl);
       if(!st[sl]||st[sl].sig!==sig)st[sl]={sig,items:{}};

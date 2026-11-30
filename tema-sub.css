@@ -1,0 +1,36 @@
+/* Tema del sitio para las páginas internas (Compras Food). Quitar el <link> para volver al diseño anterior. */
+@font-face{font-family:'Montserrat';font-weight:400;src:url(fonts/montserrat-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:500;src:url(fonts/montserrat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:500;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+:root{
+  --navy:#2E2E2E; --navy-light:#414141; --gold:#F0AD01; --cream:#FFF8E6; --paper:#fff; --line:#E6E6E6;
+  --ok:#2F855A; --warn:#D64545; --text:#2E2E2E; --muted:#8C8C8C;
+  --pc-yellow:#F0AD01; --pc-yellow-ink:#402F06; --pc-blue:#4BA8CB; --pc-cond:'Barlow Condensed',sans-serif;
+}
+body{font-family:'Montserrat',-apple-system,sans-serif!important;background:#fff!important}
+.wrap{padding-top:8px}
+header{display:none!important}
+h1,h2,h3,.card h2,.card h3,.provider-group h3{font-family:'Montserrat',sans-serif}
+.card{border:1px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important}
+.card>h2:first-child,.card .sec-title,.card h2{font-family:var(--pc-cond);font-size:15px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text)}
+.btn{background:var(--pc-yellow);color:var(--pc-yellow-ink);border-radius:10px;font-weight:600;font-family:inherit}
+.btn:hover:not(:disabled){background:#E0A100}
+.btn.secondary{background:#fff;color:var(--pc-blue);border:1px solid var(--pc-blue)}
+.btn.secondary:hover{background:#F2FAFD}
+.btn.ghost{background:transparent;color:var(--muted);border:0}
+.drop{border:1px dashed #D4D4D4;background:#FAFAFA;border-radius:10px}
+.drop.drag{border-color:var(--pc-yellow);background:#FFF8E6}
+.tabs{background:transparent;padding:0;gap:0;border-bottom:1px solid var(--line);border-radius:0}
+.tab{border-radius:0;font-family:var(--pc-cond);font-size:14px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;padding:10px 16px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.active{background:transparent;box-shadow:none;color:var(--text);border-bottom-color:var(--pc-yellow);font-weight:600}
+.alt-btn{border:1px solid var(--pc-blue);color:var(--pc-blue)}
+.transfer-card{background:#fff;border:1px solid var(--line);border-radius:10px}
+.transfer-card.highlight{background:#F2FAF5}
+.transfer-card .t-arrow-icon{background:#EAF6EF}
+.transfer-card .t-qty{border:1px solid var(--line)}
+.transfer-card .t-qty .n{color:var(--text)}
+th{font-family:var(--pc-cond);font-weight:500!important;letter-spacing:1.2px}

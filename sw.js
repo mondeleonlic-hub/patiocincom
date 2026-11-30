@@ -1,4 +1,4 @@
-const CACHE = 'patiocinco-v20260608b';
+const CACHE = 'patiocinco-v20261130a';
 const FILES = ['./'];
 
 self.addEventListener('install', e => {

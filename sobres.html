@@ -19,8 +19,8 @@
 *{box-sizing:border-box}
 :root{
   --gold:#C8960C; --gold-light:#f5e9c8; --gold-pale:#fdf8ec;
-  --black:#111; --navy:#1c3a61; --bg:#f7f6f3; --card:#fff;
-  --border:#e8e0cc; --border-gold:#C8960C; --text:#1a1a1a; --muted:#999;
+  --black:#2E2E2E; --navy:#1c3a61; --bg:#f7f6f3; --card:#fff;
+  --border:#e8e0cc; --border-gold:#C8960C; --text:#2E2E2E; --muted:#999;
   --radius:14px; --shadow:0 1px 3px rgba(0,0,0,.04), 0 6px 16px rgba(0,0,0,.04);
   --shadow-md:0 4px 20px rgba(0,0,0,.10);
 }
@@ -39,7 +39,7 @@ body{
 .hdr{background:rgba(17,17,17,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);padding:0 40px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25);}
 .hdr-right{display:flex;align-items:center;gap:10px;}
 .hdr label{color:#666;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
-#sem{background:#222;color:var(--gold);border:1px solid #333;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;font-family:inherit;outline:none;width:110px;text-align:center;} 
+#sem{background:#2E2E2E;color:var(--gold);border:1px solid #333;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;font-family:inherit;outline:none;width:110px;text-align:center;} 
 #fmsg{font-size:11px;color:var(--gold);font-weight:700;min-width:80px;}
 
 /* ── TABS ── */
@@ -112,7 +112,7 @@ tr.co-cfg td{background:#fbfaf6;padding:0}
 
 /* ── PANEL HEADER ── */
 .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;padding-bottom:12px;border-bottom:0.5px solid #e0ddd4;}
-.ph h2{font-size:16px;font-weight:700;color:#111;letter-spacing:.3px;text-transform:none;margin:0;}
+.ph h2{font-size:16px;font-weight:700;color:#2E2E2E;letter-spacing:.3px;text-transform:none;margin:0;}
 .ph h2 span{color:#C8960C;}
 .bg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
 
@@ -177,10 +177,10 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
   @page{size:58mm auto;margin:2mm}
   #print-area .sobre-termica{width:54mm!important;page-break-after:always}
 }
-.sobre-termica{width:72mm;font-family:monospace;font-size:9pt;padding:4mm;background:#fff;color:#000;line-height:1.4;}
-.sobre-termica .tit{font-weight:bold;font-size:10pt;text-align:center;border-bottom:1px solid #000;margin-bottom:2mm;padding-bottom:1mm;}
+.sobre-termica{width:72mm;font-family:monospace;font-size:9pt;padding:4mm;background:#fff;color:#2E2E2E;line-height:1.4;}
+.sobre-termica .tit{font-weight:bold;font-size:10pt;text-align:center;border-bottom:1px solid #2E2E2E;margin-bottom:2mm;padding-bottom:1mm;}
 .sobre-termica .row{display:flex;justify-content:space-between;}
-.sobre-termica .sep{border-top:1px dashed #000;margin:1mm 0;}
+.sobre-termica .sep{border-top:1px dashed #2E2E2E;margin:1mm 0;}
 .sobre-termica .tot{font-weight:bold;font-size:11pt;}
 
 /* ── RESPONSIVE ── */
@@ -262,7 +262,7 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
     margin-bottom:10px;padding:4px 14px;box-shadow:0 1px 3px rgba(0,0,0,.05);
   }
   #pnl-datos .tw>table tr[data-combined-for]{background:#fff8e8;border:2px solid #e0a614}
-  #pnl-datos .tw>table tfoot tr{background:#111;border-color:#111}
+  #pnl-datos .tw>table tfoot tr{background:#2E2E2E;border-color:#2E2E2E}
   #pnl-datos .tw>table td{
     display:flex!important;align-items:center;justify-content:space-between;gap:10px;
     padding:8px 0!important;border-bottom:1px solid #f2f0ea;background:none!important;
@@ -302,7 +302,7 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .ph-btn:hover{opacity:.88; transform:translateY(-1px);}
 .ph-btn:active{transform:scale(.95);}
 .ph-gold{background:var(--gold); color:#fff;}
-.ph-dark{background:#111; color:#fff;}
+.ph-dark{background:#2E2E2E; color:#fff;}
 .ph-navy{background:var(--navy); color:#fff;}
 .ph-danger-outline{background:#fff;color:#C62828;border:1.5px solid #C62828;}
 .ph-outline{
@@ -323,7 +323,7 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 
 /* ── HISTORIAL CARDS ── */
 .hb{background:#fff;border:0.5px solid #e5e2d8;border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03),0 4px 14px rgba(0,0,0,.035);}
-.hh{background:#f5f3ee;color:#111;padding:12px 16px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center;border-bottom:0.5px solid #e0ddd4;}
+.hh{background:#f5f3ee;color:#2E2E2E;padding:12px 16px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center;border-bottom:0.5px solid #e0ddd4;}
 .hf{color:#888;font-weight:400;font-size:11px;}
 .hh-click{cursor:pointer;transition:background .15s;border-bottom:none;}
 .hh-click:hover{background:#efece3;}
@@ -355,7 +355,7 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 /* ── AHORROS ── */
 .ah-card{background:#fff;border:0.5px solid #e5e2d8;border-radius:16px;padding:0;margin-bottom:10px;overflow:hidden;}
 .ah-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;gap:8px;}
-.ah-name{font-weight:800;font-size:14px;color:#111;}
+.ah-name{font-weight:800;font-size:14px;color:#2E2E2E;}
 .ah-saldo{font-size:18px;font-weight:700;color:#27ae60;}
 .ah-saldo.zero{color:#ccc;}
 .ah-tag{display:inline-block;padding:2px 9px;border-radius:10px;font-size:10px;font-weight:700;margin-left:6px;}
@@ -380,7 +380,7 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 /* ── ANALYTICS / SUCURSALES ── */
 .suc-kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-bottom:24px;}
 .suc-kpi{background:#fff;border:0.5px solid #e5e2d8;border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.03),0 4px 14px rgba(0,0,0,.035);}
-.kpi-val{font-size:26px;font-weight:500;color:#111;line-height:1.1;}
+.kpi-val{font-size:26px;font-weight:500;color:#2E2E2E;line-height:1.1;}
 .kpi-lab{font-size:10px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:#888;margin-bottom:6px;}
 
 /* ── FILTER BUTTONS ── */
@@ -389,12 +389,12 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .fil-btn:hover{border-color:var(--gold);color:var(--gold);}
 
 /* ── ANALYTICS · Resumen / Equipo ── */
-.an-sel{padding:6px 12px!important;border-radius:20px;border:1px solid #e0ddd4;font-size:12px!important;font-weight:700;font-family:inherit;background:#fff;color:#111}
+.an-sel{padding:6px 12px!important;border-radius:20px;border:1px solid #e0ddd4;font-size:12px!important;font-weight:700;font-family:inherit;background:#fff;color:#2E2E2E}
 .an-link{margin-left:auto;border:none;background:none;color:#999;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;padding:4px 2px}
 .an-link:hover,.an-link.on{color:#C8960C}
 .an-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
 .an-kpis .ah-kpi{padding:16px}
-.an-v{color:#111!important;font-size:24px!important}
+.an-v{color:#2E2E2E!important;font-size:24px!important}
 .an-d{font-size:11px;font-weight:600;margin-top:6px}
 .an-d.up{color:#2E7D32}.an-d.down{color:#C62828}.an-d.n{color:#999}
 .an-d span{color:#aaa;font-weight:500}
@@ -405,7 +405,7 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .an-leg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .an-al{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #f3f1ec}
 .an-al:nth-child(2){border-top:none;padding-top:2px}
-.an-al b{display:block;font-size:13px;color:#111}
+.an-al b{display:block;font-size:13px;color:#2E2E2E}
 .an-al span{font-size:11px;color:#999}
 .an-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none}
 .an-kpis{gap:12px}
@@ -414,7 +414,7 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .an-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
 .an-ic svg{width:17px;height:17px}
 .an-k-l{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888}
-.an-k-v{font-size:28px;font-weight:700;color:#111;letter-spacing:-.5px;margin:10px 0 2px}
+.an-k-v{font-size:28px;font-weight:700;color:#2E2E2E;letter-spacing:-.5px;margin:10px 0 2px}
 .an-k-d{font-size:11px;color:#aaa}
 .an-k-d b{font-weight:700}
 .an-k-d.up b{color:#2E7D32}.an-k-d.down b{color:#C62828}.an-k-d.n b{color:#777}
@@ -432,7 +432,7 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .lm3{background:linear-gradient(180deg,#fff7e2 0,#fffdf8 120px,#fff 100%);border:0.5px solid #ecdcae;border-radius:16px;padding:16px 18px 18px;margin-bottom:12px}
 .lm3-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .lm3-k{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#a77a05}
-.lm3-sel{-webkit-appearance:none;appearance:none;border:none!important;background:transparent!important;font-size:20px!important;font-weight:700;color:#111;font-family:inherit;padding:0!important;margin-top:2px;cursor:pointer;height:auto!important}
+.lm3-sel{-webkit-appearance:none;appearance:none;border:none!important;background:transparent!important;font-size:20px!important;font-weight:700;color:#2E2E2E;font-family:inherit;padding:0!important;margin-top:2px;cursor:pointer;height:auto!important}
 .lm3-crit{font-size:10px;color:#a99a72;text-align:right;line-height:1.5}
 .lm3-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .lm3-g.one{grid-template-columns:1fr}
@@ -441,30 +441,30 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .lm3-suc i{width:7px;height:7px;border-radius:50%}
 .lm3-w{display:flex;align-items:center;gap:14px}
 .lm3-av{position:relative;width:64px;height:64px;flex:none;display:flex;align-items:center;justify-content:center}
-.lm3-av span{width:46px;height:46px;border-radius:50%;background:#111;color:#e0a614;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #e0a614;position:relative;z-index:1}
+.lm3-av span{width:46px;height:46px;border-radius:50%;background:#2E2E2E;color:#e0a614;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #e0a614;position:relative;z-index:1}
 .lm3-av.empty span{background:#f5f2ea;color:#c9bf9f;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #eadfbf}
 .lm3-av.empty .lm3-lau{opacity:.3}
 .lm3-lau{position:absolute;inset:0;width:64px;height:64px}
 .lm3-tro{position:absolute;right:-2px;bottom:-2px;z-index:2;font-style:normal;font-size:13px;background:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.15)}
-.lm3-n{font-size:22px;font-weight:800;color:#111;line-height:1.1;margin-bottom:5px}
+.lm3-n{font-size:22px;font-weight:800;color:#2E2E2E;line-height:1.1;margin-bottom:5px}
 .lm3-n.muted{color:#bbb;font-weight:700}
 .lm3-f{font-size:10px;color:#aaa;margin-left:6px}
 .lm3-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .lm3-st div{background:#faf7ef;border-radius:10px;padding:8px 10px}
 .lm3-st span{display:block;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#a99a72}
-.lm3-st b{display:block;font-size:17px;color:#111;margin-top:2px}
+.lm3-st b{display:block;font-size:17px;color:#2E2E2E;margin-top:2px}
 .lm3-cl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#aaa;margin:16px 0 4px}
 .lm3-r{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f5f2ea}
 .lm3-r:last-of-type{border-bottom:none}
 .lm3-rk{width:20px;height:20px;border-radius:50%;background:#f5f2ea;color:#a99a72;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.lm3-r.on .lm3-rk{background:#e0a614;color:#111}
-.lm3-rn b{font-size:13px;color:#111}
+.lm3-r.on .lm3-rk{background:#e0a614;color:#2E2E2E}
+.lm3-rn b{font-size:13px;color:#2E2E2E}
 .lm3-rn small{display:block;font-size:10px;color:#999;margin-top:1px}
 .lm3-sb{height:3px;background:#f2eee3;border-radius:2px;overflow:hidden;margin-top:5px;max-width:180px}
 .lm3-sb i{display:block;height:3px;background:#e0a614;border-radius:2px}
 .lm3-b{white-space:nowrap;border:1px solid #e9d9a8;background:#fff;color:#a77a05;border-radius:14px;padding:4px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
 .lm3-b:hover{border-color:#e0a614}
-.lm3-b.on{background:#e0a614;color:#111;border-color:#e0a614}
+.lm3-b.on{background:#e0a614;color:#2E2E2E;border-color:#e0a614}
 .lm3-out{font-size:10px;color:#C62828;background:#fdf3f3;border-radius:8px;padding:6px 9px;margin-top:8px}
 .lm3-out b{color:#a33}
 .lm3-empty{font-size:12px;color:#aaa;padding:6px 0}
@@ -501,11 +501,11 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .pf-fi{position:fixed;top:0;right:0;bottom:0;width:390px;max-width:100%;background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.12);transform:translateX(110%);visibility:hidden;transition:transform .25s cubic-bezier(.32,.72,0,1),visibility .25s;overflow-y:auto;padding:22px 22px calc(40px + env(safe-area-inset-bottom));z-index:401}
 .pf-fi.on{transform:none;visibility:visible}
 .pf-fx{float:right;border:none;background:#f3f1ec;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;color:#666}
-.pf-fn{margin:2px 0 0;font-size:22px;font-weight:700;color:#111}
+.pf-fn{margin:2px 0 0;font-size:22px;font-weight:700;color:#2E2E2E}
 .pf-fmini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
 .pf-fmini div{background:#f8f7f3;border-radius:10px;padding:8px}
 .pf-fmini span{font-size:9px;letter-spacing:.8px;color:#999;font-weight:700}
-.pf-fmini b{display:block;font-size:16px;margin-top:2px;color:#111}
+.pf-fmini b{display:block;font-size:16px;margin-top:2px;color:#2E2E2E}
 .pf-fsec{font-size:10px;font-weight:700;letter-spacing:1px;color:#999;text-transform:uppercase;margin:18px 0 8px}
 .pf-ftxt{font-size:12px;color:#555;line-height:1.6}
 .pf-fbars{display:flex;gap:6px}
@@ -535,26 +535,26 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .pf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 .pf-kicker{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#aaa;text-transform:uppercase;margin-bottom:4px}
 .pf-sub{font-size:13px;color:#555}
-.pf-sub b{color:#111;font-weight:700}
+.pf-sub b{color:#2E2E2E;font-weight:700}
 .pf-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pf-btn{display:inline-flex;align-items:center;padding:6px 14px;border:1px solid #e0ddd4;background:#fff;color:#333;border-radius:20px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;letter-spacing:.3px;transition:border-color .15s}
 .pf-btn:hover{border-color:#bbb}
-.pf-btn-dark{background:#111;border-color:#111;color:#fff}
-.pf-btn-dark:hover{border-color:#111}
-.pf-btn-gold{background:#e0a614;border-color:#e0a614;color:#111}
+.pf-btn-dark{background:#2E2E2E;border-color:#2E2E2E;color:#fff}
+.pf-btn-dark:hover{border-color:#2E2E2E}
+.pf-btn-gold{background:#e0a614;border-color:#e0a614;color:#2E2E2E}
 .pf-hint{font-size:11px;color:#999;margin-right:10px}
 .pf-card{background:#fff;border:0.5px solid #e5e2d8;border-radius:16px;overflow:hidden}
 .pf-empty{padding:36px;text-align:center;color:#bbb;font-size:13px}
 .pf-table{width:100%;border-collapse:collapse;font-size:12px;min-width:980px}
 .pf-table th{padding:10px 8px;font-size:9px;font-weight:700;letter-spacing:1px;color:#999;text-align:center;background:#faf9f7;border-bottom:1px solid #f0ede6;white-space:nowrap;cursor:pointer;user-select:none}
 .pf-table th:first-child{text-align:left;padding-left:16px}
-.pf-table th.on{color:#111}
+.pf-table th.on{color:#2E2E2E}
 .pf-table th .ar{font-size:9px;margin-left:2px;color:#e0a614}
 .pf-table td{padding:9px 8px;text-align:center;border-bottom:1px solid #f5f3ee;color:#333;white-space:nowrap}
 .pf-table td:first-child{text-align:left;padding-left:16px}
 .pf-table tr:last-child td{border-bottom:none}
 .pf-table tr.pf-dim td{opacity:.45}
-.pf-name{font-weight:700;color:#111}
+.pf-name{font-weight:700;color:#2E2E2E}
 .pf-suc{display:block;font-size:10px;color:#aaa;font-weight:500;margin-top:1px}
 .pf-rank{min-width:150px;text-align:left!important}
 .pf-chip{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.4px;padding:2px 8px;border-radius:10px;line-height:1.5}
@@ -562,7 +562,7 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .pf-bar i{display:block;height:3px;border-radius:2px}
 .pf-falta{font-size:10px;color:#999;margin-top:3px}
 .pf-falta.hot{color:#C8960C;font-weight:700}
-.pf-lav{font-weight:700;color:#111}
+.pf-lav{font-weight:700;color:#2E2E2E}
 .pf-lav small{display:block;font-size:10px;color:#3B6D11;font-weight:600}
 .pf-table input{width:58px;border:1px solid #e0ddd4;border-radius:6px;padding:4px 6px;font-size:12px;text-align:center;font-family:inherit;outline:none;background:#fff}
 .pf-table input:focus{border-color:#e0a614}
@@ -572,16 +572,16 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .pf-alert-t{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;margin-bottom:8px}
 .pf-alert-list{display:flex;flex-wrap:wrap;gap:8px 18px}
 .pf-alert-it{display:flex;align-items:center;gap:8px;font-size:12px;color:#333}
-.pf-alert-it b{color:#111}
+.pf-alert-it b{color:#2E2E2E}
 .pf-alert-it span.m{color:#999;font-size:11px}
 .pf-ben{background:#fff;border:0.5px solid #e5e2d8;border-radius:12px;padding:12px 16px;margin-bottom:12px}
 .pf-ben-h{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
 .pf-ben-h .s{font-size:12px;color:#555}
-.pf-ben-h .s b{color:#111}
+.pf-ben-h .s b{color:#2E2E2E}
 .pf-ben-h .tg{font-size:11px;color:#999;white-space:nowrap}
 .pf-ben-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-top:1px solid #f5f3ee}
 .pf-ben-row:first-child{border-top:none}
-.pf-ben-n{font-size:12px;font-weight:700;color:#111;min-width:96px}
+.pf-ben-n{font-size:12px;font-weight:700;color:#2E2E2E;min-width:96px}
 .pf-pill{border:1px dashed #d8d3c6;background:#fff;color:#555;border-radius:14px;padding:3px 10px;font-size:11px;font-family:inherit;cursor:pointer}
 .pf-pill.ok{border-style:solid;border-color:#e5e2d8;background:#f6f5f1;color:#aaa;text-decoration:line-through}
 .pf-all{border:none;background:none;color:#C8960C;font-size:11px;font-weight:700;cursor:pointer;margin-left:auto;font-family:inherit}
@@ -599,15 +599,15 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .dc.td{border-left:3px solid #38a169;}
 .dc-borrar{position:absolute;top:10px;right:10px;background:none;border:none;color:#ccc;font-size:16px;cursor:pointer;padding:2px 6px;border-radius:4px;line-height:1;}
 .dc-borrar:hover{color:#e53e3e;background:#fdecea;}
-.dc-nom{font-size:15px;font-weight:900;color:#111;margin-bottom:12px;padding-right:24px;}
+.dc-nom{font-size:15px;font-weight:900;color:#2E2E2E;margin-bottom:12px;padding-right:24px;}
 .dc-campo{margin-bottom:8px;}
 .dc-campo label{display:block;font-size:10px;font-weight:700;letter-spacing:.5px;color:#888;text-transform:uppercase;margin-bottom:3px;}
-.dc-campo input,.dc-campo textarea{width:100%;font-size:13px;border:1px solid #e0ddd4;border-radius:6px;padding:6px 10px;font-family:inherit;background:#fafafa;color:#111;}
+.dc-campo input,.dc-campo textarea{width:100%;font-size:13px;border:1px solid #e0ddd4;border-radius:6px;padding:6px 10px;font-family:inherit;background:#fafafa;color:#2E2E2E;}
 .dc-campo textarea{min-height:40px;resize:vertical;}
 .dc-calc{background:#f7f6f3;border-radius:8px;padding:8px 12px;margin-top:10px;}
 .cr{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:11px;}
 .cl{color:#888;}
-.cv{font-weight:700;color:#111;}
+.cv{font-weight:700;color:#2E2E2E;}
 .rojo{color:#e53e3e!important;}
 .dc-status{border-top:0.5px solid #e0ddd4;margin-top:10px;padding-top:10px;}
 .dr{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;}
@@ -625,11 +625,11 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .rl-tab th{font-size:10px;font-weight:800;color:#888;text-transform:uppercase;letter-spacing:1px;padding:10px 4px;background:#faf8f3;border-bottom:1px solid var(--border)}
 .rl-tab th.rl-nh{text-align:left;padding-left:14px;min-width:120px}
 .rl-tab th.rl-hoy,.rl-tab td.rl-hoy{background:#fdf6e3}
-.rl-grp td{background:#e0a614;color:#000;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px}
+.rl-grp td{background:#e0a614;color:#2E2E2E;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px}
 .rl-grp td span{background:rgba(0,0,0,.12);border-radius:10px;padding:1px 7px;margin-left:6px}
 .rl-row td{border-bottom:1px solid #f1eee6;padding:4px 3px}
 .rl-name{padding-left:12px!important;min-width:120px}
-.rl-name input{border:none;background:transparent;font-size:13px;font-weight:700;font-family:inherit;width:100%;padding:6px 2px;color:#111}
+.rl-name input{border:none;background:transparent;font-size:13px;font-weight:700;font-family:inherit;width:100%;padding:6px 2px;color:#2E2E2E}
 .rl-name input:focus{outline:none;background:#fdf8ec;border-radius:6px}
 .rl-sel{border:1px solid #e5e0d3;border-radius:8px;padding:6px 4px;font-size:11px;font-family:inherit;background:#fff}
 .rl-c{text-align:center}
@@ -637,8 +637,8 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .rl-cell:active{transform:scale(.93)}
 .rl-t8{background:#fff6dc;color:#8a6500}
 .rl-tc{background:#e8f0fb;color:#1c3a61}
-.rl-d{background:#2b2b2b;color:#fff}
-.rl-cnt td{font-size:15px;font-weight:900;text-align:center;padding:10px 4px;border-top:2px solid #111;background:#faf8f3}
+.rl-d{background:#2E2E2E;color:#fff}
+.rl-cnt td{font-size:15px;font-weight:900;text-align:center;padding:10px 4px;border-top:2px solid #2E2E2E;background:#faf8f3}
 .rl-cnt td:first-child{text-align:left;padding-left:14px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#888}
 .rl-cnt td.rl-bajo{color:#c53030;background:#fde8e8}
 .rl-cnt small{display:block;font-size:9px;font-weight:700}
@@ -653,7 +653,7 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .rl-as[data-v="R"]{background:#fff6dc;color:#8a6500;border-color:#f3dfa0}
 .rl-as[data-v="FJ"]{background:#efe7fb;color:#6b46c1;border-color:#d6c5f3}
 .rl-as[data-v="F"]{background:#fde8e8;color:#c53030;border-color:#f5bcbc}
-.rl-as[data-v="D"]{background:#2b2b2b;color:#fff;border-color:#2b2b2b}
+.rl-as[data-v="D"]{background:#2E2E2E;color:#fff;border-color:#2E2E2E}
 .rl-as[data-v="X"]{background:#1c3a61;color:#fff;border-color:#1c3a61}
 #pnl-rol select.rl-as{padding:8px 2px!important;font-size:11px!important;background-image:none!important;height:auto!important}
 #pnl-rol select.rl-sel{font-size:12px!important;padding:6px 22px 6px 8px!important;background-position:right 6px center!important}
@@ -672,24 +672,24 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .rl-act{text-align:center;width:34px}
 @media(max-width:768px){.rl-tab{min-width:640px}.rl-cell{min-width:52px;padding:10px 1px}.rl-name{min-width:96px}}
 /* imagen para WhatsApp */
-.rl-img{width:820px;background:#fff;font-family:-apple-system,'Inter','Segoe UI',Arial,sans-serif;color:#111;padding:0 0 10px}
-.rl-img-h{background:#111;color:#e0a614;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-size:18px;letter-spacing:5px}
+.rl-img{width:820px;background:#fff;font-family:-apple-system,'Inter','Segoe UI',Arial,sans-serif;color:#2E2E2E;padding:0 0 10px}
+.rl-img-h{background:#2E2E2E;color:#e0a614;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-size:18px;letter-spacing:5px}
 .rl-img-t{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#fff;font-weight:800}
 .rl-img table{width:100%;border-collapse:collapse;table-layout:fixed}
-.rl-img th{font-size:13px;font-weight:900;padding:10px 4px;border-bottom:2px solid #111}
+.rl-img th{font-size:13px;font-weight:900;padding:10px 4px;border-bottom:2px solid #2E2E2E}
 .rl-img td{font-size:14px;text-align:center;vertical-align:top;padding:7px 4px;line-height:1.55;border-right:1px solid #eee}
 .rl-img td:last-child{border-right:none}
 .rl-img-band td{background:#e0a614;font-weight:900;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:7px}
 .rl-img-band2 td{background:#fbe39b}
 .rl-img-desc td{font-weight:800}
-.rl-img-tot td{font-size:18px;font-weight:900;border-top:2px solid #111;padding-top:8px}
+.rl-img-tot td{font-size:18px;font-weight:900;border-top:2px solid #2E2E2E;padding-top:8px}
 
 
 /* ── HORARIOS: COORDINADORES ── */
 .hr-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 #hr-quien .fbtn{font-size:13px;padding:6px 16px}
 .ch-coords{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.ch-fchip{display:inline-flex;align-items:center;gap:7px;border:1px solid #e5e0d3;background:#fff;border-radius:20px;padding:6px 13px 6px 9px;font-size:13px;font-weight:700;font-family:inherit;color:#222;cursor:pointer;transition:opacity .15s,border-color .15s}
+.ch-fchip{display:inline-flex;align-items:center;gap:7px;border:1px solid #e5e0d3;background:#fff;border-radius:20px;padding:6px 13px 6px 9px;font-size:13px;font-weight:700;font-family:inherit;color:#2E2E2E;cursor:pointer;transition:opacity .15s,border-color .15s}
 .ch-fchip i{width:11px;height:11px;border-radius:50%;flex:none}
 .ch-fchip:hover{border-color:#cfc8b6}
 .ch-fchip.off{opacity:.38}
@@ -712,8 +712,8 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .ch-hrs{position:relative}
 .ch-hrs span{position:absolute;right:8px;transform:translateY(-50%);font-size:11px;color:#666;font-weight:600}
 .ch-hrs span:first-child{transform:none}
-.ch-dcol{position:relative;border-left:2px solid #111;background-image:linear-gradient(to bottom,#efece4 1px,transparent 1px)}
-.ch-dcol:last-child{border-right:2px solid #111}
+.ch-dcol{position:relative;border-left:2px solid #2E2E2E;background-image:linear-gradient(to bottom,#efece4 1px,transparent 1px)}
+.ch-dcol:last-child{border-right:2px solid #2E2E2E}
 .ch-lane{position:absolute;top:0;bottom:0;width:50%;cursor:copy;z-index:1}
 .ch-lane:hover{background:rgba(200,150,12,.08)}
 .ch-blk{position:absolute;width:50%;z-index:2;cursor:pointer;padding:4px 3px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;gap:2px;font-size:11px;line-height:1.2;transition:filter .12s;border-right:1px solid rgba(255,255,255,.5)}
@@ -733,19 +733,19 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 @media(min-width:769px){.ch-box{border-radius:16px}}
 .ch-box-t{font-size:15px;font-weight:900}
 .ch-box label{font-size:10px;font-weight:800;color:#888;letter-spacing:1px;text-transform:uppercase;display:flex;flex-direction:column;gap:4px}
-.ch-box select{padding:9px 10px;border:1px solid #ddd;border-radius:10px;background-color:#fff;font-family:inherit;color:#111;font-weight:600}
+.ch-box select{padding:9px 10px;border:1px solid #ddd;border-radius:10px;background-color:#fff;font-family:inherit;color:#2E2E2E;font-weight:600}
 .ch-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ch-lbl{font-size:10px;font-weight:800;color:#888;letter-spacing:1px;text-transform:uppercase}
 .ch-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .ch-box label.ch-dchk{flex-direction:row;justify-content:center;letter-spacing:0;text-transform:none}
 .ch-dchk input{display:none}
 .ch-dchk span{display:block;width:100%;text-align:center;padding:9px 0;border-radius:9px;background:#f1efe9;color:#666;font-size:12px;font-weight:800;cursor:pointer}
-.ch-dchk input:checked+span{background:#111;color:#e0a614}
+.ch-dchk input:checked+span{background:#2E2E2E;color:#e0a614}
 .ch-dchk input:disabled+span{opacity:.55;cursor:default}
 .ch-btns{display:flex;gap:8px;align-items:center;margin-top:4px}
 @media(max-width:768px){.ch-tl{min-width:600px}.ch-blk{font-size:9.5px;padding:3px 2px}.ch-blk b{font-size:9px;letter-spacing:-.2px;text-overflow:clip}.ch-blk span{font-size:8.5px}}
 /* imagen */
-.ch-img{width:1000px;background:#fff;font-family:-apple-system,'Inter','Segoe UI',Arial,sans-serif;color:#111;padding-bottom:16px}
+.ch-img{width:1000px;background:#fff;font-family:-apple-system,'Inter','Segoe UI',Arial,sans-serif;color:#2E2E2E;padding-bottom:16px}
 .ch-img .ch-tl{box-shadow:none;min-width:0;margin:0 16px}
 .ch-img-leg{display:flex;gap:6px;justify-content:center;padding:14px}
 .ch-img-leg span{padding:6px 18px;font-weight:800;font-size:14px;border-radius:4px}
@@ -764,7 +764,7 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .va-op{background:#fff;border:1px solid #e5e2d8;color:#888;border-radius:8px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
 .va-op.on{color:#fff;border-color:transparent}
 .va-op-no{background:#556!important}
-.va-op-nav{background:#e0a614!important;color:#111!important}
+.va-op-nav{background:#e0a614!important;color:#2E2E2E!important}
 .va-op-ano{background:#1c3a61!important}
 .va-op-ambos{background:#c0392b!important}
 .va-op-otra{background:#2f855a!important}
@@ -781,11 +781,11 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .va-in-nav{border-top-color:#e0a614}
 .va-in-ano{border-top-color:#1c3a61}
 .va-dn{font-size:9.5px;font-weight:700;color:#999;text-transform:uppercase;white-space:nowrap}
-.va-d b{font-size:17px;font-weight:700;color:#111}
+.va-d b{font-size:17px;font-weight:700;color:#2E2E2E}
 .va-d i{font-style:normal;font-size:9.5px;font-weight:700;color:#c0392b;min-height:12px;white-space:nowrap}
 .va-cfg{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .va-cfg-f{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#555}
-.va-cfg-f span{min-width:150px;font-weight:700;color:#111}
+.va-cfg-f span{min-width:150px;font-weight:700;color:#2E2E2E}
 #pnl-rol .va-cfg input{font-size:13px!important;padding:5px 8px;border:1px solid #e0ddd4;border-radius:8px;font-family:inherit;background:#fff}
 #pnl-rol .va-cfg input[type=number]{width:60px;text-align:center}
 @media(max-width:768px){.va-acts{width:100%}.va-cfg-f span{min-width:100%}}
@@ -793,30 +793,30 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .fi-img .fi-img-op{font-size:10px;font-weight:700;color:#8a6500;letter-spacing:.3px;margin-top:3px;text-transform:none}
 /* ── TICKETS / SOBRES ── */
 .sg{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
-.sobre{width:252px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#000;font-family:'Courier New',monospace;overflow:hidden;page-break-inside:avoid;break-inside:avoid;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.sobre{width:252px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#2E2E2E;font-family:'Courier New',monospace;overflow:hidden;page-break-inside:avoid;break-inside:avoid;cursor:pointer;transition:box-shadow .15s,border-color .15s}
 .sobre:hover{border-color:var(--gold);box-shadow:0 0 0 2px rgba(200,150,12,.2)}
 .sobre.seleccionado{border:3px solid var(--gold);box-shadow:0 0 0 3px rgba(200,150,12,.4)}
 .s-head{padding:10px 12px 8px;text-align:center;background:#fff;border-bottom:1px solid #eee}
-.s-brand{text-align:center;font-size:12px;letter-spacing:4px;color:#000;line-height:1.3;margin-bottom:3px}
+.s-brand{text-align:center;font-size:12px;letter-spacing:4px;color:#2E2E2E;line-height:1.3;margin-bottom:3px}
 .s-brand b{font-weight:900}
 .s-brand span{font-weight:300}
-.s-week{text-align:center;font-size:8px;letter-spacing:2px;color:#000;font-weight:700;text-transform:uppercase}
-.s-sep{font-family:'Courier New',monospace;font-size:9px;color:#000;text-align:center;padding:2px 0;overflow:hidden;letter-spacing:0;line-height:1}
-.s-nombre{text-align:center;font-size:28px;font-weight:900;padding:8px 12px 2px;color:#000;line-height:1.1}
-.s-suc{text-align:center;font-size:10px;color:#000;font-weight:700;margin-top:3px;letter-spacing:1px}
-.s-autos{text-align:center;font-size:18px;font-weight:900;color:#000;margin-top:3px;margin-bottom:2px}
+.s-week{text-align:center;font-size:8px;letter-spacing:2px;color:#2E2E2E;font-weight:700;text-transform:uppercase}
+.s-sep{font-family:'Courier New',monospace;font-size:9px;color:#2E2E2E;text-align:center;padding:2px 0;overflow:hidden;letter-spacing:0;line-height:1}
+.s-nombre{text-align:center;font-size:28px;font-weight:900;padding:8px 12px 2px;color:#2E2E2E;line-height:1.1}
+.s-suc{text-align:center;font-size:10px;color:#2E2E2E;font-weight:700;margin-top:3px;letter-spacing:1px}
+.s-autos{text-align:center;font-size:18px;font-weight:900;color:#2E2E2E;margin-top:3px;margin-bottom:2px}
 .s-bruto{background:#e0a614;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
-.s-bruto-lbl{font-size:8px;font-weight:700;letter-spacing:1.5px;color:#000;text-transform:uppercase}
-.s-bruto-val{font-size:18px;font-weight:900;color:#000}
+.s-bruto-lbl{font-size:8px;font-weight:700;letter-spacing:1.5px;color:#2E2E2E;text-transform:uppercase}
+.s-bruto-val{font-size:18px;font-weight:900;color:#2E2E2E}
 .s-body{padding:6px 12px 4px}
 .sr{display:flex;justify-content:space-between;font-size:10px;line-height:1.7}
-.sl2{color:#000;font-weight:600}
-.sv{font-weight:900;color:#000}
-.sbo{color:#000}
-.sde{color:#000}
-.ssm{font-size:8px;color:#000}
-.s-total{border-top:2px solid #000;margin:4px 12px 0;padding:4px 0 10px;display:flex;justify-content:space-between;font-weight:900;font-size:16px;color:#000}
-.s-total.neg{color:#000}
+.sl2{color:#2E2E2E;font-weight:600}
+.sv{font-weight:900;color:#2E2E2E}
+.sbo{color:#2E2E2E}
+.sde{color:#2E2E2E}
+.ssm{font-size:8px;color:#2E2E2E}
+.s-total{border-top:2px solid #2E2E2E;margin:4px 12px 0;padding:4px 0 10px;display:flex;justify-content:space-between;font-weight:900;font-size:16px;color:#2E2E2E}
+.s-total.neg{color:#2E2E2E}
 /* Filter buttons for tickets */
 .fbtn{padding:5px 14px;border-radius:20px;border:1.5px solid var(--border);font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;background:#fff;color:#555;transition:all .15s}
 .fbtn:hover{border-color:var(--gold);color:var(--gold)}
@@ -857,7 +857,7 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .fd-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;align-items:start;}
 .fd-visor{position:sticky;top:12px;background:#fff;border:0.5px solid #e5e2d8;border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.03),0 4px 14px rgba(0,0,0,.035);font-size:12px;}
 .fdv-t{font-size:9.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#999;margin-bottom:6px;}
-.fdv-big{font-size:20px;font-weight:800;color:#111;line-height:1.1;}
+.fdv-big{font-size:20px;font-weight:800;color:#2E2E2E;line-height:1.1;}
 .fdv-big small{font-size:12px;font-weight:600;color:#999;}
 .fdv-bar{height:4px;background:#f0ede4;border-radius:4px;margin:8px 0 12px;overflow:hidden;}
 .fdv-bar i{display:block;height:100%;background:#1e9e5a;border-radius:4px;transition:width .2s;}
@@ -873,8 +873,8 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .fdv-c.ok .dot{background:#1e9e5a;}
 .fdv-tot{border-top:1px solid #f0ede4;margin-top:12px;padding-top:10px;display:grid;gap:4px;}
 .fdv-tot div{display:flex;justify-content:space-between;font-size:11.5px;color:#666;}
-.fdv-tot b{color:#111;font-variant-numeric:tabular-nums;}
-.fdv-tot .fdv-sum{font-size:13px;color:#111;font-weight:800;margin-top:2px;}
+.fdv-tot b{color:#2E2E2E;font-variant-numeric:tabular-nums;}
+.fdv-tot .fdv-sum{font-size:13px;color:#2E2E2E;font-weight:800;margin-top:2px;}
 .fdv-ley{display:flex;gap:10px;margin-top:10px;font-size:9.5px;color:#999;}
 .fdv-ley span{display:flex;align-items:center;gap:4px;}
 .fdv-ley i{width:6px;height:6px;border-radius:50%;display:inline-block;}
@@ -926,32 +926,32 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .lq-mh{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#888;margin-bottom:6px}
 .lq-cum{color:#2f855a;letter-spacing:.3px}.lq-cum.lq-no{color:#c53030}
 .lq-mr{display:grid;grid-template-columns:1fr 92px 86px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #f1eee6}
-.lq-mn b{display:block;font-size:12.5px;font-weight:700;color:#111}
+.lq-mn b{display:block;font-size:12.5px;font-weight:700;color:#2E2E2E}
 .lq-mn small{display:block;font-size:10.5px;color:#999;margin-top:1px}
 #coord-liquidaciones .lq-in{width:100%;padding:7px 8px;border:1px solid #e3ddcf;border-radius:8px;font-size:14px!important;text-align:right;font-family:inherit;background:#fff}
 .lq-mp{text-align:right;font-weight:800;font-size:13px;color:#1c3a61}
 .lq-mp.lq-cero{color:#bbb;font-weight:600}
 .lq-ok{font-style:normal;color:#2f855a;margin-right:4px;font-size:11px}
-.lq-mt{display:flex;justify-content:space-between;border-top:1.5px solid #111;margin-top:4px;padding-top:7px;font-size:12px;font-weight:700}
+.lq-mt{display:flex;justify-content:space-between;border-top:1.5px solid #2E2E2E;margin-top:4px;padding-top:7px;font-size:12px;font-weight:700}
 .lq-mt b{font-size:14px}
 
 /* imagen de metas para el coordinador */
 .li.li-res{width:640px}
 .li .li-n{white-space:nowrap}
-.li{width:520px;background:#fff;color:#111;font-family:-apple-system,'Inter','Segoe UI',Arial,sans-serif;padding-bottom:14px}
-.li-h{background:#111;color:#e0a614;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:15px;letter-spacing:4px}
+.li{width:520px;background:#fff;color:#2E2E2E;font-family:-apple-system,'Inter','Segoe UI',Arial,sans-serif;padding-bottom:14px}
+.li-h{background:#2E2E2E;color:#e0a614;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-size:15px;letter-spacing:4px}
 .li-t{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#fff;font-weight:800}
 .li-who{padding:12px 16px 8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .li-who b{font-size:20px;font-weight:900}
 .li-who span{font-size:12px;color:#777}
 .li table{width:calc(100% - 32px);margin:0 16px;border-collapse:collapse}
-.li th{font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#888;text-align:center;padding:6px 4px;border-bottom:2px solid #111}
+.li th{font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#888;text-align:center;padding:6px 4px;border-bottom:2px solid #2E2E2E}
 .li td{font-size:12.5px;padding:7px 4px;border-bottom:1px solid #eee;vertical-align:middle}
 .li .li-n{text-align:left;font-weight:700;padding-left:0}
 .li .li-c{text-align:center;white-space:nowrap;color:#333}
 .li .li-r{text-align:right;font-weight:800;white-space:nowrap;padding-right:0}
-.li-k{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:#e0a614;color:#111;border-radius:3px;padding:1px 4px;vertical-align:middle}
-.li tfoot td{border-bottom:none;border-top:2px solid #111;font-weight:800;font-size:13px;padding-top:8px}
+.li-k{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:#e0a614;color:#2E2E2E;border-radius:3px;padding:1px 4px;vertical-align:middle}
+.li tfoot td{border-bottom:none;border-top:2px solid #2E2E2E;font-weight:800;font-size:13px;padding-top:8px}
 .li tfoot td span{font-weight:600;color:#888;font-size:11px}
 .li-note{margin:10px 16px 0;font-size:11px;color:#555;line-height:1.45}
 .li-bad{color:#c53030;font-weight:700}
@@ -970,7 +970,7 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .lq-x{background:none;border:none;cursor:pointer;color:#ccc;font-size:13px;padding-bottom:6px}
 @media(max-width:480px){.lq-mr{grid-template-columns:1fr 78px 76px;gap:6px}}
 .rl{font-size:9px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:#888;margin-bottom:3px;min-height:22px;display:flex;align-items:flex-start;}
-.rv{font-size:17px;font-weight:600;color:#111;line-height:1.1;}
+.rv{font-size:17px;font-weight:600;color:#2E2E2E;line-height:1.1;}
 .rsub{font-size:9.5px;color:#999;margin-top:2px;font-weight:400;}
 
 /* Status bar */
@@ -1013,7 +1013,7 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 /* Segmented control (estilo iOS) para filtros de sucursal */
 .fseg{display:flex;align-items:center;gap:2px;background:#F1EFE9;border-radius:9px;padding:2px;}
 .fseg .fbtn{border:none;background:transparent;border-radius:7px;color:#888;box-shadow:none;padding:4px 11px;font-size:11px;}
-.fseg .fbtn.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12);}
+.fseg .fbtn.on{background:#fff;color:#2E2E2E;box-shadow:0 1px 3px rgba(0,0,0,.12);}
 .fseg .fbtn.ref.on{color:#C8960C;}
 .fseg .fbtn.ala.on{color:#185FA5;}
 .busq-inp{border:1.5px solid transparent;background:#F1EFE9;border-radius:16px;padding:5px 12px;font-size:11px;font-family:inherit;outline:none;width:160px;transition:background .15s,border-color .15s,box-shadow .15s;}
@@ -1061,7 +1061,7 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
     box-shadow:2px 0 4px rgba(0,0,0,.05);
   }
 }
-#pnl-datos .tw table tfoot tr{background:#111;}
+#pnl-datos .tw table tfoot tr{background:#2E2E2E;}
 #pnl-datos .tw table tfoot td{border-top:none;color:#eee!important;padding:12px 12px;}
 #pnl-datos .tw table tfoot td:first-child{color:#fff!important;letter-spacing:.5px;}
 #pnl-datos .tw table tfoot #tg{color:var(--gold)!important;font-size:16px;}
@@ -1073,29 +1073,29 @@ thead th{color:#555;font-size:9px;font-weight:700;letter-spacing:1.5px;text-tran
 tbody tr:nth-child(even){background:#fafaf8;}
 tbody tr:hover{background:var(--gold-pale);}
 tbody td{padding:6px 6px;border-bottom:0.5px solid var(--border);vertical-align:middle;}
-tfoot td{padding:11px 12px;font-weight:700;font-size:13px;border-top:2px solid #e0ddd4;background:#f7f6f3;color:#111;}
+tfoot td{padding:11px 12px;font-weight:700;font-size:13px;border-top:2px solid #e0ddd4;background:#f7f6f3;color:#2E2E2E;}
 
 /* ══ ANALYTICS v4 · más grande, full width ══ */
 #pnl-sucursales.pnl.on{max-width:none;padding:28px 40px 60px}
 #pnl-sucursales{font-size:15px}
 .an-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.an-title{font-size:28px;font-weight:800;color:#111;margin:0;letter-spacing:-.4px}
+.an-title{font-size:28px;font-weight:800;color:#2E2E2E;margin:0;letter-spacing:-.4px}
 .an-subt{font-size:14px;color:#888;margin-top:4px}
-.an-subt b{color:#111}
+.an-subt b{color:#2E2E2E}
 .an-week{display:flex;align-items:center;background:#fff;border:1px solid #e5e2d8;border-radius:14px;padding:4px;gap:2px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
 .an-wk-b{width:36px;height:36px;border:none;background:transparent;border-radius:10px;font-size:22px;line-height:1;color:#555;cursor:pointer;font-family:inherit}
-.an-wk-b:hover{background:#f4f2ec;color:#111}
-#pnl-sucursales .an-sel{border:none!important;background:transparent!important;font-size:15px!important;font-weight:800;padding:6px 8px!important;color:#111;-webkit-appearance:none;appearance:none;text-align:center;cursor:pointer;min-width:110px}
+.an-wk-b:hover{background:#f4f2ec;color:#2E2E2E}
+#pnl-sucursales .an-sel{border:none!important;background:transparent!important;font-size:15px!important;font-weight:800;padding:6px 8px!important;color:#2E2E2E;-webkit-appearance:none;appearance:none;text-align:center;cursor:pointer;min-width:110px}
 .an-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid #e8e4d9}
 .an-tabs{display:flex;background:#ebe8e0;border-radius:14px;padding:4px;gap:4px}
 .an-tab{border:none;background:transparent;border-radius:11px;padding:10px 26px;font-size:15px;font-weight:700;color:#777;cursor:pointer;font-family:inherit;transition:all .15s}
-.an-tab:hover{color:#111}
-.an-tab.on{background:#111;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.an-tab:hover{color:#2E2E2E}
+.an-tab.on{background:#2E2E2E;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .an-seg{display:flex;background:#fff;border:1px solid #e5e2d8;border-radius:14px;padding:4px;gap:4px}
 .an-seg button{display:flex;align-items:center;gap:8px;border:none;background:transparent;border-radius:10px;padding:9px 18px;font-size:14px;font-weight:700;color:#777;cursor:pointer;font-family:inherit;transition:all .15s}
 .an-seg button i{width:9px;height:9px;border-radius:50%;flex:none;opacity:.5}
-.an-seg button:hover{color:#111}
-.an-seg button.on{background:#f4f1e8;color:#111}
+.an-seg button:hover{color:#2E2E2E}
+.an-seg button.on{background:#f4f1e8;color:#2E2E2E}
 .an-seg button.on i{opacity:1}
 #pnl-sucursales .an-link{font-size:14px;margin-left:auto}
 .an-hint{font-size:12px;color:#aaa}
@@ -1127,11 +1127,11 @@ tfoot td{padding:11px 12px;font-weight:700;font-size:13px;border-top:2px solid #
 .an-tp-av{position:relative;width:64px;margin:0 auto 10px}
 .an-tp-av .pf-av{box-shadow:0 0 0 3px #fff,0 0 0 4px #e8e2d2}
 .an-tp.first .an-tp-av .pf-av{box-shadow:0 0 0 3px #fff,0 0 0 5px #e0a614}
-.an-tp-n{position:absolute;right:-6px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#111;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
-.an-tp.first .an-tp-n{background:#e0a614;color:#111}
-.an-tp-name{font-size:16px;font-weight:800;color:#111}
+.an-tp-n{position:absolute;right:-6px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#2E2E2E;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.an-tp.first .an-tp-n{background:#e0a614;color:#2E2E2E}
+.an-tp-name{font-size:16px;font-weight:800;color:#2E2E2E}
 .an-tp-suc{margin:6px 0 8px}
-.an-tp-v{font-size:28px;font-weight:800;color:#111;line-height:1}
+.an-tp-v{font-size:28px;font-weight:800;color:#2E2E2E;line-height:1}
 .an-tp-v small{display:block;font-size:11px;font-weight:600;color:#aaa;margin-top:3px;letter-spacing:.5px;text-transform:uppercase}
 .an-tp-d{font-size:12px;font-weight:700;margin-top:6px}
 /* Equipo más grande */
@@ -1225,8 +1225,8 @@ tfoot td{padding:11px 12px;font-weight:700;font-size:13px;border-top:2px solid #
 .subtabs-inner{display:flex;gap:4px;padding:0 40px;overflow-x:auto;scrollbar-width:none}
 .subtabs-inner::-webkit-scrollbar{display:none}
 .subtab{border:none;background:transparent;padding:13px 16px 11px;font-size:13px;font-weight:700;color:#8a857a;font-family:inherit;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:color .15s}
-.subtab:hover{color:#111}
-.subtab.on{color:#111;border-bottom-color:#e0a614}
+.subtab:hover{color:#2E2E2E}
+.subtab.on{color:#2E2E2E;border-bottom-color:#e0a614}
 .da-switch{display:inline-flex;margin:0 0 14px}
 .da-switch .fbtn{font-size:13px;padding:6px 16px}
 .mas-h{grid-column:1/-1;color:#666;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:12px 10px 4px}
@@ -1239,12 +1239,12 @@ tfoot td{padding:11px 12px;font-weight:700;font-size:13px;border-top:2px solid #
 .an-up-ic{font-size:20px;width:40px;height:40px;border-radius:12px;background:#f6f4ee;display:flex;align-items:center;justify-content:center;flex:none}
 .an-up.warn .an-up-ic{background:#fbefc8}
 .an-up-t{flex:1;min-width:0}
-.an-up-t b{display:block;font-size:14px;color:#111}
+.an-up-t b{display:block;font-size:14px;color:#2E2E2E}
 .an-up-t span{font-size:13px;color:#888}
 .an-up.warn .an-up-t span{color:#a77a05;font-weight:600}
-.an-up-b{flex:none;border:1px solid #e0ddd4;background:#fff;color:#111;border-radius:12px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
-.an-up-b:hover{border-color:#111}
-.an-up.warn .an-up-b{background:#111;color:#fff;border-color:#111}
+.an-up-b{flex:none;border:1px solid #e0ddd4;background:#fff;color:#2E2E2E;border-radius:12px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.an-up-b:hover{border-color:#2E2E2E}
+.an-up.warn .an-up-b{background:#2E2E2E;color:#fff;border-color:#2E2E2E}
 @media(max-width:760px){.an-upd{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="patio-cinco.css">
@@ -1293,7 +1293,7 @@ tfoot td{padding:11px 12px;font-weight:700;font-size:13px;border-top:2px solid #
 
   :root {
     --gold: #C8960C; --d-gold-light: #FFF8E6; --gold-mid: #E8B84B;
-    --dark: #1A1A1A; --mid: #555; --light: #888; --d-border: #E0E0E0;
+    --dark: #2E2E2E; --mid: #555; --light: #888; --d-border: #E0E0E0;
     --green: #2E7D32; --green-bg: #E8F5E9;
     --red: #C62828; --red-bg: #FFEBEE;
     --blue: #1565C0; --blue-bg: #E3F2FD;
@@ -1469,7 +1469,7 @@ tfoot td{padding:11px 12px;font-weight:700;font-size:13px;border-top:2px solid #
 
 .cmp-header.red    { background: var(--red); color: white; }
 
-.cmp-header.white-black { background: white; color: #1A1A1A; border-bottom: 2px solid #E0E0E0; }
+.cmp-header.white-black { background: white; color: #2E2E2E; border-bottom: 2px solid #E0E0E0; }
 
 .cmp-header.white-gold  { background: white; color: var(--gold); border-bottom: 2px solid var(--gold); }
 
@@ -1824,7 +1824,7 @@ table.cmp td.td-dash { text-align: right; color: #ccc; font-size: 18px; }
 
 .nav-tab { font-weight: 500; font-size: 12px; letter-spacing: .5px; border-radius: 20px; padding: 7px 16px; }
 
-.nav-tab.active { background: var(--gold); color: #111; font-weight: 700; }
+.nav-tab.active { background: var(--gold); color: #2E2E2E; font-weight: 700; }
 
 .nav-period { font-size: 12px; font-weight: 500; letter-spacing: .3px; }
 
@@ -1861,23 +1861,23 @@ table.cmp td.td-dash { text-align: right; color: #ccc; font-size: 18px; }
 /* Tablas cmp: header negro con gold */
   table.cmp thead th { font-size: 9px; font-weight: 700; letter-spacing: 1px; padding: 10px 14px; }
 
-table.cmp thead th.th-label { background: #111; color: #fff; }
+table.cmp thead th.th-label { background: #2E2E2E; color: #fff; }
 
 table.cmp td { font-size: 12px; padding: 7px 14px; }
 
-table.cmp tbody tr.total-row td { background: #111 !important; }
+table.cmp tbody tr.total-row td { background: #2E2E2E !important; }
 
 /* Save bar */
-  .save-bar { background: #111; }
+  .save-bar { background: #2E2E2E; }
 
 .save-kpi-label { letter-spacing: .5px; }
 
 /* Buttons */
   .btn { border-radius: 20px; font-size: 12px; font-weight: 700; letter-spacing: .3px; }
 
-.btn-gold { background: var(--gold); color: #111; }
+.btn-gold { background: var(--gold); color: #2E2E2E; }
 
-.btn-dark { background: #111; color: #fff; }
+.btn-dark { background: #2E2E2E; color: #fff; }
 
 /* Week selector */
   #pnl-finanzas .week-selector label { font-weight: 500; font-size: 12px; }
@@ -1907,7 +1907,7 @@ table.cmp tbody tr.total-row td { background: #111 !important; }
 
 .detail-row .amount { font-weight: 500; }
 
-.detail-row.total-row { background: #111 !important; }
+.detail-row.total-row { background: #2E2E2E !important; }
 
 .form-row label { font-size: 12px; }
 
@@ -1931,7 +1931,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
   .hdr{height:calc(50px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
   .hdr img{height:18px;width:auto}
   #sem{width:94px;padding:5px 10px}
-  #fmsg{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);min-width:0;max-width:calc(100vw - 32px);background:#111;color:#e0a614;padding:7px 14px;border-radius:16px;font-size:12px;z-index:400;box-shadow:0 4px 14px rgba(0,0,0,.2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+  #fmsg{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);min-width:0;max-width:calc(100vw - 32px);background:#2E2E2E;color:#e0a614;padding:7px 14px;border-radius:16px;font-size:12px;z-index:400;box-shadow:0 4px 14px rgba(0,0,0,.2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
   #fmsg:empty{display:none!important}
 
   /* ── Nómina: filtros de sucursal (las filas ocultas sí se ocultan) ── */
@@ -1950,7 +1950,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
   #pnl-datos .tw>table tr.mc-closed>td:not(.mc-sum){display:none!important}
   #pnl-datos .tw>table td[data-label="Merch"]>*,#pnl-datos .tw>table td[data-label="Bono"]>*,#pnl-datos .tw>table td[data-label="Extra"]>*{align-self:flex-end;text-align:right;max-width:130px!important}
   .mc-who{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;flex:1;text-align:left}
-  .mc-who b{font-size:15px;font-weight:800;color:#111;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mc-who b{font-size:15px;font-weight:800;color:#2E2E2E;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mc-meta{font-size:11px;color:#999;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .mc-deu{color:#e53e3e}
   .mc-tot{font-size:16px;font-weight:900;white-space:nowrap}
@@ -2003,7 +2003,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
   #coord-tabla .co-in,#coord-tabla .co-num input{width:110px}
   #coord-tabla tr.co-cfg{display:block;background:#fff;border:0.5px solid #e5e2d8;border-radius:16px;margin:-4px 0 12px;overflow:hidden}
   #coord-tabla tr.co-cfg>td{display:block;padding:0;border:none}
-  #coord-tabla tfoot tr{display:flex;justify-content:space-between;align-items:center;background:#111;border-radius:16px;padding:14px 16px}
+  #coord-tabla tfoot tr{display:flex;justify-content:space-between;align-items:center;background:#2E2E2E;border-radius:16px;padding:14px 16px}
   #coord-tabla tfoot td{display:none;border:none;padding:0;color:#fff}
   #coord-tabla tfoot td:first-child,#coord-tabla tfoot #coord-total{display:block}
   #coord-tabla tfoot #coord-total{color:#e0a614;font-size:16px!important}
@@ -2049,7 +2049,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
 
 /* ── ISLA DE CIERRE DE SEMANA ── */
 #cierre-isla{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:150;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:inherit}
-#cierre-isla .ci-pill{display:flex;align-items:center;gap:10px;background:#fff;color:#111;border:1px solid #e5e2d8;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:700;letter-spacing:.3px;font-family:inherit;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.14)}
+#cierre-isla .ci-pill{display:flex;align-items:center;gap:10px;background:#fff;color:#2E2E2E;border:1px solid #e5e2d8;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:700;letter-spacing:.3px;font-family:inherit;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.14)}
 #cierre-isla .ci-pill b{color:#e0a614;font-weight:800}
 #cierre-isla .ci-dots{display:flex;gap:4px}
 #cierre-isla .ci-dots i{width:6px;height:6px;border-radius:50%;background:#d9d5c8;display:block}
@@ -2058,34 +2058,36 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
 #cierre-isla.open .ci-panel{display:block}
 #cierre-isla .ci-tit{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#999;margin-bottom:8px}
 #cierre-isla .ci-row{display:flex;align-items:center;gap:10px;padding:6px 0}
-#cierre-isla .ci-chk{width:22px;height:22px;border-radius:50%;border:1.5px solid #cfcabb;background:#fff;color:#111;font-size:12px;font-weight:900;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;font-family:inherit}
+#cierre-isla .ci-chk{width:22px;height:22px;border-radius:50%;border:1.5px solid #cfcabb;background:#fff;color:#2E2E2E;font-size:12px;font-weight:900;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;font-family:inherit}
 #cierre-isla .ci-chk.on{background:#e0a614;border-color:#e0a614}
-#cierre-isla .ci-name{flex:1;color:#111;font-size:13px;font-weight:600;cursor:pointer}
+#cierre-isla .ci-name{flex:1;color:#2E2E2E;font-size:13px;font-weight:600;cursor:pointer}
 #cierre-isla .ci-name:hover{color:#e0a614}
 #cierre-isla .ci-btn{width:100%;margin-top:10px;padding:10px;border:none;border-radius:12px;background:#f0eee6;color:#a8a495;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer}
-#cierre-isla .ci-btn.ready{background:#e0a614;color:#111}
+#cierre-isla .ci-btn.ready{background:#e0a614;color:#2E2E2E}
 .pnl h2 .sob-guardado,.sob-guardado{margin-left:10px;font-size:11px;font-weight:700;letter-spacing:.2px;color:#1e9e5a !important;opacity:0;transition:opacity .4s;vertical-align:middle}
 .sob-guardado.on{opacity:1}
 #cierre-isla .ci-bar{display:flex;align-items:center;gap:6px}
-#cierre-isla .ci-next{border:none;border-radius:999px;background:#111;color:#fff;padding:9px 16px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+#cierre-isla .ci-next{border:none;border-radius:999px;background:#2E2E2E;color:#fff;padding:9px 16px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14)}
 #cierre-isla .ci-next:active{transform:scale(.96)}
 .tk-lock{opacity:.45}
 @media(max-width:768px){#cierre-isla{bottom:calc(66px + env(safe-area-inset-bottom))}}
 </style>
+<link rel="stylesheet" href="tema-sitio.css?v=20261130a">
 </head>
 <body>
 <div id="cierre-isla"></div>
 <div class="hdr">
   <div style="display:flex;align-items:center;">
-    <img src="logo.png" height="26" style="display:block;vertical-align:middle;">
+    <img src="logo-dark.png" height="26" style="display:block;vertical-align:middle;">
   </div>
   <div class="hdr-right">
     <label>Semana</label>
     <input type="text" id="sem" value="" onchange="syncSemana(this.value)">
+    <button type="button" id="gkey-toggle" title="API Key Gemini" aria-label="API Key Gemini" onclick="var i=document.getElementById('gkey-input');i.classList.toggle('show');if(i.classList.contains('show'))i.focus()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></button>
     <input type="password" id="gkey-input" placeholder="API Key Gemini"
-      style="background:#222;color:#e0a614;border:1px solid #444;border-radius:4px;padding:3px 8px;font-size:11px;width:120px;font-family:monospace"
+      style="background:#2E2E2E;color:#e0a614;border:1px solid #444;border-radius:4px;padding:3px 8px;font-size:11px;width:120px;font-family:monospace"
       onchange="localStorage.setItem('pc4_gkey',this.value);flash('✓ API Key guardada')">
-    <button id="undo-btn" onclick="undoLast()" disabled style="background:#222;color:#aaa;border:1px solid #444;border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;opacity:.4;transition:opacity .2s" title="Deshacer último cambio (Fix #3)">↩ Deshacer</button>
+    <button id="undo-btn" onclick="undoLast()" disabled style="background:#2E2E2E;color:#aaa;border:1px solid #444;border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;font-family:inherit;cursor:pointer;opacity:.4;transition:opacity .2s" title="Deshacer último cambio (Fix #3)">↩ Deshacer</button>
     <span id="fmsg"></span>
   </div>
 </div>
@@ -2109,9 +2111,9 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
         <select id="datos-sem-sel" onchange="renderT()" style="margin:4px 0 8px;padding:6px 10px;border-radius:8px;border:1px solid #ddd;font-size:13px;font-family:inherit;background:#fff"><option value="">Semana actual</option></select>
         <div id="resumen-efec-nom"></div>
         <div class="bg">
-          <button class="ph-btn ph-gold" onclick="document.getElementById('fi').click()">📷 Subir reporte</button>
-          <button class="ph-btn ph-danger-outline" onclick="limpiarDatosSem()">🗑 Limpiar datos</button>
-          <button class="ph-btn ph-navy" onclick="addRow()">＋ Lavador</button>
+          <button class="ph-btn ph-gold" onclick="document.getElementById('fi').click()">Subir reporte</button>
+          <button class="ph-btn ph-danger-outline" onclick="limpiarDatosSem()">Limpiar datos</button>
+          <button class="ph-btn ph-navy" onclick="addRow()">+ Lavador</button>
         </div>
       </div>
       <div class="filtros">
@@ -2123,7 +2125,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
         </div>
         <span id="conteo"></span>
         <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
-          <input id="busq-inp" type="search" placeholder="🔍 Buscar lavador..." oninput="busquedaGlobal(this.value)" class="busq-inp">
+          <input id="busq-inp" type="search" placeholder="Buscar lavador" oninput="busquedaGlobal(this.value)" class="busq-inp">
           <button class="fbtn fbtn-csv" onclick="exportarCSV()" title="Exportar a Excel/CSV">⬇ CSV</button>
         </div>
       </div>
@@ -2153,7 +2155,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
         </tr></thead>
         <tbody id="tb"></tbody>
         <tfoot><tr>
-          <td data-label="" style="font-weight:900;color:#111">TOTALES</td>
+          <td data-label="" style="font-weight:900;color:#2E2E2E">TOTALES</td>
           <td data-label=""></td><td data-label=""></td>
           <td data-label="Autos" id="tg-autos" style="text-align:center;font-weight:700;color:#555">0</td>
           <td data-label="Comisión" id="tg-com"   style="text-align:right;font-weight:700;color:#555">$0</td>
@@ -2163,7 +2165,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
           <td data-label="Ahorro" id="tg-aho"   style="text-align:right;font-weight:700;color:#1c3a61">$0</td>
           <td data-label="Extra" id="tg-ext"   style="text-align:right;font-weight:700;color:#38a169">$0</td>
           <td data-label=""></td>
-          <td data-label="TOTAL" id="tg"       style="text-align:right;font-weight:900;font-size:14px;color:#111">$0</td>
+          <td data-label="TOTAL" id="tg"       style="text-align:right;font-weight:900;font-size:14px;color:#2E2E2E">$0</td>
           <td data-label=""></td>
         </tr></tfoot>
       </table>
@@ -2281,7 +2283,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div style="font-size:12px;font-weight:700">Total: $<span id="ins-total">0</span></div>
-          <button onclick="guardarInsumo()" style="background:#000;color:#e0a614;border:none;border-radius:6px;padding:6px 16px;font-size:11px;font-weight:700;cursor:pointer">Guardar compra</button>
+          <button onclick="guardarInsumo()" style="background:#2E2E2E;color:#e0a614;border:none;border-radius:6px;padding:6px 16px;font-size:11px;font-weight:700;cursor:pointer">Guardar compra</button>
         </div>
       </div>
       <div style="background:#fff;border-radius:12px;border:0.5px solid #e0ddd4;padding:18px 20px;margin-bottom:16px">
@@ -2424,7 +2426,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
     <div class="ph">
       <h2>Ahorros de Lavadores</h2>
       <div class="bg">
-        <button class="btn bk" onclick="abrirInicialAh(null)">📦 Saldo inicial</button>
+        <button class="btn bk" onclick="abrirInicialAh(null)">Saldo inicial</button>
         <button class="btn bk" style="background:#27ae60;border-color:#27ae60;color:#fff" onclick="abrirAbonoAh(null)">+ Abono</button>
         <button class="btn by" onclick="renderAhorros()">↻ Actualizar</button>
       </div>
@@ -2476,7 +2478,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
     <!-- SUB-PANEL: Pagos semanales -->
     <div class="spnl on" id="spnl-pagos">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap">
-        <p class="it" style="margin:0">Pago por día según turno (≤6h · 8h · 11h), faltas, incapacidades y descuentos de Food, Merch, deudas, IMSS, ISR e Infonavit. Configura el acuerdo de cada uno en ⚙.</p>
+        <p class="it" style="margin:0;display:none">Pago por día según turno (≤6h · 8h · 11h), faltas, incapacidades y descuentos de Food, Merch, deudas, IMSS, ISR e Infonavit. Configura el acuerdo de cada uno en ⚙.</p>
         <div style="display:flex;gap:8px">
           <select class="hist-select" id="coords-hist-sel" onchange="cargarSemanaHistCoords()">
             <option value="">Semana actual</option>
@@ -2601,14 +2603,14 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
     <div class="ph">
       <h2>Flujo de efectivo<span id="flujo-sem-lbl" style="color:#C8960C"></span></h2>
       <div class="bg">
-        <span style="font-size:11px;font-weight:700;color:#888;letter-spacing:.5px;text-transform:uppercase;">📅 Ver semana:</span>
+        <span>Semana</span>
         <select class="ph-btn ph-outline" id="flujo-sem-sel" onchange="cambiarSemanaFlujo()" title="Selecciona una semana para ver su flujo de efectivo">
           <option value="">Semana actual</option>
         </select>
         <button class="btn bn" id="fd-sync-btn" onclick="fdSyncCortes()" title="Trae los cortes del ERP (pestaña CORTE): cangurera − $1,000">↻ Cortes ERP</button>
         <button class="btn bn" onclick="cargarSemanaFlujoVacia()">Semana completa</button>
-        <button class="btn by" onclick="agregarDiaFlujo()">+ Día</button>
-        <button class="btn bk" onclick="guardarFlujo()">Guardar</button>
+        <button class="btn bn" onclick="agregarDiaFlujo()">+ Día</button>
+        <button class="btn by" onclick="guardarFlujo()">Guardar</button>
       </div>
     </div>
 
@@ -2618,29 +2620,20 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
       <aside id="fd-visor" class="fd-visor" aria-label="Resumen de sobres de la semana"></aside>
     </div>
 
-    <div class="card" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-bottom:20px">
-      <div>
-        <div style="font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#888;margin-bottom:2px">Subtotal Refugio</div>
-        <div style="font-size:18px;font-weight:700;color:#1c3a61" id="fl-tot-ref">$0</div>
-      </div>
-      <div>
-        <div style="font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#888;margin-bottom:2px">Subtotal Álamos</div>
-        <div style="font-size:18px;font-weight:700;color:#38a169" id="fl-tot-ala">$0</div>
-      </div>
-      <div style="margin-left:auto;background:var(--gold);color:#fff;border-radius:12px;padding:10px 20px">
-        <div style="font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;opacity:.85">Total semana</div>
-        <div style="font-size:22px;font-weight:800" id="fl-tot-total">$0</div>
-      </div>
+    <div class="fl-resumen">
+      <div class="fl-sub"><span class="lbl">Subtotal Refugio</span><span class="val" id="fl-tot-ref">$0</span></div>
+      <div class="fl-sub ala"><span class="lbl">Subtotal Álamos</span><span class="val" id="fl-tot-ala">$0</span></div>
+      <div class="fl-total"><div class="lbl">Total semana</div><div class="val" id="fl-tot-total">$0</div></div>
     </div>
 
     <!-- GRÁFICA DE FLUJO DIARIO (#5) -->
     <div id="flujo-chart-wrap" style="margin:6px 0;background:#fff;border:0.5px solid #e0ddd4;border-radius:10px;padding:8px 12px;display:none">
-      <div style="font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#aaa;margin-bottom:4px">📊 Ingresos diarios</div>
+      <div style="font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#aaa;margin-bottom:4px">Ingresos diarios</div>
       <div style="position:relative;height:90px"><canvas id="flujo-chart"></canvas></div>
     </div>
 
     <!-- HISTORIAL -->
-    <div style="font-size:12px;font-weight:900;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid #e0a614">Historial de semanas</div>
+    <div class="fl-hist-t">Historial de semanas</div>
     <div id="flujo-hist"></div>
   </div>
 
@@ -2648,7 +2641,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
   <div class="pnl" id="pnl-hist">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <h2 style="font-size:14px;font-weight:900">Historial</h2>
-      <input id="hist-buscar" type="search" placeholder="🔍 Buscar semana o lavador..." oninput="filtrarHist(this.value)" class="busq-inp" style="width:220px">
+      <input id="hist-buscar" type="search" placeholder="Buscar semana o lavador" oninput="filtrarHist(this.value)" class="busq-inp" style="width:220px">
     </div>
     <div id="hc"></div>
   </div>
@@ -2677,7 +2670,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
         </div>
         <span id="crm-conteo"></span>
         <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
-          <input id="crm-buscar" type="search" placeholder="🔍 Buscar nombre o teléfono..." oninput="crmBuscar(this.value)" class="busq-inp">
+          <input id="crm-buscar" type="search" placeholder="Buscar nombre o teléfono" oninput="crmBuscar(this.value)" class="busq-inp">
         </div>
       </div>
     </div>
@@ -2820,7 +2813,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
 <!-- Modal: ajustar saldo inicial (previo a registrar en la app) -->
 <div class="modal-overlay" id="ah-inicial-modal" onclick="if(event.target===this)cerrarInicialAh()">
   <div class="modal-box" style="width:380px">
-    <div class="modal-title">📦 Saldo inicial</div>
+    <div class="modal-title">Saldo inicial</div>
     <p style="font-size:12px;color:#777;margin-top:2px">El monto que ya tenía ahorrado antes de empezar a registrar en la app. Se suma al total, junto antes de las semanas.</p>
     <div id="ah-inicial-nombre-wrap" style="margin-top:8px;display:none">
       <label style="font-size:10px;font-weight:700;color:#888;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:5px">Lavador</label>
@@ -2985,7 +2978,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
   <!-- ─── BLOQUE 3: Fijos ─── -->
   <p class="section-title" style="margin-top:28px">Fijos</p>
   <div class="cmp-wrap full">
-    <div class="cmp-header white-black">🏠 Fijos por sucursal</div>
+    <div class="cmp-header white-black">Fijos por sucursal</div>
     <table class="cmp">
       <thead>
         <tr>
@@ -3344,7 +3337,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
     </div>
     <!-- Donut: Distribución de Gastos -->
     <div class="chart-card">
-      <div class="chart-card-header" style="background:#fff;color:#1A1A1A">Distribución de Gastos</div>
+      <div class="chart-card-header" style="background:#fff;color:#2E2E2E">Distribución de Gastos</div>
       <div class="chart-canvas-wrap"><canvas id="chart-gastos-donut"></canvas></div>
     </div>
     <!-- Línea: Tendencia Ingresos, Gastos y Utilidad -->
@@ -3486,7 +3479,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
 <div class="dpnl" id="dpnl-inventario">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
     <div>
-      <h2 style="font-size:18px;font-weight:700;color:#111;margin:0;letter-spacing:1px;">Inventario</h2>
+      <h2 style="font-size:18px;font-weight:700;color:#2E2E2E;margin:0;letter-spacing:1px;">Inventario</h2>
       <p style="font-size:11px;color:#999;margin:4px 0 0;letter-spacing:.5px;text-transform:uppercase;">Artículos · Costos · Existencias por sucursal</p>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -3501,7 +3494,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
   <!-- Lista de compras (auto: artículos bajo el mínimo por sucursal) -->
   <div id="inv-compras-wrap" style="margin-bottom:20px;display:none;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-      <h3 style="font-size:14px;font-weight:700;color:#111;margin:0;">🛒 Lista de compras</h3>
+      <h3 style="font-size:14px;font-weight:700;color:#2E2E2E;margin:0;">🛒 Lista de compras</h3>
       <button class="btn btn-outline" onclick="dash_copiarListaCompras()">📋 Copiar lista</button>
     </div>
     <div id="inv-compras" style="display:grid;gap:12px;"></div>
@@ -3638,7 +3631,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
       ¿Sumar al inventario?
     </div>
     <div style="background:#f7f6f3;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:#555;">
-      El concepto <strong id="inv-match-desc" style="color:#111;"></strong> coincide con
+      El concepto <strong id="inv-match-desc" style="color:#2E2E2E;"></strong> coincide con
       <strong id="inv-match-nombre" style="color:#C8960C;"></strong> en tu inventario.
     </div>
     <label style="font-size:10px;font-weight:700;color:#888;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:6px;">¿A qué sucursal entró?</label>
@@ -4844,7 +4837,7 @@ function renderT(){
     tr.innerHTML=`
       <td data-label="Nombre" style="position:relative;${isDoble?"border-left:3px solid #e0a614;":""}padding:5px 7px">
         <input type="text" value="${esc(row.nombre)}" onchange="ufNombre(${i},this.value)" style="width:90px">
-        ${row.nombre?`<button onclick="verPerfilLavador('${esc(row.nombre)}')" title="Ver historial de ${esc(row.nombre)}" style="background:none;border:none;cursor:pointer;font-size:11px;color:#C8960C;padding:0;vertical-align:middle">📈</button>`:""}
+        ${row.nombre?`<button onclick="verPerfilLavador('${esc(row.nombre)}')" title="Ver historial de ${esc(row.nombre)}" style="background:none;border:none;cursor:pointer;font-size:11px;color:#8C8C8C;padding:0;vertical-align:middle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></button>`:""}
         ${dobleTag}${esCoordLavador(row.nombre)?`<div style="font-size:9px;font-weight:700;color:#1c3a61;letter-spacing:.3px;margin-top:3px">→ se paga en Sueldos</div>`:""}
       </td>
       <td data-label="Sucursal" style="padding:5px 4px">${sucLabel}</td>
@@ -4857,7 +4850,7 @@ function renderT(){
         <input type="number" min="0" step="0.01" value="${row.merch||""}" oninput="uf(${i},'merch',+this.value)" style="width:60px;text-align:right;color:${num(row.merch)>0?"#e53e3e":"inherit"}" title="Doble clic: agregar concepto" ondblclick="editarConceptoMerch(${i})">
         <div ondblclick="editarConceptoMerch(${i})" style="font-size:9px;color:${row.merchConcepto?'#c0392b':'#ccc'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:64px;cursor:pointer" title="${esc(row.merchConcepto||'Doble clic para agregar concepto')}">${esc(row.merchConcepto||'+ concepto')}</div>
         ${_dmHtml}
-        ${num(row.merch)>100?`<button onclick="merchADeuda(${i})" title="Merch >$100 — convertir en deuda" style="display:block;margin-top:3px;background:#fff3cd;border:1px solid #e0a614;border-radius:5px;cursor:pointer;font-size:10px;font-weight:800;padding:2px 5px;color:#7a5c00;white-space:nowrap">📋→ A deuda</button>`:""}
+        ${num(row.merch)>100?`<button onclick="merchADeuda(${i})" title="Merch >$100 — convertir en deuda" style="display:block;margin-top:3px;background:#fff3cd;border:1px solid #e0a614;border-radius:5px;cursor:pointer;font-size:10px;font-weight:800;padding:2px 5px;color:#7a5c00;white-space:nowrap">→ A deuda</button>`:""}
       </td>
       <td data-label="Bono" style="padding:5px 4px">
         <input type="number" min="0" value="${row.bono||""}" oninput="uf(${i},'bono',+this.value)" style="width:62px;text-align:right;color:${num(row.bono)>0?"#38a169":"inherit"}" title="Doble clic: agregar concepto" ondblclick="editarConceptoBono(${i})">
@@ -4869,7 +4862,7 @@ function renderT(){
         <div ondblclick="editarConceptoExtra(${i})" style="font-size:9px;color:${row.extraConcepto?'#38a169':'#ccc'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:64px;cursor:pointer" title="${esc(row.extraConcepto||'Doble clic para agregar concepto')}">${esc(row.extraConcepto||'+ concepto')}</div>
       </td>
       <td class="deuda-cell" data-label="Deuda" style="padding:5px 7px">${deudaCell}</td>
-      <td data-label="Total a pagar" style="text-align:right;padding:6px 8px;background:${t>0?"#f0fff4":t<0?"#fff5f5":"#fafaf8"};border-left:2px solid ${t>0?"#38a169":t<0?"#e53e3e":"#eee"}">
+      <td data-label="Total a pagar" class="tot-cell ${t>0?"pos":t<0?"neg":"cero"}" style="text-align:right;padding:6px 8px">
         <div style="font-size:14px;font-weight:900;color:${t>0?"#276749":t<0?"#c53030":"#888"}">${fmt(t)}</div>
         ${desglose}
       </td>
@@ -5214,11 +5207,11 @@ function renderResumen(){
 
   // ── Ranking top 3 por autos ──
   const sorted=[...vis].sort((a,b)=>num(b.autos)-num(a.autos));
-  const medals=["🥇","🥈","🥉"];
+  const medals=["1","2","3"];
   const rankHTML=sorted.slice(0,3).map((r,i)=>`
     <div style="display:flex;align-items:center;gap:6px;padding:3px 0;font-size:11px;border-bottom:${i<2?"0.5px solid #f0ede8":"none"}">
-      <span style="font-size:14px">${medals[i]}</span>
-      <span style="font-weight:600;color:#111;flex:1">${r.nombre}</span>
+      <span class="rk-n">${medals[i]}</span>
+      <span style="font-weight:600;color:#2E2E2E;flex:1">${r.nombre}</span>
       <span style="color:#555">${num(r.autos)} autos</span>
       <span style="color:#1c3a61;font-weight:700;margin-left:6px">${fmt(_tot(r))}</span>
     </div>`).join("");
@@ -5240,7 +5233,7 @@ function renderResumen(){
       <div class="rsub">${margenAla!==null?`<span style="font-weight:700;color:${margenColor(margenAla)}">${margenAla}% nómina/ingresos</span>`:"lavadores"}</div>
     </div>
     ${nD>0?`<div class="rcard" style="border-left:3px solid #e53e3e"><div class="rl">Con deuda</div><div class="rv" style="color:#c0392b">${nD}</div><div class="rsub">lavadores</div></div>`:""}
-    ${sorted.length>=3?`<div class="rcard" style="min-width:220px;flex:2"><div class="rl" style="margin-bottom:8px">🏆 Top 3 esta semana</div>${rankHTML}</div>`:""}`;
+    ${sorted.length>=3?`<div class="rcard" style="min-width:220px;flex:2"><div class="rl" style="margin-bottom:8px">Top 3 esta semana</div>${rankHTML}</div>`:""}`;
 
 }
 
@@ -5320,7 +5313,7 @@ function _renderSucursalesLegacy(){
 
   // KPIs
   const kpiData=[
-    {label:"Total pagado",val:fmt(sumTotal),color:"#000",bg:"#e0a614"},
+    {label:"Total pagado",val:fmt(sumTotal),color:"#2E2E2E",bg:"#e0a614"},
     {label:"PC Refugio",val:fmt(sumRef),color:"#1c3a61",bg:"#e8edf5"},
     {label:"PC Álamos",val:fmt(sumAla),color:"#38a169",bg:"#e8f5ee"},
     {label:"Dist. Refugio",val:pctRef+"%",color:"#1c3a61",bg:"#fff"},
@@ -5329,7 +5322,7 @@ function _renderSucursalesLegacy(){
   ];
   kpiEl.innerHTML=kpiData.map(k=>`
     <div style="background:${k.bg};border-radius:12px;border:0.5px solid #e0ddd4;padding:18px 20px">
-      <div style="font-size:10px;color:${k.color=="#000"?"#333":k.color};font-weight:600;text-transform:uppercase;margin-bottom:4px">${k.label}</div>
+      <div style="font-size:10px;color:${k.color=="#2E2E2E"?"#333":k.color};font-weight:600;text-transform:uppercase;margin-bottom:4px">${k.label}</div>
       <div style="font-size:22px;font-weight:900;color:${k.color}">${k.val}</div>
     </div>`).join("");
 
@@ -5496,14 +5489,14 @@ function abrirCapturaMaual(){
   overlay.innerHTML=`
     <div style="background:#fff;border-radius:16px;padding:24px;width:min(520px,100%);max-height:90vh;overflow-y:auto;font-family:inherit">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-        <div style="font-size:16px;font-weight:700;color:#111">✏️ Captura manual</div>
+        <div style="font-size:16px;font-weight:700;color:#2E2E2E">✏️ Captura manual</div>
         <button onclick="this.closest('div[style*=fixed]').remove()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#aaa">✕</button>
       </div>
       <p style="font-size:12px;color:#888;margin-bottom:12px">Una línea por lavador. Formato: <strong>Nombre, Autos, Comisión</strong><br>Ejemplo: <code>Fercho, 9, 477</code></p>
       <textarea id="cm-txt" rows="14" placeholder="Fercho, 9, 477&#10;Jacobo, 28, 1916&#10;Jose Jr, 37, 2700&#10;Juan Lopez, 36, 2641" style="width:100%;font-size:13px;border:1px solid #e0ddd4;border-radius:8px;padding:10px;font-family:monospace;resize:vertical;box-sizing:border-box"></textarea>
       <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
         <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:8px 20px;border-radius:20px;border:1px solid #e0ddd4;background:#fff;cursor:pointer;font-size:12px;font-weight:700">Cancelar</button>
-        <button onclick="procesarCapturaManual()" style="padding:8px 20px;border-radius:20px;border:none;background:#111;color:#fff;cursor:pointer;font-size:12px;font-weight:700">Cargar datos →</button>
+        <button onclick="procesarCapturaManual()" style="padding:8px 20px;border-radius:20px;border:none;background:#2E2E2E;color:#fff;cursor:pointer;font-size:12px;font-weight:700">Cargar datos →</button>
       </div>
     </div>`;
   document.body.appendChild(overlay);
@@ -5817,7 +5810,7 @@ function abrirNuevaDeuda(prefill){
     </div>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:8px 14px;border-radius:5px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700;font-size:12px">Cancelar</button>
-      <button onclick="guardarDeuda()" style="padding:8px 14px;border-radius:5px;border:none;background:#e0a614;color:#000;cursor:pointer;font-weight:700;font-size:12px">Guardar deuda</button>
+      <button onclick="guardarDeuda()" style="padding:8px 14px;border-radius:5px;border:none;background:#e0a614;color:#2E2E2E;cursor:pointer;font-weight:700;font-size:12px">Guardar deuda</button>
     </div></div>`;
   document.body.appendChild(modal);
   function upd(){const t=parseFloat(document.getElementById("nd-tot").value)||0,p=parseInt(document.getElementById("nd-pag").value)||1;const pr=document.getElementById("nd-prev");if(t>0){pr.style.display="block";document.getElementById("nd-mpp").textContent=fmt(t/p)}else pr.style.display="none"}
@@ -5908,8 +5901,8 @@ function bsobreTermica(row, sem){
   let dc="";
   // Térmica: todo negro puro y sans-serif; negritas solo en nombre, comisión y total (los grises y la letra delgada salen punteados)
   const TKF="Arial,Helvetica,sans-serif";
-  const rowS=`display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:400;line-height:1.5;color:#000;font-family:${TKF};font-variant-numeric:tabular-nums`;
-  const subS=`display:flex;justify-content:space-between;font-size:10px;font-weight:400;line-height:1.4;color:#000;font-family:${TKF};font-variant-numeric:tabular-nums`;
+  const rowS=`display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:400;line-height:1.5;color:#2E2E2E;font-family:${TKF};font-variant-numeric:tabular-nums`;
+  const subS=`display:flex;justify-content:space-between;font-size:10px;font-weight:400;line-height:1.4;color:#2E2E2E;font-family:${TKF};font-variant-numeric:tabular-nums`;
   if(bono>0){
     dc+=`<div style="${rowS}"><span>Bono</span><span>+${fmt(bono)}</span></div>`;
     if(food>0) dc+=`<div style="${subS}"><span>Food cubierto por el bono</span><span>${fmt(food)}</span></div>`;
@@ -5939,31 +5932,31 @@ function bsobreTermica(row, sem){
 
   const W="260px";
   const FONT=TKF;
-  const SEP=`<div style="border-top:1px dashed #000;margin:4px 12px"></div>`;
+  const SEP=`<div style="border-top:1px dashed #2E2E2E;margin:4px 12px"></div>`;
 
-  return`<div class="sobre" style="width:${W};background:#fff;color:#000;font-family:${FONT};overflow:hidden;page-break-inside:avoid;break-inside:avoid">
+  return`<div class="sobre" style="width:${W};background:#fff;color:#2E2E2E;font-family:${FONT};overflow:hidden;page-break-inside:avoid;break-inside:avoid">
   <div style="padding:10px 12px 4px;text-align:center">
     <img src="${LOGO_V}" alt="PATIO CINCO" style="width:150px;height:auto;display:block;margin:0 auto 4px">
-    <div style="text-align:center;font-size:9px;letter-spacing:1.5px;color:#000;font-weight:400;text-transform:uppercase">LAVADORES · S${sem}</div>
+    <div style="text-align:center;font-size:9px;letter-spacing:1.5px;color:#2E2E2E;font-weight:400;text-transform:uppercase">LAVADORES · S${sem}</div>
   </div>
   ${SEP}
-  <div style="text-align:center;font-size:28px;font-weight:900;padding:8px 12px 2px;color:#000;line-height:1.1">${row.nombre}</div>
+  <div style="text-align:center;font-size:28px;font-weight:900;padding:8px 12px 2px;color:#2E2E2E;line-height:1.1">${row.nombre}</div>
   ${row._suc_lines
-    ? row._suc_lines.map(l=>`<div style="text-align:center;font-size:11px;color:#000;font-weight:400;padding:0 12px;line-height:1.6;font-variant-numeric:tabular-nums">${l.suc}: ${l.autos} autos · ${fmt(l.com)}</div>`).join("")
-      +`<div style="text-align:center;font-size:16px;font-weight:400;color:#000;padding:3px 12px 2px">Total: ${row.autos} autos</div>`
-    : `${row.sucursal?`<div style="text-align:center;font-size:11px;color:#000;font-weight:400;letter-spacing:1px;padding:0 12px">${row.sucursal}</div>`:""}${row.autos?`<div style="text-align:center;font-size:16px;font-weight:400;color:#000;padding:2px 12px 2px">${row.autos} autos</div>`:""}`
+    ? row._suc_lines.map(l=>`<div style="text-align:center;font-size:11px;color:#2E2E2E;font-weight:400;padding:0 12px;line-height:1.6;font-variant-numeric:tabular-nums">${l.suc}: ${l.autos} autos · ${fmt(l.com)}</div>`).join("")
+      +`<div style="text-align:center;font-size:16px;font-weight:400;color:#2E2E2E;padding:3px 12px 2px">Total: ${row.autos} autos</div>`
+    : `${row.sucursal?`<div style="text-align:center;font-size:11px;color:#2E2E2E;font-weight:400;letter-spacing:1px;padding:0 12px">${row.sucursal}</div>`:""}${row.autos?`<div style="text-align:center;font-size:16px;font-weight:400;color:#2E2E2E;padding:2px 12px 2px">${row.autos} autos</div>`:""}`
   }
   ${SEP}
-  <div style="border:2px solid #000;margin:2px 12px;padding:6px 8px;display:flex;flex-direction:column;align-items:center">
-    <div style="font-size:9px;font-weight:400;letter-spacing:1.5px;color:#000;text-transform:uppercase;text-align:center;margin-bottom:1px">${row._suc_lines?"COMISIÓN TOTAL":"COMISIÓN BRUTA"}</div>
-    <div style="font-size:24px;font-weight:900;color:#000;text-align:center">${fmt(com)}</div>
+  <div style="border:2px solid #2E2E2E;margin:2px 12px;padding:6px 8px;display:flex;flex-direction:column;align-items:center">
+    <div style="font-size:9px;font-weight:400;letter-spacing:1.5px;color:#2E2E2E;text-transform:uppercase;text-align:center;margin-bottom:1px">${row._suc_lines?"COMISIÓN TOTAL":"COMISIÓN BRUTA"}</div>
+    <div style="font-size:24px;font-weight:900;color:#2E2E2E;text-align:center">${fmt(com)}</div>
   </div>
   ${dc?`${SEP}<div style="padding:4px 12px 2px">${dc}</div>${SEP}`:`${SEP}`}
   <div style="text-align:center;padding:6px 12px 12px">
-    <div style="font-size:9px;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;color:#000;margin-bottom:1px">TOTAL A PAGAR</div>
-    <div style="font-size:24px;font-weight:900;color:#000">${fmt(total)}</div>
+    <div style="font-size:9px;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;color:#2E2E2E;margin-bottom:1px">TOTAL A PAGAR</div>
+    <div style="font-size:24px;font-weight:900;color:#2E2E2E">${fmt(total)}</div>
   </div>
-  ${saldoAcum>0?`<div style="text-align:center;padding:0 12px 10px;font-family:${FONT}"><span style="font-size:9px;font-weight:400;color:#000;letter-spacing:1px;text-transform:uppercase">Ahorro acumulado</span><br><span style="font-size:13px;font-weight:400;color:#000">${fmt(saldoAcum)}</span></div>`:""}
+  ${saldoAcum>0?`<div style="text-align:center;padding:0 12px 10px;font-family:${FONT}"><span style="font-size:9px;font-weight:400;color:#2E2E2E;letter-spacing:1px;text-transform:uppercase">Ahorro acumulado</span><br><span style="font-size:13px;font-weight:400;color:#2E2E2E">${fmt(saldoAcum)}</span></div>`:""}
 </div>`;
 }
 
@@ -6013,7 +6006,7 @@ function mostrarCola(){
   if(!modal){
     modal=document.createElement("div");
     modal.id="cola-modal";
-    modal.style.cssText="position:fixed;bottom:0;left:0;right:0;background:#000;color:#fff;z-index:9999;padding:14px 16px;font-family:'Segoe UI',sans-serif";
+    modal.style.cssText="position:fixed;bottom:0;left:0;right:0;background:#2E2E2E;color:#fff;z-index:9999;padding:14px 16px;font-family:'Segoe UI',sans-serif";
     document.body.appendChild(modal);
   }
 
@@ -6025,7 +6018,7 @@ function mostrarCola(){
         ${siguiente?`<div style="font-size:11px;color:#888;margin-top:2px">Siguiente: ${siguiente}</div>`:`<div style="font-size:11px;color:#38a169;margin-top:2px">✓ Último sobre</div>`}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button onclick="imprimirActual()" style="padding:10px 18px;background:#e0a614;color:#000;border:none;border-radius:6px;font-weight:900;font-size:13px;cursor:pointer">Imprimir</button>
+        <button onclick="imprimirActual()" style="padding:10px 18px;background:#e0a614;color:#2E2E2E;border:none;border-radius:6px;font-weight:900;font-size:13px;cursor:pointer">Imprimir</button>
         ${colaIndex+1 < total
           ? `<button onclick="siguienteEnCola()" style="padding:10px 14px;background:#1c3a61;color:#fff;border:none;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer">Saltar →</button>`
           : ""}
@@ -6211,7 +6204,7 @@ function printSeleccionado(){
   pa.style.cssText="display:block;position:fixed;top:0;left:0;width:58mm;background:#fff;padding:0;z-index:9999";
   pa.innerHTML=_tkH+
     `<div id="print-btns-t" style="position:fixed;bottom:12px;right:12px;display:flex;gap:8px">
-      <button onclick="window.print()" style="padding:10px 18px;background:#e0a614;color:#000;border:none;border-radius:6px;font-weight:900;font-size:13px;cursor:pointer">Imprimir</button>
+      <button onclick="window.print()" style="padding:10px 18px;background:#e0a614;color:#2E2E2E;border:none;border-radius:6px;font-weight:900;font-size:13px;cursor:pointer">Imprimir</button>
       <button onclick="closePrint()" style="padding:10px 14px;background:#333;color:#fff;border:none;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer">✕</button>
     </div>`;
   let style=document.getElementById("thermal-print-style");
@@ -6230,8 +6223,8 @@ function printSobres(){
   const pa=document.getElementById("print-area");
   pa.innerHTML=act.map(r=>bsobre(r,sem)).join("")+
     `<div style="position:fixed;bottom:16px;right:16px;z-index:999;display:flex;gap:8px" id="print-btns">
-      <button onclick="window.print()" style="padding:10px 20px;background:#e0a614;color:#000;border:none;border-radius:6px;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit">Imprimir ahora</button>
-      <button onclick="document.getElementById('print-area').innerHTML=''" style="padding:10px 16px;background:#000;color:#fff;border:none;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Cerrar</button>
+      <button onclick="window.print()" style="padding:10px 20px;background:#e0a614;color:#2E2E2E;border:none;border-radius:6px;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit">Imprimir ahora</button>
+      <button onclick="document.getElementById('print-area').innerHTML=''" style="padding:10px 16px;background:#2E2E2E;color:#fff;border:none;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Cerrar</button>
     </div>`;
   // mostrar el área y luego llamar print con delay
   pa.style.display="flex";
@@ -6576,14 +6569,14 @@ function renderLiquidaciones(){
     const r=lqCalc(l);
     const {sueldo,totalCom,totalPagar,totalAbonos,saldo}=r;
     return`<div style="background:#fff;border-radius:12px;border:0.5px solid #e0ddd4;overflow:hidden;margin-bottom:12px">
-      <div style="background:#f0ede6;color:#111;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0ddd4">
+      <div style="background:#f0ede6;color:#2E2E2E;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0ddd4">
         <div>
           <div style="font-weight:900;font-size:13px" id="lq-nom-${i}">${esc(l.nombre||"")}</div>
           <div style="font-size:10px;color:#888" id="lq-per-${i}">${esc(l.periodo||"")} · ${esc(l.concepto||"")}</div>
         </div>
         <div style="display:flex;gap:8px">
-          ${l.metas&&l.metas.length?`<button onclick="lqImagen(${i})" style="background:#fff;color:#111;border:1px solid #d8d2c2;border-radius:5px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer" title="Imagen de sus metas para mandársela">Enviar metas</button>`:""}
-          <button onclick="imprimirLiquidacion(${i})" style="background:#e0a614;color:#000;border:none;border-radius:5px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer">Imprimir</button>
+          ${l.metas&&l.metas.length?`<button onclick="lqImagen(${i})" style="background:#fff;color:#2E2E2E;border:1px solid #d8d2c2;border-radius:5px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer" title="Imagen de sus metas para mandársela">Enviar metas</button>`:""}
+          <button onclick="imprimirLiquidacion(${i})" style="background:#e0a614;color:#2E2E2E;border:none;border-radius:5px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer">Imprimir</button>
           <button onclick="delLiquidacion(${i})" style="background:none;border:none;color:#666;cursor:pointer;font-size:14px">✕</button>
         </div>
       </div>
@@ -6884,9 +6877,9 @@ function imprimirLiquidacion(i){
   const html=`<!DOCTYPE html><html><head><meta charset="UTF-8">
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'Helvetica Neue',Arial,sans-serif;color:#000;background:#fff;padding:20px;max-width:600px;margin:0 auto}
+    body{font-family:'Helvetica Neue',Arial,sans-serif;color:#2E2E2E;background:#fff;padding:20px;max-width:600px;margin:0 auto}
     .header{margin-bottom:20px}
-    .header-band{background:#000;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:0}
+    .header-band{background:#2E2E2E;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:0}
     .header-sub{padding:6px 20px 14px;border-bottom:3px solid #e0a614;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
     .doc-info{text-align:right;font-size:11px;color:#555}
     .doc-title{font-size:18px;font-weight:900;margin-bottom:4px}
@@ -6898,16 +6891,16 @@ function imprimirLiquidacion(i){
     .fila:last-child{border-bottom:none}
     .fila .lbl{color:#333;flex:1}
     .fila .val{font-weight:700;text-align:right}
-    .subtotal{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:8px 0;border-top:1.5px solid #000;margin-top:4px}
+    .subtotal{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:8px 0;border-top:1.5px solid #2E2E2E;margin-top:4px}
     .resumen{background:#f8f8f8;border-radius:8px;padding:14px;margin-top:8px}
     .res-fila{display:flex;justify-content:space-between;padding:5px 0;font-size:13px;border-bottom:1px solid #eee}
     .res-fila:last-child{border-bottom:none}
-    .total-final{background:#000;color:#e0a614;border-radius:8px;padding:14px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+    .total-final{background:#2E2E2E;color:#e0a614;border-radius:8px;padding:14px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}
     .total-final .lbl{font-size:13px;font-weight:700}
     .total-final .val{font-size:22px;font-weight:900}
     .nota{background:#e6f1fb;border-left:3px solid #1c3a61;padding:8px 10px;font-size:11px;color:#1c3a61;border-radius:4px;margin-top:12px}
     .firma{margin-top:40px;display:flex;gap:40px}
-    .firma-box{flex:1;border-top:1px solid #000;padding-top:6px;font-size:10px;color:#555;text-align:center}
+    .firma-box{flex:1;border-top:1px solid #2E2E2E;padding-top:6px;font-size:10px;color:#555;text-align:center}
     .footer{margin-top:30px;text-align:center;font-size:10px;color:#aaa;border-top:1px solid #eee;padding-top:10px}
     @media print{body{padding:10px}}
   </style></head><body>
@@ -6945,7 +6938,7 @@ function imprimirLiquidacion(i){
     <div class="resumen">
       <div class="res-fila"><span style="font-weight:700">Total a pagar</span><span style="font-weight:900">${fmt(totalPagar)}</span></div>
       ${(l.abonos||[]).map(a=>`<div class="res-fila"><span>Abono ${a.sem}${a.nota?' <span style="font-size:10px;color:#888">('+a.nota+')</span>':""}</span><span style="color:#38a169">-${fmt(a.monto)}</span></div>`).join("")}
-      <div class="res-fila" style="border-top:1.5px solid #000;margin-top:4px;padding-top:8px">
+      <div class="res-fila" style="border-top:1.5px solid #2E2E2E;margin-top:4px;padding-top:8px">
         <span style="font-weight:700">Total abonado</span>
         <span style="font-weight:900;color:#38a169">-${fmt(totalAbonos)}</span>
       </div>
@@ -6999,7 +6992,7 @@ function abrirLiquidacion(){
     <p style="font-size:11px;color:#aaa;margin-bottom:8px">Se le cargan las metas de su liquidación anterior (o el plan base). Metas, comisiones y abonos se editan desde la tarjeta.</p>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button onclick="this.closest('div[style*=fixed]').remove()" style="padding:8px 14px;border-radius:5px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700;font-size:12px">Cancelar</button>
-      <button onclick="guardarLiquidacion()" style="padding:8px 14px;border-radius:5px;border:none;background:#e0a614;color:#000;cursor:pointer;font-weight:700;font-size:12px">Crear</button>
+      <button onclick="guardarLiquidacion()" style="padding:8px 14px;border-radius:5px;border:none;background:#e0a614;color:#2E2E2E;cursor:pointer;font-weight:700;font-size:12px">Crear</button>
     </div>
   </div>`;
   document.body.appendChild(modal);
@@ -7647,7 +7640,7 @@ function renderFlujoHist(){
     <div style="background:#fff;border-radius:12px;border:0.5px solid #e0ddd4;margin-bottom:10px;overflow:hidden">
       <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
         <div>
-          <div style="font-weight:700;font-size:13px;color:#111">Semana ${h.semana}</div>
+          <div style="font-weight:700;font-size:13px;color:#2E2E2E">Semana ${h.semana}</div>
           <div style="font-size:10px;color:#888">${h.fecha} · ${h.dias?.length||0} días</div>
           ${diff?`<div style="font-size:10px;color:#e53e3e;margin-top:2px">⚠️ Total guardado (${fmt(storedTot)}) difiere del calculado — guarda para corregir</div>`:""}
         </div>
@@ -7658,7 +7651,7 @@ function renderFlujoHist(){
             <div style="font-weight:900;font-size:14px">Total: ${fmt(realTot)}</div>
           </div>
           <div style="display:flex;flex-direction:column;gap:4px">
-            <button onclick="toggleFlujoHistEdit(${idx})" style="background:#e0a614;color:#000;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer">✏️ Editar</button>
+            <button onclick="toggleFlujoHistEdit(${idx})" style="background:#e0a614;color:#2E2E2E;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer">✏️ Editar</button>
             <button onclick="eliminarFlujoHist(${idx})" style="background:#e53e3e;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer">✕ Borrar</button>
           </div>
         </div>
@@ -7720,7 +7713,7 @@ function renderFlujoHist(){
             </div>
           </div>`;}).join("")}
         <button onclick="guardarFlujoHistEdit(${idx})"
-          style="background:#111;color:#e0a614;border:none;border-radius:6px;padding:8px 18px;font-size:12px;font-weight:700;cursor:pointer;margin-top:4px">
+          style="background:#2E2E2E;color:#e0a614;border:none;border-radius:6px;padding:8px 18px;font-size:12px;font-weight:700;cursor:pointer;margin-top:4px">
           Guardar cambios</button>
       </div>
     </div>`;}).join("");
@@ -8294,7 +8287,7 @@ function renderCoordHist(){
       <div class="hh" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid #f0ede6">
         <div>
           <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#aaa;margin-bottom:2px">Semana</div>
-          <div style="font-size:14px;font-weight:700;color:#111">${h.semana}</div>
+          <div style="font-size:14px;font-weight:700;color:#2E2E2E">${h.semana}</div>
         </div>
         <span style="display:flex;align-items:center;gap:8px">
           <span style="font-size:16px;font-weight:700;color:#C8960C">${fmt(h.totalGeneral)}</span>
@@ -8306,10 +8299,10 @@ function renderCoordHist(){
       <div style="padding:8px 0">
         ${h.coords.map((c,j)=>`
         <div style="display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:${j<h.coords.length-1?"0.5px solid #f5f3ee":"none"}">
-          <div style="font-weight:700;font-size:13px;min-width:90px;color:#111">${esc(c.nombre)}</div>
+          <div style="font-weight:700;font-size:13px;min-width:90px;color:#2E2E2E">${esc(c.nombre)}</div>
           <div style="flex:1;min-width:0">
             <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <span style="font-size:11px;color:#888">${c.detalle?"Días":"Fijo"} <strong style="color:#111">${fmt(c.sueldo||0)}</strong></span>
+              <span style="font-size:11px;color:#888">${c.detalle?"Días":"Fijo"} <strong style="color:#2E2E2E">${fmt(c.sueldo||0)}</strong></span>
               ${(c.extra||0)>0?`<span style="font-size:11px;color:#888">Extra <strong style="color:#38a169">+${fmt(c.extra)}</strong></span>`:""}
               ${(c.comision||0)>0?`<span style="font-size:11px;color:#888">Com. <strong style="color:#1565C0">${fmt(c.comision)}</strong></span>`:""}
               ${c.lav?`<span style="font-size:11px;color:#888">Lavados <strong style="color:#1e7a47">${c.lav.neto<0?"−":"+"}${fmt(Math.abs(c.lav.neto))}</strong></span>`:""}
@@ -8338,7 +8331,7 @@ function renderCoordHist(){
               </div>`).join("")}
             </div>
           </div>`).join("")}
-        <button onclick="guardarCoordHistEdit(${idx})" style="background:#000;color:#e0a614;border:none;border-radius:6px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;margin-top:4px">Guardar cambios</button>
+        <button onclick="guardarCoordHistEdit(${idx})" style="background:#2E2E2E;color:#e0a614;border:none;border-radius:6px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;margin-top:4px">Guardar cambios</button>
       </div>
     </div>`).join("");
 }
@@ -8379,7 +8372,7 @@ function setSucTab(tab){
   ["pagos","performance","hist","ranking","insumos"].forEach(t=>{
     const btn=document.getElementById("suctab-"+t);
     const view=document.getElementById("suc-view-"+t);
-    if(btn){btn.classList.remove("ph-dark");btn.style.background=t===tab?"#111":"#f0ede6";btn.style.color=t===tab?"#fff":"#555";}
+    if(btn){btn.classList.remove("ph-dark");btn.style.background=t===tab?"#2E2E2E":"#f0ede6";btn.style.color=t===tab?"#fff":"#555";}
     if(view)view.style.display=t===tab?"block":"none";
   });
   if(tab==="performance"){dash_renderPerformance();renderPerfHist();renderPerfTrend();}
@@ -8678,11 +8671,11 @@ function renderRanking(){
   const fmt2=v=>"$"+Math.round(v).toLocaleString("es-MX");
   const alertEl=document.getElementById("ranking-alertas");
   alertEl.innerHTML=[
-    mejor?`<div style="background:#fff;border:0.5px solid #97C459;border-radius:12px;padding:14px"><div style="font-size:10px;font-weight:700;color:#3B6D11;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Mejor semana</div><div style="font-size:17px;font-weight:500;color:var(--color-text-primary,#111)">${mejor}</div><div style="font-size:12px;color:#3B6D11;margin-top:2px">${fmt2(totAct[mejor])}</div></div>`:"",
-    mayorSubida?`<div style="background:#fff;border:0.5px solid var(--color-border-tertiary,#eee);border-radius:12px;padding:14px"><div style="font-size:10px;font-weight:700;color:#185FA5;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Mayor crecimiento</div><div style="font-size:17px;font-weight:500;color:var(--color-text-primary,#111)">${mayorSubida}</div><div style="font-size:12px;color:#3B6D11;margin-top:2px">↑ ${fmt2(totAct[mayorSubida]-totAnt[mayorSubida])} vs sem. ant.</div></div>`:"",
-    mayorCaida&&totAnt[mayorCaida]!==undefined&&totAct[mayorCaida]<totAnt[mayorCaida]?`<div style="background:#fff;border:0.5px solid #F09595;border-radius:12px;padding:14px"><div style="font-size:10px;font-weight:700;color:#A32D2D;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Mayor caída</div><div style="font-size:17px;font-weight:500;color:var(--color-text-primary,#111)">${mayorCaida}</div><div style="font-size:12px;color:#A32D2D;margin-top:2px">↓ ${fmt2(totAnt[mayorCaida]-totAct[mayorCaida])} vs sem. ant.</div></div>`:"",
-    rachaBaja?`<div style="background:#fff;border:0.5px solid #F09595;border-radius:12px;padding:14px"><div style="font-size:10px;font-weight:700;color:#A32D2D;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">3 sem. a la baja</div><div style="font-size:17px;font-weight:500;color:var(--color-text-primary,#111)">${rachaBaja}</div><div style="font-size:12px;color:#A32D2D;margin-top:2px">Tendencia negativa</div></div>`:"",
-    `<div style="background:#f7f6f3;border-radius:12px;padding:14px"><div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Total pagado</div><div style="font-size:17px;font-weight:500;color:var(--color-text-primary,#111)">${fmt2(totalSem)}</div><div style="font-size:12px;color:#888;margin-top:2px">Promedio ${fmt2(promedio)}</div></div>`,
+    mejor?`<div style="background:#fff;border:0.5px solid #97C459;border-radius:12px;padding:14px"><div style="font-size:10px;font-weight:700;color:#3B6D11;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Mejor semana</div><div style="font-size:17px;font-weight:500;color:var(--color-text-primary,#2E2E2E)">${mejor}</div><div style="font-size:12px;color:#3B6D11;margin-top:2px">${fmt2(totAct[mejor])}</div></div>`:"",
+    mayorSubida?`<div style="background:#fff;border:0.5px solid var(--color-border-tertiary,#eee);border-radius:12px;padding:14px"><div style="font-size:10px;font-weight:700;color:#185FA5;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Mayor crecimiento</div><div style="font-size:17px;font-weight:500;color:var(--color-text-primary,#2E2E2E)">${mayorSubida}</div><div style="font-size:12px;color:#3B6D11;margin-top:2px">↑ ${fmt2(totAct[mayorSubida]-totAnt[mayorSubida])} vs sem. ant.</div></div>`:"",
+    mayorCaida&&totAnt[mayorCaida]!==undefined&&totAct[mayorCaida]<totAnt[mayorCaida]?`<div style="background:#fff;border:0.5px solid #F09595;border-radius:12px;padding:14px"><div style="font-size:10px;font-weight:700;color:#A32D2D;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Mayor caída</div><div style="font-size:17px;font-weight:500;color:var(--color-text-primary,#2E2E2E)">${mayorCaida}</div><div style="font-size:12px;color:#A32D2D;margin-top:2px">↓ ${fmt2(totAnt[mayorCaida]-totAct[mayorCaida])} vs sem. ant.</div></div>`:"",
+    rachaBaja?`<div style="background:#fff;border:0.5px solid #F09595;border-radius:12px;padding:14px"><div style="font-size:10px;font-weight:700;color:#A32D2D;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">3 sem. a la baja</div><div style="font-size:17px;font-weight:500;color:var(--color-text-primary,#2E2E2E)">${rachaBaja}</div><div style="font-size:12px;color:#A32D2D;margin-top:2px">Tendencia negativa</div></div>`:"",
+    `<div style="background:#f7f6f3;border-radius:12px;padding:14px"><div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Total pagado</div><div style="font-size:17px;font-weight:500;color:var(--color-text-primary,#2E2E2E)">${fmt2(totalSem)}</div><div style="font-size:12px;color:#888;margin-top:2px">Promedio ${fmt2(promedio)}</div></div>`,
     conBaja>0?`<div style="background:#f7f6f3;border-radius:12px;padding:14px"><div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Bajaron vs ant.</div><div style="font-size:17px;font-weight:500;color:#A32D2D">${conBaja}</div><div style="font-size:12px;color:#888;margin-top:2px">lavador${conBaja!==1?"es":""}</div></div>`:""
   ].join("");
 
@@ -8705,10 +8698,10 @@ function renderRanking(){
       const sucLabel=sRow?.sucursal?`<span style="font-size:10px;color:#aaa;margin-left:4px">${sRow.sucursal}</span>`:"";
       return`<div style="display:grid;grid-template-columns:32px 1fr 160px 80px;gap:8px;align-items:center;padding:9px 0;border-bottom:0.5px solid #f0f0f0;background:${rowBg}">
         <span style="font-size:13px">${medals[i]||`<span style="font-size:12px;color:#aaa">${i+1}</span>`}</span>
-        <div><span style="font-size:13px;font-weight:500;color:#111">${n}</span>${sucLabel}</div>
+        <div><span style="font-size:13px;font-weight:500;color:#2E2E2E">${n}</span>${sucLabel}</div>
         <div style="text-align:right">
           <div style="height:5px;background:#eee;border-radius:3px;margin-bottom:4px"><div style="width:${pct}%;height:5px;background:#1c3a61;border-radius:3px"></div></div>
-          <span style="font-size:13px;font-weight:500;color:#111">${fmt2(tot)}</span>
+          <span style="font-size:13px;font-weight:500;color:#2E2E2E">${fmt2(tot)}</span>
         </div>
         <div style="text-align:right;font-size:11px;font-weight:500;color:${diffColor}">${diffStr}</div>
       </div>`;
@@ -8739,7 +8732,7 @@ function renderRanking(){
       const trend=valsFil.length>=2?(valsFil[0]>valsFil[valsFil.length-1]?"↑":"↓"):"";
       const trendColor=trend==="↑"?"#3B6D11":trend==="↓"?"#A32D2D":"#888";
       return`<tr style="background:${i%2?"#fafafa":"#fff"}">
-        <td style="padding:6px 8px;font-weight:500;color:#111">${n}</td>
+        <td style="padding:6px 8px;font-weight:500;color:#2E2E2E">${n}</td>
         ${vals.map(v=>{const c=hmColor(v);return`<td style="padding:4px;text-align:center"><span style="display:inline-block;background:${c.bg};color:${c.fg};border-radius:6px;padding:3px 6px;font-size:11px;min-width:48px">${v!==null?fmt2(v):"—"}</span></td>`;}).join("")}
         <td style="padding:6px 8px;text-align:right;font-size:12px;font-weight:500;color:${trendColor}">${fmt2(prom)} ${trend}</td>
       </tr>`;
@@ -9010,11 +9003,11 @@ function renderPerfHist(){
   if(!perfHist.length){el.innerHTML='<p class="it">Sin historial aún. Guarda una semana primero.</p>';return;}
   el.innerHTML=perfHist.map((h,idx)=>`
     <div style="border:0.5px solid #e5e2d8;border-radius:16px;margin-bottom:8px;overflow:hidden">
-      <div style="background:#1a1a1a;color:#e0a614;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px">
+      <div style="background:#2E2E2E;color:#e0a614;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px">
         <span><b>S${h.semana}</b> · ${h.suc}</span>
         <span style="display:flex;gap:8px;align-items:center">
           <span style="color:#aaa;font-size:10px">${h.fecha}</span>
-          <button onclick="togglePerfHist(${idx})" style="background:#e0a614;color:#000;border:none;border-radius:4px;padding:2px 8px;font-size:10px;font-weight:700;cursor:pointer">ver</button>
+          <button onclick="togglePerfHist(${idx})" style="background:#e0a614;color:#2E2E2E;border:none;border-radius:4px;padding:2px 8px;font-size:10px;font-weight:700;cursor:pointer">ver</button>
           <button onclick="elimPerfHist(${idx})" style="background:#e53e3e;color:#fff;border:none;border-radius:4px;padding:2px 8px;font-size:10px;font-weight:700;cursor:pointer">✕</button>
         </span>
       </div>
@@ -9394,7 +9387,7 @@ function crmPintarHilo(tel){
   hilo.innerHTML = msgs.map(m=>{
     const out = m.dir==="out";
     const hora = m.ts ? new Date(m.ts).toLocaleString("es-MX",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) : "";
-    return `<div style="align-self:${out?'flex-end':'flex-start'};max-width:75%;background:${out?'var(--gold)':'#fff'};color:${out?'#fff':'#111'};border:${out?'none':'1px solid #e8e0cc'};border-radius:14px;padding:7px 11px;font-size:12.5px">
+    return `<div style="align-self:${out?'flex-end':'flex-start'};max-width:75%;background:${out?'var(--gold)':'#fff'};color:${out?'#fff':'#2E2E2E'};border:${out?'none':'1px solid #e8e0cc'};border-radius:14px;padding:7px 11px;font-size:12.5px">
       <div>${esc(m.texto||"")}</div>
       <div style="font-size:9px;opacity:.7;margin-top:3px;text-align:right">${hora}</div>
     </div>`;
@@ -9977,7 +9970,7 @@ function verPerfilLavador(nombre){
   ov.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px";
   ov.innerHTML=`
     <div style="background:#fff;border-radius:16px;width:min(560px,100%);max-height:85vh;overflow-y:auto;font-family:inherit">
-      <div style="background:#111;color:#fff;padding:16px 20px;border-radius:16px 16px 0 0;display:flex;justify-content:space-between;align-items:center">
+      <div style="background:#2E2E2E;color:#fff;padding:16px 20px;border-radius:16px 16px 0 0;display:flex;justify-content:space-between;align-items:center">
         <div>
           <div style="font-size:16px;font-weight:700">${nombre}</div>
           <div style="font-size:11px;color:#aaa;margin-top:2px">${datos[0]?.row?.sucursal||""} · ${datos.length} semanas registradas</div>
@@ -9988,7 +9981,7 @@ function verPerfilLavador(nombre){
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
           <div style="background:#f7f6f3;border-radius:10px;padding:12px;text-align:center">
             <div style="font-size:10px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Prom. autos</div>
-            <div style="font-size:22px;font-weight:500;color:#111">${promAutos}</div>
+            <div style="font-size:22px;font-weight:500;color:#2E2E2E">${promAutos}</div>
           </div>
           <div style="background:#f7f6f3;border-radius:10px;padding:12px;text-align:center">
             <div style="font-size:10px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Prom. pago</div>
@@ -10054,7 +10047,7 @@ function exportarCSV(){
 // ══════════════════════════════════════════════════════════════════════════════
 (function initPWA(){
   // Manifest dinámico
-  const mf={name:"Patio Cinco",short_name:"PC Sobres",start_url:"./sobres.html",display:"standalone",background_color:"#111111",theme_color:"#C8960C",icons:[{src:"https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Car/3D/car_3d.png",sizes:"512x512",type:"image/png"}]};
+  const mf={name:"Patio Cinco",short_name:"PC Sobres",start_url:"./sobres.html",display:"standalone",background_color:"#2E2E2E",theme_color:"#C8960C",icons:[{src:"https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Car/3D/car_3d.png",sizes:"512x512",type:"image/png"}]};
   const mfBlob=new Blob([JSON.stringify(mf)],{type:"application/manifest+json"});
   const mfUrl=URL.createObjectURL(mfBlob);
   const link=document.createElement("link");link.rel="manifest";link.href=mfUrl;document.head.appendChild(link);
@@ -10520,7 +10513,7 @@ function dash_renderInventario() {
   const totalCompras = listaCompras.reduce((s,c)=>s+(c.costoEst||0),0);
 
   resumen.innerHTML = [
-    {label:'Artículos', val: totalArt, color:'#111'},
+    {label:'Artículos', val: totalArt, color:'#2E2E2E'},
     {label:'Valor en inventario', val: fmtInv(valorTotal), color:'#2E7D32'},
     {label:'Urgentes / agotados', val: sinStock, color: sinStock > 0 ? '#C62828' : '#999'},
     {label:'Por comprar', val: listaCompras.length ? `${listaCompras.length}${totalCompras?` (${fmtInv(totalCompras)})`:''}` : '—', color: listaCompras.length ? '#C62828' : '#999'},
@@ -10547,7 +10540,7 @@ function dash_renderInventario() {
       return `<span style="font-weight:700;color:${color};">${raw!=null && raw!=='' ? esc(String(raw)) : '—'}</span>`;
     };
     return `<tr>
-      <td class="td-label" style="font-weight:600;color:#111;">${item.nombre||'—'}
+      <td class="td-label" style="font-weight:600;color:#2E2E2E;">${item.nombre||'—'}
         ${item.notas?`<div style="font-size:10px;color:#bbb;font-weight:400;margin-top:2px;">${item.notas}</div>`:''}
       </td>
       <td><span style="background:#f0f0f0;color:#555;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;">${item.categoria||'—'}</span></td>
@@ -10601,13 +10594,13 @@ function dash_renderListaCompras(lista){
     const total=arr.reduce((s,a)=>s+(a.costoEst||0),0);
     return `<div style="background:#fff;border:0.5px solid #f0c6c6;border-left:4px solid #C62828;border-radius:10px;padding:14px 18px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-weight:700;color:#111;font-size:13px;">${suc}</span>
+        <span style="font-weight:700;color:#2E2E2E;font-size:13px;">${suc}</span>
         ${total?`<span style="font-size:12px;color:#C62828;font-weight:700;">${fmtInv(total)} estimado</span>`:''}
       </div>
       ${arr.map(a=>`
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#555;padding:4px 0;border-top:1px solid #f5f5f5;">
           <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${INV_ESTADO_COLOR[a.estado]};margin-right:6px;"></span>${a.nombre}</span>
-          <span style="font-weight:700;color:#111;">${a.faltante!=null?`comprar ${a.faltante}${a.costoEst?` · ${fmtInv(a.costoEst)}`:''}`:`tiene: ${a.existe}`}</span>
+          <span style="font-weight:700;color:#2E2E2E;">${a.faltante!=null?`comprar ${a.faltante}${a.costoEst?` · ${fmtInv(a.costoEst)}`:''}`:`tiene: ${a.existe}`}</span>
         </div>`).join('')}
     </div>`;
   }).join('');
@@ -11515,11 +11508,11 @@ function dash_renderDashboard() {
       </div>
       <div class="acc-body${wasOpen ? ' open' : ''}" id="acc-body-${id}">${rowsHtml}</div>`;
   }
-  let expHtml = dash_accGroup('ref', '#C8960C', '🏠 Refugio', s.refTotal,
+  let expHtml = dash_accGroup('ref', '#F0AD01', 'Refugio', s.refTotal,
     [['Renta',s.refRenta],['Servicios',s.refServ],['Comisiones',s.refCom],
      ['Insumos CW',s.refIns],['Nómina CW',s.refNomCw],['Nómina Food',s.refNom],
      ['Insumos Food',s.refInsf],['Gasto Opp / Otros',s.refOtros]]);
-  expHtml += dash_accGroup('ala', '#1c3a61', '🏠 Álamos', s.alaTotal,
+  expHtml += dash_accGroup('ala', '#4BA8CB', 'Álamos', s.alaTotal,
     [['Renta',s.alaRenta],['Servicios',s.alaServ],['Comisiones',s.alaCom],
      ['Insumos CW',s.alaIns],['Nómina CW',s.alaNomCw],['Nómina Food',s.alaNom],
      ['Insumos Food',s.alaInsf],['Gasto Opp / Otros',s.alaOtros]]);
@@ -12228,7 +12221,7 @@ const PF_SEM_INICIO = '43/2026';      // la base de AppSheet llega hasta la S43
 const PF_ALERTA_SEM = 3;              // avisar si llega en ≤3 semanas a su ritmo
 const PF_RANGOS = [  // colores del Manual Maestro (2.2 Escalera Gladiadora)
   {n:'Washer',   min:0,     fg:'#fff', bg:'#9e9e9e', bar:'#9e9e9e'},
-  {n:'Pro',      min:500,   fg:'#111', bg:'#f8ba00', bar:'#f8ba00'},
+  {n:'Pro',      min:500,   fg:'#2E2E2E', bg:'#f8ba00', bar:'#f8ba00'},
   {n:'Master',   min:2000,  fg:'#fff', bg:'#1a4fad', bar:'#1a4fad'},
   {n:'Elite',    min:5000,  fg:'#fff', bg:'#2e7d32', bar:'#2e7d32'},
   {n:'Champion', min:10000, fg:'#fff', bg:'#c62828', bar:'#c62828'},
@@ -12409,7 +12402,7 @@ function pf_chip(r){ return `<span class="pf-chip" style="color:${r.fg};backgrou
 function pf_color(k, v){
   if(v===null || v===undefined || v==='') return '#bbb';
   const x = parseFloat(v);
-  if(k==='puntos') return x<0 ? '#C62828' : '#111';
+  if(k==='puntos') return x<0 ? '#C62828' : '#2E2E2E';
   if(k==='hits' || k==='lavDiarios') return x>0 ? '#2E7D32' : '#999';
   if(k==='entregas') return x>=70 ? '#2E7D32' : x>=50 ? '#E65100' : '#C62828';
   if(['calidad','strikes','retardos','falta'].includes(k)) return x>0 ? '#C62828' : '#bbb';
@@ -12494,7 +12487,7 @@ function an_spark(vals, color, id){
   const [lx,ly]=pts[pts.length-1];
   return `<svg class="an-k-sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".18"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${line} L${W} ${H} L0 ${H} Z" fill="url(#g${id})"/><path d="${line}" fill="none" stroke="${color}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${lx}" cy="${ly}" r="2.6" fill="${color}"/></svg>`;
 }
-const AN_SUCS = [['PC Refugio','#1c3a61','Refugio'],['PC Álamos','#14AACE','Álamos'],['PC La Loma','#b07a45','La Loma']];
+const AN_SUCS = [['PC Refugio','#F0AD01','Refugio'],['PC Álamos','#4BA8CB','Álamos'],['PC La Loma','#b07a45','La Loma']];
 function an_sucColor(s){ const x=AN_SUCS.find(([n])=>normN(n)===normN(s)); return x?x[1]:'#888'; }
 function an_splitN(parts){ // parts: [[valor, color, etiqueta]]
   const t=parts.reduce((a,p)=>a+p[0],0)||1;
@@ -12561,7 +12554,7 @@ function an_renderResumen(sems){
     series.forEach(([s,c],q)=>{ const v=val(w,s), h=v/mx*H; const last=j===ws.length-1;
       svg += `<rect x="${x0+q*(bw+3)}" y="${H-h}" width="${bw}" height="${Math.max(h,1)}" rx="4" fill="${c}" opacity="${last?1:.55}"><title>${s.replace('PC ','')} ${pf_semCorta(w.sem)}: ${v} autos</title></rect>`;
       if(last && v) svg += `<text x="${x0+q*(bw+3)+bw/2}" y="${H-h-5}" font-size="10" text-anchor="middle" fill="#555" font-weight="700">${v}</text>`; });
-    svg += `<text x="${j*gw+gw/2}" y="${H+16}" font-size="10" text-anchor="middle" fill="${j===ws.length-1?'#111':'#aaa'}" font-weight="${j===ws.length-1?700:400}">${pf_semCorta(w.sem)}</text>`;
+    svg += `<text x="${j*gw+gw/2}" y="${H+16}" font-size="10" text-anchor="middle" fill="${j===ws.length-1?'#2E2E2E':'#aaa'}" font-weight="${j===ws.length-1?700:400}">${pf_semCorta(w.sem)}</text>`;
   });
   svg += '</svg>';
   ch.innerHTML = `<div class="an-ct"><div class="pf-alert-t" style="margin:0">Autos por semana</div><div class="an-leg">${series.map(([s,c])=>`<span><i style="background:${c}"></i>${s.replace('PC ','')}</span>`).join('')}</div></div>${svg}`;
@@ -12581,7 +12574,7 @@ function an_renderResumen(sems){
   lista.filter(e=>e.c.semanas!==null && e.c.semanas<=PF_ALERTA_SEM).forEach(e=>items.push(['#e0a614', `${esc(e.nombre)} · a ${pf_fmtN(e.c.faltan)} de ${e.c.rg.next.n}`, `~${e.c.semanas} sem a su ritmo`, e.nombre]));
   lista.filter(e=>e.c.subio).forEach(e=>items.push(['#2E7D32', `${esc(e.nombre)} subió a ${e.c.subio.a.n}`, 'Revisa sus beneficios en Equipo', e.nombre]));
   const mesP = lm_mesDefault();
-  if(mesP){ const faltan = lm_sucsActivas(mesP.key).filter(s=>an_sucOk(s) && !lm_entry(mesP.key,s)); if(faltan.length) items.push(['#111', 'Lavador del mes por nombrar', `${mesP.label} · ${faltan.map(s=>s.replace('PC ','')).join(' y ')}`]); }
+  if(mesP){ const faltan = lm_sucsActivas(mesP.key).filter(s=>an_sucOk(s) && !lm_entry(mesP.key,s)); if(faltan.length) items.push(['#2E2E2E', 'Lavador del mes por nombrar', `${mesP.label} · ${faltan.map(s=>s.replace('PC ','')).join(' y ')}`]); }
   at.innerHTML = `<div class="pf-alert-t">Atención · ${pf_semCorta(W.sem)}</div>` + (items.length ? items.map(([c,t,s,n])=>
     `<div class="an-al"${n?` onclick="pf_ficha('${esc(n).replace(/'/g,"\\'")}')" style="cursor:pointer"`:''}><span class="an-dot" style="background:${c}"></span><div><b>${t}</b><span>${s}</span></div></div>`).join('')
     : '<div class="an-al"><span class="an-dot" style="background:#2E7D32"></span><div><b>Todo en orden</b><span>Sin alertas esta semana</span></div></div>');
@@ -13344,8 +13337,8 @@ function tkCoordLista(){
 
 function bcoordTicket(t,sem){
   const F="Arial,Helvetica,sans-serif";
-  const SEP=`<div style="border-top:1px dashed #000;margin:4px 12px"></div>`;
-  const rowS=`display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:400;line-height:1.5;color:#000;font-family:${F};font-variant-numeric:tabular-nums`;
+  const SEP=`<div style="border-top:1px dashed #2E2E2E;margin:4px 12px"></div>`;
+  const rowS=`display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:400;line-height:1.5;color:#2E2E2E;font-family:${F};font-variant-numeric:tabular-nums`;
   const L=(lbl,v,sig)=>`<div style="${rowS}"><span>${lbl}</span><span>${sig}${fmt(v)}</span></div>`;
   let mas="",menos="";
   if(t.extra>0)mas+=L("Extra / Bono",t.extra,"+");
@@ -13369,7 +13362,7 @@ function bcoordTicket(t,sem){
       const v=t.dias[k]||"";
       return `<div style="flex:1;text-align:center;font-family:${F};line-height:1.35"><div style="font-size:9px;font-weight:400">${d}</div><div style="font-size:11px;font-weight:400">${TK_DIA_S[v]||v}</div></div>`;}).join("")}</div>`:"";
   const res=t.det?coResumen(t.det,t.seguro):"";
-  return `<div class="sobre" style="width:260px;background:#fff;color:#000;font-family:${F};overflow:hidden;page-break-inside:avoid;break-inside:avoid">
+  return `<div class="sobre" style="width:260px;background:#fff;color:#2E2E2E;font-family:${F};overflow:hidden;page-break-inside:avoid;break-inside:avoid">
   <div style="padding:10px 12px 4px;text-align:center">
     <img src="${LOGO_V}" alt="PATIO CINCO" style="width:150px;height:auto;display:block;margin:0 auto 4px">
     <div style="font-size:9px;letter-spacing:1.5px;font-weight:400;text-transform:uppercase">COORDINADORES · S${esc(String(sem||""))}</div>
@@ -13379,7 +13372,7 @@ function bcoordTicket(t,sem){
   ${strip}
   ${res?`<div style="text-align:center;font-size:10px;font-weight:400;padding:0 10px 4px;line-height:1.4">${res}</div>`:""}
   ${SEP}
-  <div style="border:2px solid #000;margin:2px 12px;padding:6px 8px;text-align:center">
+  <div style="border:2px solid #2E2E2E;margin:2px 12px;padding:6px 8px;text-align:center">
     <div style="font-size:9px;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1px">${t.porTarifa?"PAGO POR DÍAS":"SUELDO SEMANAL"}</div>
     <div style="font-size:22px;font-weight:900">${fmt(t.base)}</div>
   </div>
@@ -13725,7 +13718,7 @@ function chCo(id){return chData().coords.find(c=>c.id===id);}
 function chTxt(hex){
   const h=(hex||"#999").replace("#","");const n=parseInt(h.length===3?h.split("").map(x=>x+x).join(""):h,16);
   const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
-  return (0.299*r+0.587*g+0.114*b)/255<0.6?"#fff":"#1a1a1a";
+  return (0.299*r+0.587*g+0.114*b)/255<0.6?"#fff":"#2E2E2E";
 }
 function chH(x){const h=Math.floor(x),m=Math.round((x-h)*60);return h+":"+(m<10?"0":"")+m;}
 function chRango(){
@@ -14024,7 +14017,7 @@ function renderVac(){
     const salen=lavs.filter(l=>{const x=V.pers[l.id];return x&&(x.per===p.id||x.per==="ambos");}).length;
     const dd=cob.filter(c=>c.f>=p.ini&&c.f<=p.fin);
     const falta=sinMin?0:Math.max(0,...dd.map(c=>c.min?c.min-c.hay:0));
-    const color=sinMin?"#111":falta?"#c0392b":"#27ae60";
+    const color=sinMin?"#2E2E2E":falta?"#c0392b":"#27ae60";
     return `<div class="ah-kpi"><div class="ah-kpi-val" style="color:${color}">${salen}</div>
       <div class="ah-kpi-lbl">Salen en ${p.nombre}</div>
       <div class="va-kpi-sub">${vaRango(p)}${sinMin?"":falta?` · <b style="color:#c0392b">faltan ${falta}</b>`:" · cubierto"}</div></div>`;}).join("");
