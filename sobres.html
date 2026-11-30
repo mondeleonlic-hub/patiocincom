@@ -7142,11 +7142,11 @@ function fdRolarSemana(){
   const semDias=fdSemanaDeDias(flujoDias);
   if(!sem||!semDias||fdSemNum(semDias)>=fdSemNum(sem)) return false;
   const conDatos=flujoDias.some(d=>montoRef(d)+montoAla(d)+(+d.ref?.gasto||0)+(+d.ala?.gasto||0)>0);
-  if(conDatos){
-    const idx=flujoHist.findIndex(w=>w&&w.semana===semDias);
+  // Solo se archiva si esa semana NO está guardada; una semana ya guardada nunca se sobrescribe
+  if(conDatos&&!flujoHist.some(w=>w&&w.semana===semDias)){
     const entry={semana:semDias,fecha:new Date().toLocaleDateString("es-MX"),dias:JSON.parse(JSON.stringify(flujoDias))};
     _recalcFlujoEntry(entry);
-    if(idx>=0) flujoHist[idx]=entry; else flujoHist=[entry,...flujoHist].slice(0,30);
+    flujoHist=[entry,...flujoHist].slice(0,30);
     sv("pc4_flujo",flujoHist);
   }
   flujoDias=[]; flujoVerHist=null;
