@@ -12,6 +12,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
 <title>Dashboard</title>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
   <script defer src="sobres-inv.js"></script>
@@ -10046,20 +10048,9 @@ function exportarCSV(){
 // MEJORA #17 — PWA manifest + service worker básico
 // ══════════════════════════════════════════════════════════════════════════════
 (function initPWA(){
-  // Manifest dinámico
-  const mf={name:"Patio Cinco",short_name:"PC Sobres",start_url:"./sobres.html",display:"standalone",background_color:"#2E2E2E",theme_color:"#C8960C",icons:[{src:"https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Car/3D/car_3d.png",sizes:"512x512",type:"image/png"}]};
-  const mfBlob=new Blob([JSON.stringify(mf)],{type:"application/manifest+json"});
-  const mfUrl=URL.createObjectURL(mfBlob);
-  const link=document.createElement("link");link.rel="manifest";link.href=mfUrl;document.head.appendChild(link);
-  // Service worker (caché offline)
-  if("serviceWorker" in navigator){
-    const swCode=`
-const CACHE='pc5-v1';
-const URLS=[self.location.href];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(URLS))));
-self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));`;
-    const swBlob=new Blob([swCode],{type:"application/javascript"});
-    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});
+  // Service worker real (sw.js): guarda la app en el teléfono y abre aunque la red falle
+  if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
   }
 })();
 
