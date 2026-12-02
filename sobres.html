@@ -12263,7 +12263,7 @@ const PF_SEED = (()=>{
   };
   const lav={};
   Object.entries(t).forEach(([n,v])=>{
-    lav[n]={suc:v[0],base:v[1],semBase:PF_SEM_INICIO,appsheet:v[1],
+    lav[n]={suc:v[0],base:v[1],semBase:PF_SEM_INICIO,
       puntos:v[2],pct:v[3],estrellas:v[4],hits:v[5],lavDiarios:v[6],entregas:v[7],
       calidad:v[8],strikes:v[9],retardos:v[10],falta:v[11],faltaJust:null};
   });
@@ -12285,7 +12285,7 @@ function pf_load(){
   return pfData;
 }
 // Correcciones de Montse a la base de AppSheet (se aplican una sola vez)
-const PF_CORR_VER = 3;
+const PF_CORR_VER = 4;
 const PF_CORR = {'Valente':3795,'Jose Jr':2975,'Juan Lopez':1630,'Toño':4335,'Gio':2478,'Luis Ángel':652,'Pablo R':23};
 function pf_aplicarCorrecciones(){
   if(!pfData || (pfData.corrVer||0) >= PF_CORR_VER) return;
@@ -12307,6 +12307,16 @@ function pf_aplicarCorrecciones(){
       if(seed && (d.semBase||PF_SEM_INICIO)===PF_SEM_INICIO && pf_n(d.base)===pf_n(seed[1].base)) d.semBase='42/2026';
     });
   }
+  if(v<4){
+    // Montse (1/dic): lavados totales = SOLO la cuenta propia desde la S43; el total de AppSheet no cuenta.
+    // A los que se dieron de alta con el número de AppSheet se les quita y se suman todas sus nóminas desde la S44.
+    const seed=new Set(Object.keys(PF_SEED.lav).map(normN)), corr=new Set(Object.keys(PF_CORR).map(normN));
+    Object.entries(pfData.lav).forEach(([n,d])=>{
+      delete d.appsheet;
+      if(seed.has(normN(n)) || corr.has(normN(n))) return;
+      d.base = 0; d.semBase = PF_SEM_INICIO;
+    });
+  }
   pfData.corrVer = PF_CORR_VER;
   sv(PF_KEY, pfData);
 }
@@ -12318,9 +12328,24 @@ function pf_fmtN(v){ return Math.round(v).toLocaleString('es-MX'); }
 function pf_semCorta(s){ return 'S' + String(s||'').split('/')[0]; }
 
 // Semanas cerradas, de la más reciente a la más vieja
+// Una sola nómina por semana: cuenta la PRIMERA que se cerró (la del domingo); las repetidas se ignoran
+function pf_fechaN(f){ const m=String(f||'').match(/(\d+)\/(\d+)\/(\d+)/); return m ? new Date(+m[3], +m[2]-1, +m[1]).getTime() : Infinity; }
 function pf_semanas(){
-  return [...pf_hist()].filter(w=>w && (w.semana||w.sem))
-    .sort((a,b)=>semKey(b.semana||b.sem)-semKey(a.semana||a.sem));
+  const porSem = new Map();
+  [...pf_hist()].reverse().forEach(w=>{   // el historial guarda lo más nuevo primero → al revés queda primero lo que se cerró antes
+    if(!w || !(w.semana||w.sem)) return;
+    const k = semKey(w.semana||w.sem), ya = porSem.get(k);
+    if(!ya || pf_fechaN(w.fecha) < pf_fechaN(ya.fecha)) porSem.set(k, w);
+  });
+  // Y la misma nómina no cuenta dos veces: si otra semana trae exactamente los mismos autos por lavador (se volvió a subir), se ignora
+  const firma = w => (w.rows||[]).filter(r=>r.nombre && pf_n(r.autos)>0).map(r=>normN(r.nombre)+':'+pf_n(r.autos)).sort().join('|');
+  const vistas = new Set();
+  const unicas = [...porSem.values()].sort((a,b)=>semKey(a.semana||a.sem)-semKey(b.semana||b.sem)).filter(w=>{
+    const f = firma(w); if(!f) return true;
+    if(vistas.has(f)) return false;
+    vistas.add(f); return true;
+  });
+  return unicas.sort((a,b)=>semKey(b.semana||b.sem)-semKey(a.semana||a.sem));
 }
 function pf_autosEn(w, nombre){
   const nn = normN(nombre);
@@ -13130,17 +13155,15 @@ async function pf_leerAppSheet(b64, mime, silencio){
   if(!silencio) flash('Leyendo AppSheet…');
   const prompt = `Analiza esta captura de pantalla de AppSheet con la tabla PERFORMANCE de un autolavado.
 Columnas: ALIAS, PUNTOS, LAVADOS_#, COMISIÓN, ESTRELLAS, HITS, # LAVADOS DIARIOS, ENTREGAS EN TIEMPO, CALIDAD, STRIKES, RETARDOS, FALTA, FALTA JUST (puede no verse).
-Lee TODOS los lavadores visibles. Porcentajes como número ("85%" → 85). Puntos con decimales, pueden ser negativos. Celda vacía → null. Los colores rojo/verde son solo alertas.
+Lee TODOS los lavadores visibles. IGNORA la columna LAVADOS_# (no la devuelvas). Porcentajes como número ("85%" → 85). Puntos con decimales, pueden ser negativos. Celda vacía → null. Los colores rojo/verde son solo alertas.
 Devuelve SOLO este JSON (sin markdown):
-{"lavadores":[{"nombre":"","puntos":0,"lavTotal":0,"pct":40,"estrellas":0,"hits":0,"lavDiarios":0,"entregas":0,"calidad":0,"strikes":0,"retardos":0,"falta":0,"faltaJust":null}]}`;
+{"lavadores":[{"nombre":"","puntos":0,"pct":40,"estrellas":0,"hits":0,"lavDiarios":0,"entregas":0,"calidad":0,"strikes":0,"retardos":0,"falta":0,"faltaJust":null}]}`;
   try{
     const parsed = await callGemini(b64, mime, prompt);
     const lst = (parsed && parsed.lavadores) || [];
     if(!lst.length){ if(!silencio) flash('No se pudo leer la tabla'); return {porSuc:{}, nuevos:0}; }
     pf_load();
     if(!pfData){ const m='Espera a que terminen de cargar los datos'; if(!silencio) flash(m); return {error:m}; }
-    const ultSem = pf_semanas()[0];
-    const semNueva = ultSem && semKey(ultSem.semana||ultSem.sem) > semKey(PF_SEM_INICIO) ? (ultSem.semana||ultSem.sem) : PF_SEM_INICIO;
     let act=0, nuevos=0; const porSuc={};
     lst.forEach(l=>{
       if(!l.nombre) return;
@@ -13149,13 +13172,12 @@ Devuelve SOLO este JSON (sin markdown):
       if(!key){
         const enNom = (rows||[]).find(r=>normN(r.nombre)===nn);
         key = enNom ? enNom.nombre : l.nombre;
-        pfData.lav[key] = {suc: pfSucSel!=='all' ? pfSucSel : (enNom?.sucursal||''), base: pf_n(l.lavTotal), semBase: semNueva};
+        pfData.lav[key] = {suc: pfSucSel!=='all' ? pfSucSel : (enNom?.sucursal||''), base: 0, semBase: PF_SEM_INICIO}; // lavados: solo cuenta propia (nóminas desde la S43), nunca el total de AppSheet
         nuevos++;
       } else act++;
       const d = pfData.lav[key];
       const sk = d.suc || 'Sin sucursal'; porSuc[sk] = (porSuc[sk]||0) + 1;
       d.oculto = false;
-      d.appsheet = l.lavTotal ?? d.appsheet;
       PF_MET.forEach(k=>{ if(l[k]!==undefined) d[k] = l[k]; });
     });
     pfData.actualizado = new Date().toLocaleDateString('es-MX');
