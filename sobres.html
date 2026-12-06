@@ -7414,14 +7414,22 @@ function renderFlujoTabla(){
         <input type="text" value="${d[suc].gastoNota||""}" placeholder="Concepto del gasto"
           oninput="ufd(${i},'${suc}.gastoNota',this.value)" class="fd-inp-concepto-card">
         <div class="fd-col-total" style="color:${color}">Neto: <b id="fd-neto-${i}-${suc}">${fmt(neto)}</b></div>
-        ${(d[suc].noCuadra||(d[suc].contado!==undefined&&d[suc].contado!==""))?`
+        ${(d[suc].noCuadra||(d[suc].contado!==undefined&&d[suc].contado!=="")||(d[suc].cortes||[]).some(c=>c.contado!==undefined&&c.contado!==""))?(fdPorCorte(d[suc])?`
+        ${fdCortesCuenta(d[suc]).map((ci,n)=>{const c=d[suc].cortes[ci];return `
+        <div class="fd-cuadre">
+          <span class="fd-cuadre-lbl">Trae ${esc(String(c.coord||"").trim()||"el sobre "+(n+1))}</span>
+          <input type="number" value="${c.contado??""}" placeholder="${+c.val||0}"
+            oninput="ufdCorte(${i},'${suc}',${ci},'contado',this.value===''?'':+this.value)" class="fd-cuadre-inp">
+          <button class="fd-cuadre-x" title="Quitar" onclick="fdQuitarCuadre(${i},'${suc}')" style="visibility:${n?"hidden":"visible"}">✕</button>
+        </div>`;}).join("")}
+        <div class="fd-dif" id="fd-dif-${i}-${suc}"></div>`:`
         <div class="fd-cuadre">
           <span class="fd-cuadre-lbl">Trae el sobre</span>
           <input type="number" id="fd-cont-${i}-${suc}" value="${d[suc].contado??""}" placeholder="0"
             oninput="ufd(${i},'${suc}.contado',this.value===''?'':+this.value);calcFlujoTotales()" class="fd-cuadre-inp">
           <button class="fd-cuadre-x" title="Quitar" onclick="fdQuitarCuadre(${i},'${suc}')">✕</button>
         </div>
-        <div class="fd-dif" id="fd-dif-${i}-${suc}"></div>`
+        <div class="fd-dif" id="fd-dif-${i}-${suc}"></div>`)
         :`<button class="fd-nocuadra" onclick="fdNoCuadra(${i},'${suc}')" title="El efectivo del sobre no coincide con el neto">≠ No cuadra</button>`}
       </div>`;
     };
@@ -7531,7 +7539,15 @@ function calcFlujoTotales(){
 
 // ── VISOR DE SOBRES (derecha): estado de cada sobre por día y sucursal ─────────
 // revisado = todos los cortes con monto tienen palomita; pendiente = hay monto sin palomita
+// Con 2+ cortes, "Trae el sobre" se captura por corte (cada coordinador entrega su sobre)
+function fdCortesCuenta(col){ const r=fdRepInfo(col&&col.cortes); return (col&&col.cortes||[]).map((c,i)=>i).filter(i=>+col.cortes[i].val>0&&!r[i].fuera); }
+function fdPorCorte(col){ return fdCortesCuenta(col).length>1; }
 function fdDifSobre(col){
+  if(col&&fdPorCorte(col)){
+    let hay=false,d=0;
+    fdCortesCuenta(col).forEach(i=>{ const c=col.cortes[i]; if(c.contado!==undefined&&c.contado!==""){ hay=true; d+=(+c.contado)-(+c.val||0); } });
+    return hay?Math.round((d+(+col.gasto||0))*100)/100:null;   // el gasto al sobre ya salió de algún sobre
+  }
   if(!col||col.contado===undefined||col.contado==="") return null;
   const neto=sumaCortes(col.cortes)-(+col.gasto||0);
   return Math.round(((+col.contado)-neto)*100)/100;
@@ -7548,10 +7564,11 @@ function fdEstadoSobre(col){
 function fdNoCuadra(i,suc){
   flujoDias[i][suc].noCuadra=true;
   fdPersist(); renderFlujoTabla();
-  const el=document.getElementById(`fd-cont-${i}-${suc}`); if(el) el.focus();
+  const el=document.getElementById(`fd-cont-${i}-${suc}`)||document.querySelector(`#fd-card-${i} .fd-col:nth-child(${suc==="ref"?1:2}) .fd-cuadre-inp`); if(el) el.focus();
 }
 function fdQuitarCuadre(i,suc){
   delete flujoDias[i][suc].noCuadra; delete flujoDias[i][suc].contado;
+  (flujoDias[i][suc].cortes||[]).forEach(c=>delete c.contado);
   fdPersist(); renderFlujoTabla();
 }
 function fdDiaCorto(txt){
