@@ -4529,6 +4529,17 @@ function parseCRMText(visualLines,pageW){
     }
   }
 
+  // ── FOOD en columna propia "COLABORADOR | $ FOOD" (PDFs S49+): "Johan 100" sin
+  // signo negativo, entre la tabla de comisiones y la columna TOTAL.
+  const FOOD_X_MIN=pageW*0.44, FOOD_X_MAX=pageW*0.60;
+  for(const l of visualLines){
+    const fTxt=l.items.filter(i=>i.x>=FOOD_X_MIN&&i.x<FOOD_X_MAX).map(i=>i.str).join(' ').trim();
+    const fm=fTxt.match(/^([A-Za-záéíóúüñÁÉÍÓÚÜÑ][^\d$-]*?)\s+\$?([\d,]+(?:\.\d+)?)$/);
+    if(!fm||/(Total|Suma|FOOD|MERCH|BONO|COLABORADOR)/i.test(fm[1])) continue;
+    const amt=parseFloat(fm[2].replace(/,/g,''));
+    if(amt>0) foodMap[normN(fm[1].trim())]=amt;
+  }
+
   for(const l of visualLines){
     const allText=l.items.map(i=>i.str).join(' ').trim();
     if(!allText) continue;
