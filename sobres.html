@@ -6328,7 +6328,10 @@ function cerrarSemana(auto){
   const totRef=flujoDias.reduce((s,d)=>s+montoRef(d)-(d.ref.gasto||0),0);
   const totAla=flujoDias.reduce((s,d)=>s+montoAla(d)-(d.ala.gasto||0),0);
   const flujoEntry={semana:sem,fecha:new Date().toLocaleDateString("es-MX"),dias:[...flujoDias],totRef,totAla,total:totRef+totAla};
-  flujoHist=[flujoEntry,...(flujoHist||[])].slice(0,52);
+  // Si ya la habías guardado con "Guardar" en Flujo, se actualiza esa misma (no se duplica)
+  const _fyIdx=(flujoHist||[]).findIndex(w=>w&&w.semana===sem);
+  if(_fyIdx>=0) flujoHist[_fyIdx]={...flujoEntry,dias:JSON.parse(JSON.stringify(flujoDias))};
+  else flujoHist=[{...flujoEntry,dias:JSON.parse(JSON.stringify(flujoDias))},...(flujoHist||[])].slice(0,52);
   sv("pc4_flujo",flujoHist);
   sv("pc4_flujo_dias",[]);
   flujoDias=[];
