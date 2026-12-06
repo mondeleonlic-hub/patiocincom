@@ -8291,6 +8291,9 @@ function delCoord(i){
 // `auto` = lo llama el cierre de semana (ya confirmó): no pregunta ni avisa por separado.
 function guardarSemanaCoords(auto){
   const sem=document.getElementById("sem").value;
+  // Una semana solo se guarda una vez: guardarla de nuevo avanzaría otra vez las deudas
+  const _yaCo=(coordHist||[]).find(h=>String(h.semana)===String(sem));
+  if(_yaCo){ if(!auto) alert("Los sueldos de la semana "+sem+" ya se guardaron el "+(_yaCo.fecha||"")+".\n\nNo se vuelven a guardar para no descontar dos veces las deudas. Si es otra semana, cambia el número de semana arriba."); return; }
   if(!auto&&!confirm("¿Guardar pagos de coordinadores para la semana "+sem+"?"))return;
   const lista=coords.map(c=>{
     const r=coCalc(c);
