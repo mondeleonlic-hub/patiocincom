@@ -103,6 +103,29 @@ tr.co-cfg td{background:#fbfaf6;padding:0}
 .co-cfg-grid label.co-chk{flex-direction:row;align-items:center;gap:8px;font-size:12px;text-transform:none;color:#333;padding-bottom:8px}
 .co-cfg-note{font-size:11.5px;color:#666;margin-top:10px;line-height:1.5}
 #coord-tabla select.co-day{padding:7px 2px!important;font-size:11px!important;width:52px!important;min-width:0!important;height:auto!important;background-image:none!important;text-overflow:clip}
+/* Sueldos más compacto en compu + Total siempre visible a la derecha */
+@media(min-width:769px){
+  .co-tabla{min-width:0}
+  #coord-tabla th,#coord-tabla td{padding-left:5px;padding-right:5px}
+  #coord-tabla th{font-size:10px;letter-spacing:.5px;white-space:normal;line-height:1.25;vertical-align:bottom}
+  #coord-tabla th.co-dh{white-space:nowrap}
+  #coord-tabla th:first-child{min-width:128px!important}
+  #coord-tabla .co-name input{width:112px}
+  #coord-tabla .co-sum{max-width:118px}
+  .co-tabla th.co-dh{min-width:40px}
+  .co-tabla td.co-dcell{padding-left:1px!important;padding-right:1px!important}
+  #coord-tabla select.co-day{width:40px!important;padding:7px 0!important;font-size:10px!important}
+  .co-tabla th.co-nh{min-width:0!important}
+  #coord-tabla .co-in,#coord-tabla .co-num input{width:52px!important;min-width:0!important}
+  #coord-tabla td.co-num[id^=co-deuda],#coord-tabla td.co-num[id^=co-imss]{white-space:normal;max-width:118px}
+  #coord-tabla td.co-num[id^=co-deuda] *{white-space:normal}
+  #coord-tabla td.co-num{font-size:12px}
+  #coord-tabla .co-tot,#coord-tabla th:nth-child(16),#coord-total{position:sticky;right:76px;z-index:2;background:#fff;box-shadow:-8px 0 8px -8px rgba(0,0,0,.12)}
+  #coord-tabla td.co-act,#coord-tabla th:nth-child(17),#coord-tabla tfoot td:last-child{position:sticky;right:0;z-index:2;background:#fff;width:76px;min-width:76px;max-width:76px;box-sizing:border-box}
+  #coord-tabla td.co-act{white-space:nowrap}
+  #coord-tabla.co-sin-imss thead th:nth-child(15),#coord-tabla.co-sin-imss tr.co-row>td:nth-child(15),#coord-tabla.co-sin-imss #coord-t-imss{display:none}
+  #coord-tabla td.co-act .co-gear{padding:3px 5px}
+}
 .co-cfg-grid label.co-chk input[type=checkbox]{-webkit-appearance:checkbox!important;appearance:auto!important;width:18px!important;height:18px!important;margin:0;flex:none}
 /* ── SUB-TABS (coordinadores) ── */
 .stab-nav{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:22px;}
@@ -8276,6 +8299,8 @@ function coTotales(){
   set("coord-t-deuda",deu?"−"+fmt(deu):fmt(0));
   set("coord-t-imss",imss?"−"+fmt(imss):fmt(0));
   set("coord-total",fmt(tot));
+  // IMSS · ISR · Inf. se oculta mientras nadie tenga esas retenciones
+  const _t=document.getElementById("coord-tabla"); if(_t) _t.classList.toggle("co-sin-imss",!(imss>0));
 }
 
 function ufc(i,f,v){
@@ -13711,8 +13736,14 @@ async function rlImagen(){
     const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
     const fname=`rol-${rolSuc.replace("PC ","").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}.png`;
     const file=new File([blob],fname,{type:"image/png"});
+    // En la compu: se copia directo la imagen (una sola) para pegarla en el grupo.
+    // El menú de compartir de la Mac copia imagen + archivo y al pegar salen 2.
+    const enCompu=!window.matchMedia("(pointer:coarse)").matches;
+    if(enCompu&&navigator.clipboard&&window.ClipboardItem){
+      try{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);flash("✓ Imagen copiada — pégala en el grupo");return;}catch(e){console.warn("clipboard",e);}
+    }
     if(navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:"Rol "+rolSuc});flash("✓ Listo");return;}catch(e){if(e&&e.name==="AbortError")return;}
+      try{await navigator.share({files:[file],title:"Rol "+rolSuc});flash("✓ Listo");return;}catch(e){return;}   // si el menú se cerró o falló, no se descarga otra copia
     }
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;a.click();
     flash("✓ Imagen descargada");
