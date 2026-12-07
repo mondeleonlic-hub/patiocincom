@@ -6572,6 +6572,8 @@ function initLiquidaciones(){
     if(n.includes("membres")){m.ind="Membresías Quick Pass";m.precio=487;_sinFija=true;}
     else if(n.includes("detall")){m.ind="Detallados PATIO CINCO S";m.precio=1650;_sinFija=true;}
   }));
+  // Metas: cada meta cumplida paga completa (0.5% de ventas), sin "llave"; una sola vez por liquidación
+  liquidaciones.forEach(l=>{if(l.metasV2||!l.metas)return;l.metas.forEach(m=>{if(m.regla==="prop")m.regla="todo";delete m.llave;});l.metasV2=true;_sinFija=true;});
   if(_sinFija)sv("pc4_liquidaciones",liquidaciones);
   // Pre-cargar liquidación de Hugo si no existe
   if(!liquidaciones.find(l=>l.nombre==="Hugo Sánchez")){
@@ -6619,6 +6621,7 @@ function renderLiquidaciones(){
         </div>
         <div style="display:flex;gap:8px">
           ${l.metas&&l.metas.length?`<button onclick="lqImagen(${i})" style="background:#fff;color:#2E2E2E;border:1px solid #d8d2c2;border-radius:5px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer" title="Imagen de sus metas para mandársela">Enviar metas</button>`:""}
+          ${l.metas&&l.metas.length?`<button onclick="lqVistaImagen(${i})" style="background:#2E2E2E;color:#fff;border:none;border-radius:5px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer" title="Imagen PNG para WhatsApp">Imagen</button>`:""}
           <button onclick="imprimirLiquidacion(${i})" style="background:#e0a614;color:#2E2E2E;border:none;border-radius:5px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer">Imprimir</button>
           <button onclick="delLiquidacion(${i})" style="background:none;border:none;color:#666;cursor:pointer;font-size:14px">✕</button>
         </div>
@@ -6647,6 +6650,7 @@ function renderLiquidaciones(){
               <input type="number" value="${l.tarifaDia}" onchange="editLiq(${i},'tarifaDia',+this.value)" style="width:100%"></div>
           </div>
 
+          ${lqImgCamposHtml(l,i)}
           ${lqCfgHtml(l,i)}
           <div style="font-size:11px;font-weight:700;color:#888;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">${l.metas&&l.metas.length?"Otras comisiones":"Comisiones"}</div>
           ${(l.comisiones||[]).map((c,ci)=>`
@@ -6689,10 +6693,10 @@ function renderLiquidaciones(){
 const LQ_REGLAS={prop:"Proporcional",todo:"Todo o nada",exc:"% sobre excedente",pct:"Comisión de venta"};
 function lqPlanBase(){
   return [
-    {ind:"Membresías vendidas",regla:"prop",meta:20,pv:0.5,logrado:0},
-    {ind:"Detallados vendidos",regla:"prop",meta:5,pv:0.5,logrado:0},
-    {ind:"Reseñas 5 estrellas",regla:"prop",meta:20,pv:0.5,logrado:0},
-    {ind:"Auditorías bien (%)",regla:"todo",meta:80,pv:0.5,logrado:0,llave:true},
+    {ind:"Membresías vendidas",regla:"todo",meta:20,pv:0.5,logrado:0},
+    {ind:"Detallados Patio Cinco",regla:"todo",meta:5,pv:0.5,logrado:0},
+    {ind:"Reseñas 5 estrellas",regla:"todo",meta:20,pv:0.5,logrado:0},
+    {ind:"Auditorías (%)",regla:"todo",meta:80,pv:0.5,logrado:0},
     {ind:"Membresías Quick Pass",regla:"pct",pct:20,precio:487,logrado:0},
     {ind:"Detallados PATIO CINCO S",regla:"pct",pct:5,precio:1650,logrado:0}
   ];
@@ -6702,6 +6706,7 @@ function lqPlanPara(nombre,excluir){
   return (prev?prev.metas:lqPlanBase()).filter(m=>m.regla!=="fija").map(m=>({...m,logrado:0}));
 }
 const lqEsMeta=m=>m.regla==="prop"||m.regla==="todo";
+const lqCumple=m=>!!(lqEsMeta(m)&&m.meta&&(m.admin||(+m.logrado||0)>=(+m.meta||0)));
 // Lo que paga una meta al 100%: % de ventas, o el monto fijo viejo
 function lqValor(m,ventas){return (+m.pv||0)>0?ventas*(+m.pv)/100:(+m.monto||0);}
 function lqMetaPago(m,ventas){
@@ -6710,18 +6715,19 @@ function lqMetaPago(m,ventas){
   if(m.regla==="pct")return (+m.precio>0?log*(+m.precio):log)*pct/100;
   if(m.regla==="exc")return Math.max(0,log-meta)*pct/100;
   if(!meta)return 0;
-  if(m.regla==="todo")return log>=meta?lqValor(m,ventas):0;
+  if(m.admin||m.regla==="todo")return (m.admin||log>=meta)?lqValor(m,ventas):0;
   return Math.min(log/meta,1)*lqValor(m,ventas);
 }
 function lqCalc(l){
-  const sueldo=(l.diasNormales||0)*(l.tarifaDia||0);
+  const nFaltas=(l.faltasInj||[]).filter(f=>f&&f.f).length;
+  const sueldo=Math.max(0,(l.diasNormales||0)-nFaltas)*(l.tarifaDia||0);
   const ventas=+l.ventas||0;
   const metas=l.metas||[];
-  const llaveFalla=metas.filter(m=>m.llave&&(+m.logrado||0)<(+m.meta||0));
+  const llaveFalla=metas.filter(m=>m.llave&&!m.admin&&(+m.logrado||0)<(+m.meta||0));
   const det=metas.map(m=>{
     let pago=lqMetaPago(m,ventas);
     if(llaveFalla.length&&(lqEsMeta(m)||m.regla==="exc"))pago=0;
-    return {m,pago:Math.round(pago*100)/100};
+    return {m,pago:Math.round(pago)};
   });
   const metasPago=det.reduce((s,x)=>s+x.pago,0);
   const metasMax=metas.filter(lqEsMeta).reduce((s,m)=>s+lqValor(m,ventas),0);
@@ -6731,10 +6737,11 @@ function lqCalc(l){
   const cumpl=!indMetas.length?null:metasMax?Math.round(indPago/metasMax*100)
     :Math.round(indMetas.reduce((s,m)=>s+(m.regla==="todo"?((+m.logrado||0)>=(+m.meta||0)?1:0):Math.min((+m.logrado||0)/((+m.meta)||1),1)),0)/indMetas.length*100);
   const manual=(l.comisiones||[]).reduce((s,c)=>s+(+c.monto||0),0);
-  const totalCom=Math.round((metasPago+manual)*100)/100;
+  const lav15=l.tiene15?Math.round(ventas*0.015):0;
+  const totalCom=Math.round(metasPago+manual+lav15);
   const totalPagar=sueldo+totalCom;
-  const totalAbonos=(l.abonos||[]).reduce((s,a)=>s+(+a.monto||0),0);
-  return {sueldo,ventas,det,metasPago,metasMax,indPago,cumpl,
+  const totalAbonos=l.abonosMes!==undefined&&l.abonosMes!==null&&l.abonosMes!==""?(+l.abonosMes||0):(l.abonos||[]).reduce((s,a)=>s+(+a.monto||0),0);
+  return {sueldo,lav15,nFaltas,ventas,det,metasPago,metasMax,indPago,cumpl,
     llaveFalla,manual,totalCom,totalPagar,totalAbonos,saldo:totalPagar-totalAbonos};
 }
 function lqFmtN(m,v){return (m.regla==="pct"&&!(+m.precio>0))||m.regla==="exc"||/\$/.test(m.ind||"")?fmt(+v||0):(+v||0).toLocaleString("es-MX");}
@@ -6748,7 +6755,7 @@ function lqMetaSub(m,ventas){
 function lqResumenHtml(l,r){
   const {sueldo,totalCom,totalPagar,totalAbonos,saldo}=r;
   return `<div style="padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px">
-    <div class="rcard"><div class="rl">Sueldo (${l.diasNormales} días)</div><div class="rv">${fmt(sueldo)}</div></div>
+    <div class="rcard"><div class="rl">Sueldo (${Math.max(0,(+l.diasNormales||0)-r.nFaltas)} días)</div><div class="rv">${fmt(sueldo)}</div></div>
     <div class="rcard"><div class="rl">Comisiones${r.cumpl!==null?" · "+(r.llaveFalla.length?"llave ✕":r.cumpl+"%"):""}</div><div class="rv">${fmt(totalCom)}</div></div>
     <div class="rcard"><div class="rl">Total a pagar</div><div class="rv" style="color:#1c3a61;font-size:16px">${fmt(totalPagar)}</div></div>
     <div class="rcard"><div class="rl">Ya pagado</div><div class="rv" style="color:#38a169">${fmt(totalAbonos)}</div></div>
@@ -6768,7 +6775,7 @@ function lqMetasHtml(l,i,r){
       <div class="lq-mn"><b>Ventas del mes</b><small id="lq-max-${i}">${lqMaxTxt(r)}</small></div>
       <input class="lq-in" type="number" min="0" step="any" inputmode="decimal" value="${l.ventas||""}" placeholder="$" onchange="lqSetVentas(${i},+this.value)" title="Ventas del mes">
     </div>
-    ${r.det.map((x,mi)=>{const m=x.m;const ok=lqEsMeta(m)&&(+m.logrado||0)>=(+m.meta||0)&&m.meta;
+    ${r.det.map((x,mi)=>{const m=x.m;const ok=lqCumple(m);
       return `<div class="lq-mr">
       <div class="lq-mn" id="lq-mn-${i}-${mi}"><b>${esc(m.ind)}</b><small>${lqMetaSub(m,r.ventas)}</small></div>
       ${m.regla==="fija"?`<div></div>`:`<input class="lq-in" type="number" min="0" step="any" inputmode="decimal" value="${m.logrado||""}" placeholder="${m.regla==="pct"&&+m.precio>0?"cant.":m.regla==="pct"||m.regla==="exc"?"$ vendido":"0"}" onchange="lqSetMeta(${i},${mi},'logrado',+this.value)" title="${m.regla==="pct"&&+m.precio>0?"Cuántas vendió":m.regla==="pct"?"Lo vendido este mes":"Logrado este mes"}">`}
@@ -6792,6 +6799,7 @@ function lqCfgHtml(l,i){
       ${lqEsMeta(m)?`<label>% ventas<input type="number" min="0" step="any" value="${m.pv||""}" placeholder="${m.monto?"$"+m.monto:"0.5"}" onchange="lqSetMeta(${i},${mi},'pv',+this.value)"></label>`
         :`${m.regla==="pct"?`<label>Precio $<input type="number" min="0" step="any" value="${m.precio||""}" placeholder="c/u" onchange="lqSetMeta(${i},${mi},'precio',+this.value)" title="Precio de cada una. Vacío = capturas el total vendido en $"></label>`:""}<label>%<input type="number" min="0" step="any" value="${m.pct||""}" onchange="lqSetMeta(${i},${mi},'pct',+this.value)"></label>`}
       ${m.regla!=="pct"&&m.regla!=="fija"?`<label class="lq-llave" title="Si no se cumple, las metas no se pagan"><input type="checkbox" ${m.llave?"checked":""} onchange="lqSetMeta(${i},${mi},'llave',this.checked)">Llave</label>`:""}
+      ${lqEsMeta(m)?`<label class="lq-llave" title="Cuenta como cumplida aunque no llegue al número"><input type="checkbox" ${m.admin?"checked":""} onchange="lqSetMeta(${i},${mi},'admin',this.checked)">Admin</label>`:""}
       <button onclick="lqDelMeta(${i},${mi})" class="lq-x">✕</button>
     </div>`).join("")}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px">
@@ -6821,7 +6829,7 @@ function lqImgHtml(l){
     return v+(m.regla==="todo"?" si llegas":"");
   };
   const llaves=(l.metas||[]).filter(m=>m.llave).map(m=>m.ind);
-  const filas=r.det.map(x=>{const m=x.m;const ok=lqEsMeta(m)&&(+m.logrado||0)>=(+m.meta||0)&&m.meta;
+  const filas=r.det.map(x=>{const m=x.m;const ok=lqCumple(m);
     return `<tr>
       <td class="li-n">${esc(m.ind)}${m.llave?' <span class="li-k">llave</span>':""}</td>
       <td class="li-c">${objetivo(m)}</td>
@@ -6865,6 +6873,199 @@ async function lqImagen(i){
     flash("✓ Imagen descargada");
   }catch(e){console.error(e);flash("⚠️ No se pudo generar la imagen");}
 }
+// ── IMÁGENES PNG PARA WHATSAPP: Metas del mes / Cierre del mes ──
+const LQ_MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const LQ_C={ink:"#2e2e2e",gris:"#5a6472",amar:"#e0a614",azul:"#14aace",rojo:"#d93f3f",verde:"#1f9d55",borde:"#e6e6e6"};
+// Comisión por pieza (5% del precio S) para el ejemplo de la imagen de metas
+const LQ_EJ={dias:26,qp:10,det:[["Detallados S",2,1650],["Estéticas S",2,2450],["Full Detail S",1,3350]]};
+function lqMoney(n,dec){const d=dec===undefined?(Math.abs(n%1)>1e-9?2:0):dec;return "$"+(+n||0).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+const cap_=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+function lqMesAnio(l){
+  const p=String(l.periodo||"").toLowerCase();
+  const mes=LQ_MESES.find(m=>p.includes(m))||LQ_MESES.find(m=>p.includes(m.slice(0,3)))||"";
+  const y=(p.match(/\d{4}/)||[String(new Date().getFullYear())])[0];
+  return {mes:mes||p.trim(),anio:y};
+}
+function lqFechaLarga(f){
+  const m=String(f||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m?(+m[3])+" de "+LQ_MESES[+m[2]-1]:String(f||"");
+}
+function lqSucursal(l){const c=String(l.concepto||"");const m=c.match(/PC\s+\S+/i);return m?m[0]:c;}
+// Todo lo que lleva la imagen de cierre (cada concepto en pesos enteros, así cuadra con lo que se paga)
+function lqCierre(l){
+  const r=lqCalc(l), ventas=r.ventas;
+  const kpis=r.det.filter(x=>lqEsMeta(x.m));
+  const comis=r.det.filter(x=>x.m.regla==="pct");
+  const baseDe=x=>x?(+x.m.precio>0?(+x.m.logrado||0)*(+x.m.precio):(+x.m.logrado||0)):0;
+  const mem=comis.find(x=>/membres/i.test(x.m.ind||"")), dtl=comis.find(x=>/detall|est[eé]tic|full/i.test(x.m.ind||""));
+  const bono=kpis.reduce((s,x)=>s+x.pago,0);
+  const otras=Math.round(r.metasPago-bono-(mem?mem.pago:0)-(dtl?dtl.pago:0)+r.manual);
+  const lavados=l.tiene15?Math.round(ventas*0.015):0;
+  const cumplidas=kpis.filter(x=>lqCumple(x.m)).length;
+  const valorMeta=kpis.length?Math.round(lqValor(kpis[0].m,ventas)):0;
+  const faltas=(l.faltasInj||[]).filter(f=>f&&f.f);
+  const dias=Math.max(0,(+l.diasNormales||0)-faltas.length);
+  const abonos=Math.round(r.totalAbonos);
+  const comPorCobrar=lavados+(dtl?dtl.pago:0)+(mem?mem.pago:0)+bono+otras-abonos;
+  const pd=l.pagoDom||{};
+  return {r,kpis,bono,otras,lavados,cumplidas,valorMeta,faltas,dias,abonos,comPorCobrar,
+    sueldo:r.sueldo,total:r.sueldo+comPorCobrar,
+    det:dtl?dtl.pago:0,mem:mem?mem.pago:0,baseDet:baseDe(dtl),baseMem:baseDe(mem),
+    pago:pd.fecha?{fecha:pd.fecha,semana:+pd.semana||0,com:pd.com===""||pd.com==null?comPorCobrar:(+pd.com||0)}:null};
+}
+function lqImgBase(l,etiqueta,sub){
+  const nm=String(l.nombre||"").toUpperCase();
+  return `<div style="display:flex;justify-content:space-between;align-items:center;height:101px">
+    <img src="logo-dark.png" alt="Patio Cinco" style="width:427px;height:auto;display:block">
+    <div style="font-size:22px;font-weight:700;letter-spacing:.25em;color:${LQ_C.azul}">${etiqueta}</div></div>
+  <div><h1 style="margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:60px;line-height:64px;letter-spacing:.12em">${esc(nm)}</h1>
+    <div style="font-size:24px;color:${LQ_C.gris};margin-top:4px">${esc(sub)}</div></div>`;
+}
+const lqRow=(t,m,x="")=>`<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:24px;${x}"><span>${t}</span><b style="font-weight:700">${m}</b></div>`;
+const lqTotal=(lbl,m,col,lin)=>`<div style="border-top:2px solid ${lin};margin-top:10px;padding-top:12px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:28px;font-weight:700">${lbl}</span><span style="font-size:44px;font-weight:700;color:${col}">${m}</span></div>`;
+const lqCaja=(tit,cuerpo,col,bor)=>`<div style="border:1px solid ${bor||LQ_C.borde};border-radius:18px;padding:22px 28px;display:flex;flex-direction:column;gap:6px"><div style="font-size:20px;font-weight:700;letter-spacing:.2em;color:${col||LQ_C.ink};margin-bottom:4px">${tit}</div>${cuerpo}</div>`;
+const lqFranja=(a,b)=>`<div style="border:3px solid ${LQ_C.amar};border-radius:18px;padding:16px 28px;text-align:center"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:42px;line-height:46px">${a}</div><div style="font-size:22px;font-weight:600;margin-top:4px">${b}</div></div>`;
+const lqWrapImg=inner=>`<div id="lq-img" style="width:1080px;box-sizing:border-box;padding:48px;background:#fff;color:${LQ_C.ink};font-family:Montserrat,Arial,sans-serif;display:flex;flex-direction:column;gap:18px">${inner}</div>`;
+const lqNom=m=>esc(String(m.ind||"").replace(/\s*vendid[oa]s?/i,"").replace(/\(%\)/,"").replace(/\bbien\b/i,"").trim().toUpperCase().replace(/(\d) ESTRELLAS/,"$1 ★").replace(/\s+/g," "));
+function lqImgCierre(l){
+  const c=lqCierre(l), {mes}=lqMesAnio(l), Mes=cap_(mes);
+  const tarj=c.kpis.map(x=>{const m=x.m,ok=lqCumple(m),col=ok?LQ_C.verde:LQ_C.rojo,pct=/%/.test(m.ind||"");
+    const logr=(+m.logrado||0), falta=Math.max(0,(+m.meta||0)-logr);
+    const esRes=/rese/i.test(m.ind||""), esAud=/audit/i.test(m.ind||"");
+    let nota;
+    if(m.admin&&!(logr>=(+m.meta||0)))nota="Aprobada por admin";
+    else if(esRes&&(+l.res1||0)>0)nota=`y <b style="color:${LQ_C.rojo}">${+l.res1}</b> reseñas de 1 ★`;
+    else if(esAud&&ok)nota=(+l.nAud||0)>0?(+l.nAud)+" auditorías":"Meta cumplida";
+    else if(ok)nota="Meta cumplida";
+    else nota="Faltaron "+falta+(pct?"%":"");
+    const nombre=lqNom(m), raw=String(m.meta)+(pct?"%":"");
+    return `<div style="border:1px solid ${LQ_C.borde};border-radius:18px;padding:18px 28px;display:flex;flex-direction:column;gap:4px">
+      <div style="font-size:${pct?56:64}px;font-weight:800;line-height:68px;white-space:nowrap"><span style="color:${col}">${logr}${pct?"%":""}</span><span style="font-weight:400"> de ${raw}</span></div>
+      <div style="font-size:${nombre.length>22?26:28}px;font-weight:700">${nombre}</div>
+      <div style="font-size:24px;color:${LQ_C.gris}">${nota}</div></div>`;}).join("");
+  const faltasHtml=c.faltas.length?`<div style="font-size:20px;color:${LQ_C.rojo}">−${c.faltas.length} día${c.faltas.length>1?"s":""} por falta injustificada (${c.faltas.map(f=>lqFechaLarga(f.f)).join(", ")})</div>`:"";
+  const ganaste=lqRow(`Sueldo (${c.dias} días × ${lqMoney(l.tarifaDia)})`,lqMoney(c.sueldo))+faltasHtml
+    +(l.tiene15?lqRow(`1.5% de lavados (${lqMoney(c.r.ventas)})`,lqMoney(c.lavados)):"")
+    +lqRow(`Detallados (5% de ${lqMoney(c.baseDet)})`,lqMoney(c.det))
+    +lqRow(`Membresías (20% de ${lqMoney(c.baseMem)})`,lqMoney(c.mem))
+    +(c.otras?lqRow("Otras comisiones",lqMoney(c.otras)):"")
+    +lqRow(`Bono por metas (${c.cumplidas} de ${c.kpis.length})`,lqMoney(c.bono))
+    +lqRow(`Abonos de ${mes}`,"−"+lqMoney(c.abonos),`color:${LQ_C.rojo}`)
+    +lqTotal("TOTAL",lqMoney(c.total),LQ_C.azul,LQ_C.azul);
+  const pago=c.pago?lqCaja(`TU PAGO DEL DOMINGO ${esc(lqFechaLarga(c.pago.fecha).toUpperCase())}`,
+    lqRow("Semana (sueldo + abono)",lqMoney(c.pago.semana))+lqRow(`Comisiones de ${mes} (ya sin abonos)`,lqMoney(c.pago.com))
+    +lqTotal("TOTAL PAGADO",lqMoney(c.pago.semana+c.pago.com),LQ_C.ink,LQ_C.ink),LQ_C.ink,LQ_C.amar):"";
+  return lqWrapImg(lqImgBase(l,"TU MES DE "+mes.toUpperCase(),Mes+" · "+lqSucursal(l))
+    +`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">${tarj}</div>`
+    +lqFranja(`CADA META VALÍA ${lqMoney(c.valorMeta)}`,`Cumpliste ${c.cumplidas} de ${c.kpis.length}. Con las ${c.kpis.length} eran ${lqMoney(c.valorMeta*(c.kpis.length-c.cumplidas))} más.`)
+    +lqCaja("LO QUE GANASTE EN "+mes.toUpperCase(),ganaste,LQ_C.azul)+pago);
+}
+function lqImgMetas(l){
+  const {mes}=lqMesAnio(l), Mes=cap_(mes);
+  const ventas=+l.ventasEst||200000, kp=(l.metas||[]).filter(lqEsMeta);
+  const val=kp.map(m=>Math.round(lqValor(m,ventas)));
+  const vm=val[0]||0, tot4=val.reduce((a,b)=>a+b,0);
+  const semana=m=>{if(/%/.test(m.ind||"")||/audit/i.test(m.ind||""))return "cada semana";const p=(+m.meta||0)/4;return p>=2?"≈ "+Math.round(p)+" por semana":p>1?"1 a 2 por semana":"≈ 1 por semana";};
+  const tarj=kp.map((m,i)=>{const pct=/%/.test(m.ind||"")||/audit/i.test(m.ind||"");const nombre=lqNom(m);
+    return `<div style="border:1px solid ${LQ_C.borde};border-radius:18px;padding:18px 28px;display:flex;flex-direction:column;gap:4px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:64px;font-weight:800;line-height:68px;color:${LQ_C.amar}">${m.meta}${pct?"%":""}</span><span style="font-size:26px;font-weight:700">${lqMoney(val[i])}*</span></div>
+      <div style="font-size:${nombre.length>22?26:28}px;font-weight:700">${nombre}</div>
+      <div style="font-size:24px;color:${LQ_C.gris}">${semana(m)}</div></div>`;}).join("");
+  const qpM=l.metas.find(m=>m.regla==="pct"&&/membres/i.test(m.ind||""));
+  const qp=qpM&&+qpM.precio>0?Math.round(+qpM.precio*(+qpM.pct||20)/100/10)*10:100;
+  const dets=LQ_EJ.det.map(d=>[d[0],d[1],d[2]*0.05]);
+  const comi=`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+    <div style="border:1px solid ${LQ_C.borde};border-radius:18px;padding:18px 28px"><div style="font-size:40px;font-weight:700;color:${LQ_C.azul}">+ ${lqMoney(qp)}</div><div style="font-size:24px;color:${LQ_C.gris}">por cada Quick Pass</div></div>
+    <div style="border:1px solid ${LQ_C.borde};border-radius:18px;padding:18px 28px"><div style="font-size:40px;font-weight:700;color:${LQ_C.azul}">+ desde ${lqMoney(dets[0][2])}</div><div style="font-size:24px;color:${LQ_C.gris}">5% de cada Detallado, Estética o Full Detail</div></div></div>`;
+  const dias=(+l.diasNormales||0)||LQ_EJ.dias, tarifa=+l.tarifaDia||0;
+  const lineas=[[`Sueldo del mes (${dias} días × ${lqMoney(tarifa)})`,dias*tarifa]];
+  if(l.tiene15)lineas.push([`1.5% de ventas (${lqMoney(ventas)})*`,Math.round(ventas*0.015)]);
+  lineas.push([`${kp.length} metas cumplidas*`,tot4],[`${LQ_EJ.qp} Quick Pass × ${lqMoney(qp)}`,LQ_EJ.qp*qp]);
+  dets.forEach(d=>lineas.push([`${d[1]} ${d[0]} × ${lqMoney(d[2])}`,d[1]*d[2]]));
+  const tot=lineas.reduce((a,x)=>a+x[1],0);
+  return lqWrapImg(lqImgBase(l,"TUS METAS DEL MES",Mes+" · "+lqSucursal(l))
+    +`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">${tarj}</div>`
+    +lqFranja(`GANAS ${lqMoney(vm)}* POR CADA META QUE CUMPLAS`,`Cumple las ${kp.length} y son ${lqMoney(tot4)}.`)
+    +comi
+    +lqCaja("ESTO ES LO QUE PUEDES GANAR",lineas.map(x=>lqRow(x[0],lqMoney(x[1]))).join("")+lqTotal("TOTAL",lqMoney(tot),LQ_C.azul,LQ_C.azul),LQ_C.rojo)
+    +`<div style="font-size:20px;color:${LQ_C.gris}">*Es un ejemplo. El bono es aprox. si vendes ${lqMoney(ventas)} con tu usuario: si vendes más, ganas más; si vendes menos, es menos.</div>`);
+}
+function lqImgNombreArchivo(l,tipo){
+  const {mes,anio}=lqMesAnio(l);
+  const s=t=>String(t).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/gi,"-").toLowerCase().replace(/^-+|-+$/g,"");
+  return (tipo==="cierre"?"cierre-":"metas-")+s(l.nombre||"coordinador")+"-"+s(mes)+"-"+anio+".png";
+}
+let _lqVis={i:0,tipo:"metas"};
+function lqVistaImagen(i,tipo){
+  const l=liquidaciones[i];
+  if(!tipo)tipo=(l.metas||[]).some(m=>(+m.logrado||0)>0)?"cierre":"metas";
+  _lqVis={i,tipo};
+  let m=document.getElementById("lq-vis");
+  if(!m){m=document.createElement("div");m.id="lq-vis";
+    m.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(46,46,46,.55);display:flex;align-items:center;justify-content:center;padding:12px";
+    m.onclick=e=>{if(e.target===m)m.remove();};document.body.appendChild(m);}
+  const btn=(t,k)=>`<button onclick="lqVistaImagen(${i},'${k}')" style="border:none;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;${tipo===k?"background:#2e2e2e;color:#fff":"background:#f1f1f1;color:#2e2e2e"}">${t}</button>`;
+  m.innerHTML=`<div style="background:#fff;border-radius:22px;max-width:640px;width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden">
+    <div style="display:flex;gap:8px;align-items:center;padding:14px 16px;flex-wrap:wrap">${btn("Metas del mes","metas")}${btn("Cierre del mes","cierre")}
+      <span style="flex:1"></span><button onclick="document.getElementById('lq-vis').remove()" style="border:none;background:none;font-size:20px;cursor:pointer;color:#5a6472">✕</button></div>
+    <div id="lq-vis-box" style="overflow:auto;padding:0 16px"><div id="lq-vis-sc" style="transform-origin:0 0"></div></div>
+    <div style="display:flex;gap:8px;padding:14px 16px;justify-content:flex-end">
+      <button onclick="lqDescargarImagen()" style="border:none;border-radius:999px;padding:10px 20px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;background:#2e2e2e;color:#fff">Descargar PNG</button></div></div>`;
+  const sc=document.getElementById("lq-vis-sc"), box=document.getElementById("lq-vis-box");
+  sc.innerHTML=tipo==="cierre"?lqImgCierre(l):lqImgMetas(l);
+  const k=Math.min(1,((box.clientWidth||632)-32)/1080), el=sc.firstElementChild;box.style.overflowX="hidden";
+  sc.style.transform="scale("+k+")";sc.style.width="1080px";
+  box.style.height=Math.round(el.offsetHeight*k)+"px";box.style.maxHeight="calc(94vh - 130px)";
+}
+async function lqDescargarImagen(){
+  const l=liquidaciones[_lqVis.i], tipo=_lqVis.tipo;
+  flash("⏳ Generando imagen...");
+  try{
+    if(!window.html2canvas){
+      await new Promise((res,rej)=>{const s=document.createElement("script");
+        s.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+    }
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const wrap=document.createElement("div");
+    wrap.style.cssText="position:fixed;left:0;top:0;z-index:-1;background:#fff;pointer-events:none;width:1080px";
+    wrap.innerHTML=tipo==="cierre"?lqImgCierre(l):lqImgMetas(l);document.body.appendChild(wrap);
+    await new Promise(r=>setTimeout(r,120));
+    const el=wrap.firstElementChild;
+    const canvas=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",logging:false,useCORS:true,width:1080,height:el.offsetHeight,windowWidth:1200});
+    document.body.removeChild(wrap);
+    const blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
+    const fname=lqImgNombreArchivo(l,tipo);
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fname;a.click();
+    flash("✓ "+fname);
+  }catch(e){console.error(e);flash("⚠️ No se pudo generar la imagen");}
+}
+// Campos nuevos por coordinador/mes
+function lqSetCampo(i,k,v){liquidaciones[i][k]=v;sv("pc4_liquidaciones",liquidaciones);lqRefresh(i);}
+function lqSetPago(i,k,v){const l=liquidaciones[i];l.pagoDom=l.pagoDom||{};l.pagoDom[k]=v;sv("pc4_liquidaciones",liquidaciones);}
+function lqAddFalta(i){const l=liquidaciones[i];(l.faltasInj=l.faltasInj||[]).push({f:""});sv("pc4_liquidaciones",liquidaciones);renderLiquidaciones();}
+function lqSetFalta(i,fi,v){liquidaciones[i].faltasInj[fi].f=v;sv("pc4_liquidaciones",liquidaciones);lqRefresh(i);}
+function lqDelFalta(i,fi){liquidaciones[i].faltasInj.splice(fi,1);sv("pc4_liquidaciones",liquidaciones);renderLiquidaciones();}
+function lqImgCamposHtml(l,i){
+  const lab=(t,inner)=>`<label style="display:flex;flex-direction:column;gap:3px;font-size:10px;font-weight:700;color:#888;text-transform:uppercase">${t}${inner}</label>`;
+  const r=lqCalc(l), pd=l.pagoDom||{};
+  return `<div style="font-size:11px;font-weight:700;color:#888;margin:4px 0 6px;text-transform:uppercase;letter-spacing:.5px">Para las imágenes</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+      ${lab("Abonos del mes $",`<input type="number" min="0" step="any" value="${l.abonosMes===undefined?"":l.abonosMes}" placeholder="${Math.round((l.abonos||[]).reduce((s,a)=>s+(+a.monto||0),0))}" onchange="lqSetCampo(${i},'abonosMes',this.value===''?undefined:+this.value)">`)}
+      ${lab("Reseñas de 1 ★",`<input type="number" min="0" value="${l.res1||""}" placeholder="0" onchange="lqSetCampo(${i},'res1',+this.value)">`)}
+      ${lab("Auditorías hechas",`<input type="number" min="0" value="${l.nAud||""}" placeholder="0" onchange="lqSetCampo(${i},'nAud',+this.value)">`)}
+      ${lab("Ventas estimadas (metas)",`<input type="number" min="0" step="any" value="${l.ventasEst||""}" placeholder="200000" onchange="lqSetCampo(${i},'ventasEst',+this.value)">`)}
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#2e2e2e;grid-column:1 / 3"><input type="checkbox" ${l.tiene15?"checked":""} onchange="lqSetCampo(${i},'tiene15',this.checked)">Tiene 1.5% de lavados</label>
+    </div>
+    <div style="font-size:10px;font-weight:700;color:#888;margin-bottom:4px;text-transform:uppercase">Faltas injustificadas (cada una resta un día)</div>
+    ${(l.faltasInj||[]).map((f,fi)=>`<div style="display:flex;gap:6px;margin-bottom:6px;align-items:center"><input type="date" value="${esc(f.f)}" onchange="lqSetFalta(${i},${fi},this.value)" style="flex:1"><button onclick="lqDelFalta(${i},${fi})" style="background:none;border:none;cursor:pointer;color:#ccc;font-size:13px">✕</button></div>`).join("")}
+    <button onclick="lqAddFalta(${i})" style="font-size:11px;padding:4px 10px;border:1px dashed #ddd;border-radius:4px;background:#fff;cursor:pointer;margin-bottom:10px">+ Falta</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">
+      ${lab("Pago domingo de cierre",`<input type="date" value="${esc(pd.fecha||"")}" onchange="lqSetPago(${i},'fecha',this.value)">`)}
+      ${lab("Semana $",`<input type="number" min="0" step="any" value="${pd.semana||""}" placeholder="sueldo + abono" onchange="lqSetPago(${i},'semana',+this.value)">`)}
+      ${lab("Comisiones $",`<input type="number" min="0" step="any" value="${pd.com===undefined||pd.com===""?"":pd.com}" placeholder="${Math.round(r.totalCom-r.totalAbonos)}" onchange="lqSetPago(${i},'com',this.value===''?'':+this.value)">`)}
+    </div>`;
+}
+
 function lqSave(){sv("pc4_liquidaciones",liquidaciones);renderLiquidaciones();}
 function lqActivarMetas(i){const l=liquidaciones[i];l.metas=lqPlanPara(l.nombre,l);lqSave();}
 function lqSetVentas(i,v){liquidaciones[i].ventas=v;sv("pc4_liquidaciones",liquidaciones);lqRefresh(i);}
@@ -6883,7 +7084,7 @@ function lqRefresh(i){
   if($("lq-per-"+i))$("lq-per-"+i).textContent=(l.periodo||"")+" · "+(l.concepto||"");
   if(!l.metas||!l.metas.length)return;
   r.det.forEach((x,mi)=>{
-    const m=x.m, ok=lqEsMeta(m)&&(+m.logrado||0)>=(+m.meta||0)&&m.meta;
+    const m=x.m, ok=lqCumple(m);
     const p=$("lq-mp-"+i+"-"+mi);
     if(p){p.className="lq-mp"+(x.pago?"":" lq-cero");p.innerHTML=(ok?'<i class="lq-ok">✓</i>':"")+fmt(x.pago);}
     const n=$("lq-mn-"+i+"-"+mi);
