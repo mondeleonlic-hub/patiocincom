@@ -995,6 +995,36 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .lq-cfg label{font-size:9px;font-weight:700;color:#999;text-transform:uppercase;display:flex;flex-direction:column;gap:2px}
 .lq-cfg label input{width:72px}
 .lq-cfg label.lq-llave{flex-direction:row;align-items:center;gap:4px;padding-bottom:6px}
+/* ── Metas del mes ── */
+#coord-liquidaciones .mm-top{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 14px}
+#coord-liquidaciones .mm-top b{font-size:16px;min-width:150px;text-align:center}
+#coord-liquidaciones .mm-top button{border:none;background:none;font-size:22px;cursor:pointer;color:#5a6472;padding:2px 10px}
+.mm-card{background:#fff;border:1px solid #ececec;border-radius:16px;margin-bottom:10px;overflow:hidden}
+.mm-card>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px}
+.mm-card>summary::-webkit-details-marker{display:none}
+.mm-card summary b{font-size:15px;display:block}
+.mm-card summary small{font-size:11px;color:#8a8f98}
+.mm-tot{display:flex;align-items:center;gap:12px;font-weight:800;font-size:16px}
+.mm-btn{border:none;border-radius:999px;background:#2e2e2e;color:#fff;font-weight:700;font-size:11px;padding:7px 14px;cursor:pointer;font-family:inherit}
+.mm-body{padding:2px 16px 16px}
+.mm-sec{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a8f98;margin:16px 0 6px}
+.mm-r{display:grid;grid-template-columns:1fr 84px 54px 78px;gap:8px;align-items:center;padding:6px 0}
+.mm-n{font-size:13px;font-weight:700}.mm-n small{display:block;font-size:10px;font-weight:400;color:#8a8f98}
+.mm-a{text-align:right;font-size:12px;color:#8a8f98}.mm-a.ok{color:#1f9d55}
+.mm-ad{font-size:10px;color:#8a8f98;display:flex;align-items:center;gap:3px}
+#coord-liquidaciones .mm-ad input,#coord-liquidaciones .mm-chk input{width:auto!important;-webkit-appearance:checkbox;appearance:auto}
+.mm-chk{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-top:8px}
+#coord-liquidaciones .mm-in{width:100%;border:none!important;border-bottom:1px solid #d9d9d9!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:6px 2px!important;font-size:14px!important;text-align:right;font-family:inherit;outline:none;box-sizing:border-box}
+#coord-liquidaciones .mm-in:focus{border-bottom-color:#2e2e2e!important}
+#coord-liquidaciones .mm-in[type=date]{text-align:left}
+.mm-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.mm-g label{font-size:10px;font-weight:700;color:#8a8f98;text-transform:uppercase;display:flex;flex-direction:column;gap:2px}
+.mm-sum{margin-top:18px;padding-top:12px;border-top:1px solid #ececec;display:flex;flex-direction:column;gap:6px}
+.mm-sum>div{display:flex;justify-content:space-between;font-size:13px}
+.mm-sum .mm-sub{font-size:10px;color:#8a8f98;margin-top:-4px;justify-content:flex-start}
+.mm-sum .mm-total{font-size:17px;font-weight:800;border-top:1px solid #ececec;padding-top:8px}
+@media(max-width:600px){.mm-r{grid-template-columns:1fr 72px 50px 70px}}
+
 #coord-liquidaciones .lq-cfg .lq-llave input{width:auto;-webkit-appearance:checkbox;appearance:auto}
 .lq-x{background:none;border:none;cursor:pointer;color:#ccc;font-size:13px;padding-bottom:6px}
 @media(max-width:480px){.lq-mr{grid-template-columns:1fr 78px 76px;gap:6px}}
@@ -2501,7 +2531,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
     <!-- Sub-tabs -->
     <div class="stab-nav">
       <button class="stab on" data-st="pagos" onclick="goSubTab('pagos')">Pagos semanales</button>
-      <button class="stab" data-st="liquidaciones" onclick="goSubTab('liquidaciones')">Liquidaciones mensuales</button>
+      <button class="stab" data-st="liquidaciones" onclick="goSubTab('liquidaciones')">Metas del mes</button>
     </div>
 
     <!-- SUB-PANEL: Pagos semanales -->
@@ -2549,11 +2579,8 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
       <div id="coord-hist"></div>
     </div>
 
-    <!-- SUB-PANEL: Liquidaciones mensuales -->
+    <!-- SUB-PANEL: Metas del mes -->
     <div class="spnl" id="spnl-liquidaciones">
-      <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
-        <button class="btn by" onclick="abrirLiquidacion()">+ Nueva liquidación</button>
-      </div>
       <div id="coord-liquidaciones"></div>
     </div>
   </div>
@@ -6558,124 +6585,125 @@ function toggleHistWeek(hi){
 // ── LIQUIDACIONES COORDINADORES ───────────────────────────────────────────────
 let liquidaciones=[];
 
+// ── METAS DEL MES (antes "Liquidaciones mensuales") ─────────────────────────
+// Una tarjeta por coordinador y mes. El sueldo, los días y las faltas salen de Sueldos (semanas guardadas).
+let _mmMes=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");})();
+const _mmDefSuc=n=>{n=normN(n);return n.includes("hugo")?"PC Álamos":n.includes("jesus")?"PC Refugio":n.includes("tomas")?"Coordinador Auxiliar":"";};
 function initLiquidaciones(){
-  liquidaciones=ld("pc4_liquidaciones",[]);
-  // Sin comisión fija: se quita de las liquidaciones que la traían
-  let _sinFija=false;
-  liquidaciones.forEach(l=>{if(l.metas&&l.metas.some(m=>m.regla==="fija")){l.metas=l.metas.filter(m=>m.regla!=="fija");_sinFija=true;}});
-  // KPIs sin valor (ni % de ventas ni monto) → 0.5% de las ventas del mes
-  liquidaciones.forEach(l=>(l.metas||[]).forEach(m=>{if((m.regla==="prop"||m.regla==="todo")&&!(+m.pv>0)&&!(+m.monto>0)){m.pv=0.5;delete m.monto;_sinFija=true;}}));
-  // Comisiones de membresías/detallados sin capturar → por pieza (Quick Pass $487 · Detallado PATIO CINCO S $1,650)
-  liquidaciones.forEach(l=>(l.metas||[]).forEach(m=>{
-    if(m.regla!=="pct"||+m.precio>0||+m.logrado>0)return;
-    const n=(m.ind||"").toLowerCase();
-    if(n.includes("membres")){m.ind="Membresías Quick Pass";m.precio=487;_sinFija=true;}
-    else if(n.includes("detall")){m.ind="Detallados PATIO CINCO S";m.precio=1650;_sinFija=true;}
-  }));
-  // Metas: cada meta cumplida paga completa (0.5% de ventas), sin "llave"; una sola vez por liquidación
-  liquidaciones.forEach(l=>{if(l.metasV2||!l.metas)return;l.metas.forEach(m=>{if(m.regla==="prop")m.regla="todo";delete m.llave;});l.metasV2=true;_sinFija=true;});
-  if(_sinFija)sv("pc4_liquidaciones",liquidaciones);
-  // Pre-cargar liquidación de Hugo si no existe
-  if(!liquidaciones.find(l=>l.nombre==="Hugo Sánchez")){
-    liquidaciones.push({
-      nombre:"Hugo Sánchez",
-      periodo:"Abril 2026",
-      fecha:new Date().toLocaleDateString("es-MX"),
-      concepto:"Coordinador PC Álamos",
-      diasNormales:24, tarifaDia:450,
-      notaDias:"24 días laborados en abril (excluye jueves descanso y días de otros meses). S14: 3 días. S15-S17: 6 días c/u. S18: 3 días.",
-      notaMayo:"Pendiente de liquidar en mayo: festivo vie 1 may ($900) + 2 hrs extra ($150) = $1,050.",
-      comisiones:[
-        {desc:"Comisión fija (1.5%)",monto:3067},
-        {desc:"Detallados (5%)",monto:368},
-        {desc:"Membresías (20%)",monto:3120},
-        {desc:"Comisión variable (2%) — 3/5 semanas",monto:2453}
-      ],
-      abonos:[
-        {sem:"S14",monto:1350,nota:"$1,350 de $2,700 pagados aplican a abril"},
-        {sem:"S15",monto:2700,nota:""},
-        {sem:"S16",monto:3000,nota:""},
-        {sem:"S17",monto:3000,nota:""},
-        {sem:"S18",monto:1800,nota:"$1,800 de $3,675 pagados aplican a abril"}
-      ]
-    });
-    sv("pc4_liquidaciones",liquidaciones);
-  }
+  liquidaciones=ld("pc4_liquidaciones",[]);   // los registros del formato anterior se conservan, pero ya no se muestran
   renderLiquidaciones();
 }
-
-function renderLiquidaciones(){
-  const el=document.getElementById("coord-liquidaciones");
-  const _abiertos=[...el.querySelectorAll("details[open]")].map(d=>d.id), _y=window.scrollY;
-  const _r=()=>{_abiertos.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true;});window.scrollTo(0,_y);};
-  setTimeout(_r,0);
-  if(!liquidaciones.length){el.innerHTML='<p class="it">Sin liquidaciones registradas.</p>';return;}
-  el.innerHTML=liquidaciones.map((l,i)=>{
-    const r=lqCalc(l);
-    const {sueldo,totalCom,totalPagar,totalAbonos,saldo}=r;
-    return`<div style="background:#fff;border-radius:12px;border:0.5px solid #e0ddd4;overflow:hidden;margin-bottom:12px">
-      <div style="background:#f0ede6;color:#2E2E2E;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e0ddd4">
-        <div>
-          <div style="font-weight:900;font-size:13px" id="lq-nom-${i}">${esc(l.nombre||"")}</div>
-          <div style="font-size:10px;color:#888" id="lq-per-${i}">${esc(l.periodo||"")} · ${esc(l.concepto||"")}</div>
-        </div>
-        <div style="display:flex;gap:8px">
-          ${l.metas&&l.metas.length?`<button onclick="lqImagen(${i})" style="background:#fff;color:#2E2E2E;border:1px solid #d8d2c2;border-radius:5px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer" title="Imagen de sus metas para mandársela">Enviar metas</button>`:""}
-          ${l.metas&&l.metas.length?`<button onclick="lqVistaImagen(${i})" style="background:#2E2E2E;color:#fff;border:none;border-radius:5px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer" title="Imagen PNG para WhatsApp">Imagen</button>`:""}
-          <button onclick="imprimirLiquidacion(${i})" style="background:#e0a614;color:#2E2E2E;border:none;border-radius:5px;padding:5px 10px;font-weight:700;font-size:11px;cursor:pointer">Imprimir</button>
-          <button onclick="delLiquidacion(${i})" style="background:none;border:none;color:#666;cursor:pointer;font-size:14px">✕</button>
-        </div>
+function lqCoordDe(l){return (coords||[]).find(c=>(c.id&&c.id===l.cid)||normN(c.nombre)===normN(l.nombre));}
+function lqParseF(s){const m=String(s||"").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null;}
+function lqIso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+// Sueldo del mes a partir de las semanas guardadas en Sueldos. Cada semana guardada cubre dom–sáb ANTES de la fecha en que se guardó.
+function lqSueldoMes(l){
+  const [Y,M]=String(l.mes||"").split("-").map(Number);
+  const out={monto:0,dias:0,tarifa:0,faltas:[],semanas:0,desde:null,hasta:null};
+  const key=normN(l.nombre);
+  (coordHist||[]).forEach(h=>{
+    const f=lqParseF(h.fecha);if(!f)return;
+    const o=(h.coords||[]).find(x=>(l.cid&&x.id===l.cid)||normN(x.nombre)===key);if(!o)return;
+    const ini=new Date(f);ini.setDate(ini.getDate()-1);ini.setDate(ini.getDate()-ini.getDay());
+    const t=o.tarifas||{}, hab=+t[o.habitual]||0;
+    if(!(Array.isArray(o.dias)&&o.dias.length===7)){
+      const fin=new Date(ini);fin.setDate(fin.getDate()+6);
+      if(fin.getFullYear()===Y&&fin.getMonth()+1===M){out.monto+=(+o.base||+o.sueldo||0);out.semanas++;}
+      return;
+    }
+    let used=false;
+    o.dias.forEach((v,d)=>{
+      const dd=new Date(ini);dd.setDate(dd.getDate()+d);
+      if(dd.getFullYear()!==Y||dd.getMonth()+1!==M)return;
+      used=true;
+      let p=0;
+      if(v==="6"||v==="8"||v==="11")p=+t[v]||0;
+      else if(v==="D")p=+o.pagoDescanso||0;
+      else if(v==="FJ"||v==="V")p=hab;
+      else if(v==="INC")p=o.seguro?0:hab*CO_PCT_INC;
+      out.monto+=p;
+      if(v==="6"||v==="8"||v==="11"||v==="V")out.dias++;
+      if(v==="FI")out.faltas.push({f:lqIso(dd)});
+      if(!out.desde||dd<out.desde)out.desde=new Date(dd);
+      if(!out.hasta||dd>out.hasta)out.hasta=new Date(dd);
+    });
+    if(used)out.semanas++;
+  });
+  out.monto=Math.round(out.monto);
+  out.tarifa=out.dias?Math.round(out.monto/out.dias):0;
+  const c=lqCoordDe(l);
+  out.tarifaCfg=c&&c.tarifas?(+c.tarifas[c.habitual]||+c.tarifas["11"]||+c.tarifas["8"]||0):0;
+  return out;
+}
+function lqRegistro(c,mes){
+  const cid=c.id||normN(c.nombre);
+  let l=liquidaciones.find(x=>x.v2&&x.cid===cid&&x.mes===mes);
+  if(!l){
+    const [Y,M]=mes.split("-").map(Number);
+    l={v2:true,metasV2:true,cid,mes,nombre:c.nombre||"",periodo:cap_(LQ_MESES[M-1])+" "+Y,concepto:_mmDefSuc(c.nombre),metas:lqPlanBase()};
+    liquidaciones.push(l);
+  }
+  return l;
+}
+function mmCambiaMes(d){
+  let [Y,M]=_mmMes.split("-").map(Number);M+=d;if(M<1){M=12;Y--;}if(M>12){M=1;Y++;}
+  _mmMes=Y+"-"+String(M).padStart(2,"0");renderLiquidaciones();
+}
+const _mmIn=(i,k,v,ph,w)=>`<input class="mm-in" type="number" min="0" step="any" inputmode="decimal" value="${v===undefined||v===null||v===0?"":v}" placeholder="${ph||"0"}" onchange="lqSetCampo(${i},'${k}',this.value===''?undefined:+this.value)" style="${w?"width:"+w:""}">`;
+function mmCardHtml(l,i){
+  const r=lqCalc(l), c=lqCierre(l), pd=l.pagoDom||{}, s=r.sueldoInfo;
+  const kp=r.det.filter(x=>lqEsMeta(x.m));
+  const fila=(x,k)=>{const m=x.m,ok=lqCumple(m),pct=/audit|%/i.test(m.ind||"");
+    return `<div class="mm-r"><div class="mm-n">${lqNom(m)}<small>meta ${m.meta}${pct?"%":""}</small></div>
+      <input class="mm-in" type="number" min="0" step="any" inputmode="decimal" value="${m.logrado||""}" placeholder="0" onchange="lqSetMeta(${i},${k},'logrado',+this.value)">
+      <label class="mm-ad" title="Cuenta como cumplida aunque no llegue"><input type="checkbox" ${m.admin?"checked":""} onchange="lqSetMeta(${i},${k},'admin',this.checked)">Admin</label>
+      <b class="mm-a ${ok?"ok":""}" id="mm-a-${i}-${k}">${ok?"✓ ":""}${lqMoney(x.pago)}</b></div>`;};
+  const qpIdx=l.metas.findIndex(m=>m.regla==="pct"&&/membres/i.test(m.ind||"")), dtIdx=l.metas.findIndex(m=>m.regla==="pct"&&!/membres/i.test(m.ind||""));
+  return `<details class="mm-card" id="mm-det-${i}">
+    <summary><div><b>${esc(l.nombre)}</b><small>${esc(lqSucursal(l))||"—"}</small></div>
+      <div class="mm-tot"><span id="mm-tot-${i}">${lqMoney(c.total)}</span><button class="mm-btn" onclick="event.preventDefault();event.stopPropagation();lqVistaImagen(${i})">Imagen</button></div></summary>
+    <div class="mm-body">
+      <div class="mm-sec">Metas</div>
+      <div class="mm-r"><div class="mm-n">Ventas del mes<small>base del bono y del 1.5%</small></div>${_mmIn(i,"ventas",l.ventas,"$")}<span></span><span></span></div>
+      ${kp.map((x,k)=>fila(x,l.metas.indexOf(x.m))).join("")}
+      <div class="mm-sec">Comisiones por pieza</div>
+      <div class="mm-r"><div class="mm-n">Quick Pass vendidos<small>20% de $${l.metas[qpIdx]?l.metas[qpIdx].precio:487}</small></div>
+        <input class="mm-in" type="number" min="0" inputmode="numeric" value="${qpIdx>=0&&l.metas[qpIdx].logrado||""}" placeholder="0" onchange="lqSetMeta(${i},${qpIdx},'logrado',+this.value)"><span></span><b class="mm-a" id="mm-a-${i}-${qpIdx}">${lqMoney(qpIdx>=0?(r.det[qpIdx]||{}).pago:0)}</b></div>
+      <div class="mm-r"><div class="mm-n">Detallados vendidos $<small>5% del precio</small></div>
+        <input class="mm-in" type="number" min="0" step="any" inputmode="decimal" value="${dtIdx>=0&&l.metas[dtIdx].logrado||""}" placeholder="$" onchange="lqSetMeta(${i},${dtIdx},'logrado',+this.value)"><span></span><b class="mm-a" id="mm-a-${i}-${dtIdx}">${lqMoney(dtIdx>=0?(r.det[dtIdx]||{}).pago:0)}</b></div>
+      <label class="mm-chk"><input type="checkbox" ${l.tiene15?"checked":""} onchange="lqSetCampo(${i},'tiene15',this.checked)">Tiene 1.5% de lavados</label>
+      <div class="mm-sec">Para la imagen</div>
+      <div class="mm-g">
+        <label>Reseñas de 1 ★${_mmIn(i,"res1",l.res1)}</label>
+        <label>Auditorías hechas${_mmIn(i,"nAud",l.nAud)}</label>
+        <label>Abonos del mes $${_mmIn(i,"abonosMes",l.abonosMes,"0")}</label>
+        <label>Ventas estimadas (metas)${_mmIn(i,"ventasEst",l.ventasEst,"200000")}</label>
+        <label style="grid-column:1/3">Etiqueta bajo el nombre<input class="mm-in" type="text" style="text-align:left" value="${esc(l.concepto||"")}" placeholder="PC Álamos" onchange="lqSetCampo(${i},'concepto',this.value)"></label>
       </div>
-
-      <!-- RESUMEN CARDS -->
-      <div id="lq-sum-${i}">${lqResumenHtml(l,r)}</div>
-
-      ${lqMetasHtml(l,i,r)}
-
-      <!-- CAMPOS EDITABLES -->
-      <details id="lq-det-${i}" style="border-top:1px solid #eee">
-        <summary style="padding:10px 14px;cursor:pointer;font-size:12px;font-weight:700;color:#888;list-style:none">✏️ Editar detalles</summary>
-        <div style="padding:14px;border-top:1px solid #f5f5f5">
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
-            <div><label style="font-size:10px;font-weight:700;color:#888;display:block;margin-bottom:3px;text-transform:uppercase">Nombre</label>
-              <input type="text" value="${l.nombre}" onchange="editLiq(${i},'nombre',this.value)" style="width:100%"></div>
-            <div><label style="font-size:10px;font-weight:700;color:#888;display:block;margin-bottom:3px;text-transform:uppercase">Período</label>
-              <input type="text" value="${l.periodo}" onchange="editLiq(${i},'periodo',this.value)" style="width:100%"></div>
-            <div><label style="font-size:10px;font-weight:700;color:#888;display:block;margin-bottom:3px;text-transform:uppercase">Concepto</label>
-              <input type="text" value="${l.concepto}" onchange="editLiq(${i},'concepto',this.value)" style="width:100%"></div>
-            <div><label style="font-size:10px;font-weight:700;color:#888;display:block;margin-bottom:3px;text-transform:uppercase">Días laborados</label>
-              <input type="number" value="${l.diasNormales}" onchange="editLiq(${i},'diasNormales',+this.value)" style="width:100%"></div>
-            <div><label style="font-size:10px;font-weight:700;color:#888;display:block;margin-bottom:3px;text-transform:uppercase">Tarifa por día</label>
-              <input type="number" value="${l.tarifaDia}" onchange="editLiq(${i},'tarifaDia',+this.value)" style="width:100%"></div>
-          </div>
-
-          ${lqImgCamposHtml(l,i)}
-          ${lqCfgHtml(l,i)}
-          <div style="font-size:11px;font-weight:700;color:#888;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">${l.metas&&l.metas.length?"Otras comisiones":"Comisiones"}</div>
-          ${(l.comisiones||[]).map((c,ci)=>`
-          <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
-            <input type="text" value="${c.desc}" onchange="editComLiq(${i},${ci},'desc',this.value)" style="flex:1;font-size:11px">
-            <input type="number" value="${c.monto}" onchange="editComLiq(${i},${ci},'monto',+this.value)" style="width:90px;text-align:right;font-size:11px">
-            <button onclick="delComLiq(${i},${ci})" style="background:none;border:none;cursor:pointer;color:#ccc;font-size:13px">✕</button>
-          </div>`).join("")}
-          <button onclick="addComLiq(${i})" style="font-size:11px;padding:4px 10px;border:1px dashed #ddd;border-radius:4px;background:#fff;cursor:pointer;margin-bottom:12px">+ Comisión</button>
-
-          <div style="font-size:11px;font-weight:700;color:#888;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Abonos pagados</div>
-          ${(l.abonos||[]).map((a,ai)=>`
-          <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
-            <input type="text" value="${a.sem}" onchange="editAbonoLiq(${i},${ai},'sem',this.value)" style="width:50px;font-size:11px">
-            <input type="number" value="${a.monto}" onchange="editAbonoLiq(${i},${ai},'monto',+this.value)" style="flex:1;text-align:right;font-size:11px">
-            <input type="text" value="${a.nota||''}" onchange="editAbonoLiq(${i},${ai},'nota',this.value)" placeholder="Nota (opcional)" style="flex:2;font-size:10px;color:#888">
-            <button onclick="delAbonoLiq(${i},${ai})" style="background:none;border:none;cursor:pointer;color:#ccc;font-size:13px">✕</button>
-          </div>`).join("")}
-          <button onclick="addAbonoLiq(${i})" style="font-size:11px;padding:4px 10px;border:1px dashed #ddd;border-radius:4px;background:#fff;cursor:pointer;margin-bottom:8px">+ Abono</button>
-
-          ${l.notaMayo?`<div style="font-size:11px;color:#1c3a61;background:#e6f1fb;border-radius:6px;padding:8px 10px;margin-top:4px">ℹ️ ${l.notaMayo}</div>`:""}
-        </div>
-      </details>
-    </div>`;
-  }).join("");
+      <div class="mm-sec">Pago del domingo de cierre</div>
+      <div class="mm-g">
+        <label>Fecha<input class="mm-in" type="date" value="${esc(pd.fecha||"")}" onchange="lqSetPago(${i},'fecha',this.value)"></label>
+        <label>Semana (sueldo + abono) $<input class="mm-in" type="number" min="0" step="any" value="${pd.semana||""}" placeholder="0" onchange="lqSetPago(${i},'semana',+this.value)"></label>
+        <label>Comisiones pagadas $<input class="mm-in" type="number" min="0" step="any" value="${pd.com===undefined||pd.com===""?"":pd.com}" placeholder="${c.comPorCobrar}" onchange="lqSetPago(${i},'com',this.value===''?'':+this.value)"></label>
+      </div>
+      <div class="mm-sum" id="mm-sum-${i}">${mmSumHtml(l,r,c,s)}</div>
+    </div></details>`;
+}
+function mmSumHtml(l,r,c,s){
+  const rango=s.semanas?`${s.semanas} semana${s.semanas>1?"s":""} de Sueldos · ${s.desde.getDate()}/${s.desde.getMonth()+1} al ${s.hasta.getDate()}/${s.hasta.getMonth()+1}`:"Aún no hay semanas guardadas en Sueldos de este mes";
+  return `<div><span>Sueldo</span><b>${lqMoney(c.sueldo)}</b></div>
+    <div class="mm-sub">${rango}${c.faltas.length?` · ${c.faltas.length} falta${c.faltas.length>1?"s":""} injustificada${c.faltas.length>1?"s":""}`:""}</div>
+    <div><span>Comisiones por cobrar</span><b>${lqMoney(c.comPorCobrar)}</b></div>
+    <div class="mm-total"><span>Total del mes</span><b>${lqMoney(c.total)}</b></div>`;
+}
+function renderLiquidaciones(){
+  const el=document.getElementById("coord-liquidaciones");if(!el)return;
+  const _ab=[...el.querySelectorAll("details[open]")].map(d=>d.id), _y=window.scrollY;
+  const [Y,M]=_mmMes.split("-").map(Number);
+  const lista=(coords||[]).filter(c=>c&&c.nombre);
+  el.innerHTML=`<div class="mm-top"><button onclick="mmCambiaMes(-1)" aria-label="Mes anterior">‹</button><b>${cap_(LQ_MESES[M-1])} ${Y}</b><button onclick="mmCambiaMes(1)" aria-label="Mes siguiente">›</button></div>`
+    +(lista.length?lista.map(c=>{const l=lqRegistro(c,_mmMes);return mmCardHtml(l,liquidaciones.indexOf(l));}).join(""):'<p class="it">Agrega coordinadores en Pagos semanales.</p>');
+  _ab.forEach(id=>{const d=document.getElementById(id);if(d)d.open=true;});window.scrollTo(0,_y);
 }
 
 // ── METAS DEL MES (comisión por indicadores) ─────────────────────────────────
@@ -6698,7 +6726,7 @@ function lqPlanBase(){
     {ind:"Reseñas 5 estrellas",regla:"todo",meta:20,pv:0.5,logrado:0},
     {ind:"Auditorías (%)",regla:"todo",meta:80,pv:0.5,logrado:0},
     {ind:"Membresías Quick Pass",regla:"pct",pct:20,precio:487,logrado:0},
-    {ind:"Detallados PATIO CINCO S",regla:"pct",pct:5,precio:1650,logrado:0}
+    {ind:"Detallados (5% del precio)",regla:"pct",pct:5,logrado:0}
   ];
 }
 function lqPlanPara(nombre,excluir){
@@ -6719,8 +6747,9 @@ function lqMetaPago(m,ventas){
   return Math.min(log/meta,1)*lqValor(m,ventas);
 }
 function lqCalc(l){
-  const nFaltas=(l.faltasInj||[]).filter(f=>f&&f.f).length;
-  const sueldo=Math.max(0,(l.diasNormales||0)-nFaltas)*(l.tarifaDia||0);
+  const sInfo=l.v2?lqSueldoMes(l):null;
+  const nFaltas=sInfo?sInfo.faltas.length:(l.faltasInj||[]).filter(f=>f&&f.f).length;
+  const sueldo=sInfo?sInfo.monto:Math.max(0,(l.diasNormales||0)-nFaltas)*(l.tarifaDia||0);
   const ventas=+l.ventas||0;
   const metas=l.metas||[];
   const llaveFalla=metas.filter(m=>m.llave&&!m.admin&&(+m.logrado||0)<(+m.meta||0));
@@ -6741,7 +6770,7 @@ function lqCalc(l){
   const totalCom=Math.round(metasPago+manual+lav15);
   const totalPagar=sueldo+totalCom;
   const totalAbonos=l.abonosMes!==undefined&&l.abonosMes!==null&&l.abonosMes!==""?(+l.abonosMes||0):(l.abonos||[]).reduce((s,a)=>s+(+a.monto||0),0);
-  return {sueldo,lav15,nFaltas,ventas,det,metasPago,metasMax,indPago,cumpl,
+  return {sueldo,sueldoInfo:sInfo,lav15,nFaltas,ventas,det,metasPago,metasMax,indPago,cumpl,
     llaveFalla,manual,totalCom,totalPagar,totalAbonos,saldo:totalPagar-totalAbonos};
 }
 function lqFmtN(m,v){return (m.regla==="pct"&&!(+m.precio>0))||m.regla==="exc"||/\$/.test(m.ind||"")?fmt(+v||0):(+v||0).toLocaleString("es-MX");}
@@ -6903,12 +6932,13 @@ function lqCierre(l){
   const lavados=l.tiene15?Math.round(ventas*0.015):0;
   const cumplidas=kpis.filter(x=>lqCumple(x.m)).length;
   const valorMeta=kpis.length?Math.round(lqValor(kpis[0].m,ventas)):0;
-  const faltas=(l.faltasInj||[]).filter(f=>f&&f.f);
-  const dias=Math.max(0,(+l.diasNormales||0)-faltas.length);
+  const si=r.sueldoInfo;
+  const faltas=si?si.faltas:(l.faltasInj||[]).filter(f=>f&&f.f);
+  const dias=si?si.dias:Math.max(0,(+l.diasNormales||0)-faltas.length), tarifa=si?si.tarifa:(+l.tarifaDia||0);
   const abonos=Math.round(r.totalAbonos);
   const comPorCobrar=lavados+(dtl?dtl.pago:0)+(mem?mem.pago:0)+bono+otras-abonos;
   const pd=l.pagoDom||{};
-  return {r,kpis,bono,otras,lavados,cumplidas,valorMeta,faltas,dias,abonos,comPorCobrar,
+  return {r,kpis,bono,otras,lavados,cumplidas,valorMeta,faltas,dias,tarifa,abonos,comPorCobrar,
     sueldo:r.sueldo,total:r.sueldo+comPorCobrar,
     det:dtl?dtl.pago:0,mem:mem?mem.pago:0,baseDet:baseDe(dtl),baseMem:baseDe(mem),
     pago:pd.fecha?{fecha:pd.fecha,semana:+pd.semana||0,com:pd.com===""||pd.com==null?comPorCobrar:(+pd.com||0)}:null};
@@ -6944,7 +6974,7 @@ function lqImgCierre(l){
       <div style="font-size:${nombre.length>22?26:28}px;font-weight:700">${nombre}</div>
       <div style="font-size:24px;color:${LQ_C.gris}">${nota}</div></div>`;}).join("");
   const faltasHtml=c.faltas.length?`<div style="font-size:20px;color:${LQ_C.rojo}">−${c.faltas.length} día${c.faltas.length>1?"s":""} por falta injustificada (${c.faltas.map(f=>lqFechaLarga(f.f)).join(", ")})</div>`:"";
-  const ganaste=lqRow(`Sueldo (${c.dias} días × ${lqMoney(l.tarifaDia)})`,lqMoney(c.sueldo))+faltasHtml
+  const ganaste=lqRow(c.dias&&c.tarifa?`Sueldo (${c.dias} días × ${lqMoney(c.tarifa)})`:"Sueldo",lqMoney(c.sueldo))+faltasHtml
     +(l.tiene15?lqRow(`1.5% de lavados (${lqMoney(c.r.ventas)})`,lqMoney(c.lavados)):"")
     +lqRow(`Detallados (5% de ${lqMoney(c.baseDet)})`,lqMoney(c.det))
     +lqRow(`Membresías (20% de ${lqMoney(c.baseMem)})`,lqMoney(c.mem))
@@ -6977,7 +7007,7 @@ function lqImgMetas(l){
   const comi=`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
     <div style="border:1px solid ${LQ_C.borde};border-radius:18px;padding:18px 28px"><div style="font-size:40px;font-weight:700;color:${LQ_C.azul}">+ ${lqMoney(qp)}</div><div style="font-size:24px;color:${LQ_C.gris}">por cada Quick Pass</div></div>
     <div style="border:1px solid ${LQ_C.borde};border-radius:18px;padding:18px 28px"><div style="font-size:40px;font-weight:700;color:${LQ_C.azul}">+ desde ${lqMoney(dets[0][2])}</div><div style="font-size:24px;color:${LQ_C.gris}">5% de cada Detallado, Estética o Full Detail</div></div></div>`;
-  const dias=(+l.diasNormales||0)||LQ_EJ.dias, tarifa=+l.tarifaDia||0;
+  const dias=LQ_EJ.dias, tarifa=lqSueldoMes(l).tarifaCfg||+l.tarifaDia||0;
   const lineas=[[`Sueldo del mes (${dias} días × ${lqMoney(tarifa)})`,dias*tarifa]];
   if(l.tiene15)lineas.push([`1.5% de ventas (${lqMoney(ventas)})*`,Math.round(ventas*0.015)]);
   lineas.push([`${kp.length} metas cumplidas*`,tot4],[`${LQ_EJ.qp} Quick Pass × ${lqMoney(qp)}`,LQ_EJ.qp*qp]);
@@ -7078,23 +7108,11 @@ function lqSetMeta(i,mi,k,v){
 }
 // Actualiza números y textos de la tarjeta sin redibujar campos (no se cierra ni pierde el clic)
 function lqRefresh(i){
-  const l=liquidaciones[i], r=lqCalc(l), $=id=>document.getElementById(id);
-  if($("lq-sum-"+i))$("lq-sum-"+i).innerHTML=lqResumenHtml(l,r);
-  if($("lq-nom-"+i))$("lq-nom-"+i).textContent=l.nombre||"";
-  if($("lq-per-"+i))$("lq-per-"+i).textContent=(l.periodo||"")+" · "+(l.concepto||"");
-  if(!l.metas||!l.metas.length)return;
-  r.det.forEach((x,mi)=>{
-    const m=x.m, ok=lqCumple(m);
-    const p=$("lq-mp-"+i+"-"+mi);
-    if(p){p.className="lq-mp"+(x.pago?"":" lq-cero");p.innerHTML=(ok?'<i class="lq-ok">✓</i>':"")+fmt(x.pago);}
-    const n=$("lq-mn-"+i+"-"+mi);
-    if(n)n.innerHTML=`<b>${esc(m.ind)}</b><small>${lqMetaSub(m,r.ventas)}</small>`;
-  });
-  const c=$("lq-cum-"+i);
-  if(c){c.className="lq-cum"+(r.llaveFalla.length?" lq-no":"");c.textContent=lqCumTxt(r);}
-  if($("lq-mt-"+i))$("lq-mt-"+i).textContent=fmt(r.metasPago);
-  if($("lq-max-"+i))$("lq-max-"+i).textContent=lqMaxTxt(r);
-  if($("lq-warn-"+i))$("lq-warn-"+i).innerHTML=lqWarn(r);
+  const l=liquidaciones[i];if(!l)return;
+  const r=lqCalc(l), c=lqCierre(l), $=id=>document.getElementById(id);
+  r.det.forEach((x,k)=>{const a=$("mm-a-"+i+"-"+k);if(a){const ok=lqCumple(x.m);a.className="mm-a"+(ok?" ok":"");a.textContent=(ok?"✓ ":"")+lqMoney(x.pago);}});
+  if($("mm-tot-"+i))$("mm-tot-"+i).textContent=lqMoney(c.total);
+  if($("mm-sum-"+i))$("mm-sum-"+i).innerHTML=mmSumHtml(l,r,c,r.sueldoInfo);
 }
 function lqDelMeta(i,mi){liquidaciones[i].metas.splice(mi,1);lqSave();}
 function lqAddMeta(i){liquidaciones[i].metas.push({ind:"Nueva meta",regla:"prop",meta:1,pv:0.5,logrado:0});lqSave();}
