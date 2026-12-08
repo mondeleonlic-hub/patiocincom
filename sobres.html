@@ -995,35 +995,46 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .lq-cfg label{font-size:9px;font-weight:700;color:#999;text-transform:uppercase;display:flex;flex-direction:column;gap:2px}
 .lq-cfg label input{width:72px}
 .lq-cfg label.lq-llave{flex-direction:row;align-items:center;gap:4px;padding-bottom:6px}
-/* ── Metas del mes ── */
-#coord-liquidaciones .mm-top{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 14px}
+/* ── Metas del mes (estilo patiocinco.app/metas) ── */
+#coord-liquidaciones .mm-top{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 16px}
 #coord-liquidaciones .mm-top b{font-size:16px;min-width:150px;text-align:center}
 #coord-liquidaciones .mm-top button{border:none;background:none;font-size:22px;cursor:pointer;color:#5a6472;padding:2px 10px}
-.mm-card{background:#fff;border:1px solid #ececec;border-radius:16px;margin-bottom:10px;overflow:hidden}
-.mm-card>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px}
+.mm-card{background:#fff;border:1px solid #e6e6e6;border-radius:18px;margin-bottom:12px;overflow:hidden}
+.mm-card>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 24px}
 .mm-card>summary::-webkit-details-marker{display:none}
-.mm-card summary b{font-size:15px;display:block}
+.mm-card summary b{font-size:16px;display:block}
 .mm-card summary small{font-size:11px;color:#8a8f98}
-.mm-tot{display:flex;align-items:center;gap:12px;font-weight:800;font-size:16px}
-.mm-btn{border:none;border-radius:999px;background:#2e2e2e;color:#fff;font-weight:700;font-size:11px;padding:7px 14px;cursor:pointer;font-family:inherit}
-.mm-body{padding:2px 16px 16px}
-.mm-sec{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a8f98;margin:16px 0 6px}
-.mm-r{display:grid;grid-template-columns:1fr 84px 54px 78px;gap:8px;align-items:center;padding:6px 0}
-.mm-n{font-size:13px;font-weight:700}.mm-n small{display:block;font-size:10px;font-weight:400;color:#8a8f98}
-.mm-a{text-align:right;font-size:12px;color:#8a8f98}.mm-a.ok{color:#1f9d55}
-.mm-ad{font-size:10px;color:#8a8f98;display:flex;align-items:center;gap:3px}
-#coord-liquidaciones .mm-ad input,#coord-liquidaciones .mm-chk input{width:auto!important;-webkit-appearance:checkbox;appearance:auto}
-.mm-chk{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-top:8px}
-#coord-liquidaciones .mm-in{width:100%;border:none!important;border-bottom:1px solid #d9d9d9!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:6px 2px!important;font-size:14px!important;text-align:right;font-family:inherit;outline:none;box-sizing:border-box}
+.mm-tot{display:flex;align-items:center;gap:14px;font-size:22px}
+.mm-btn{border:none;border-radius:999px;background:#2e2e2e;color:#fff;font-weight:700;font-size:11px;padding:8px 16px;cursor:pointer;font-family:inherit}
+.mm-body{padding:0 24px 22px;border-top:1px solid #e6e6e6}
+.mm-l{font-family:"Barlow Condensed",Montserrat,sans-serif;font-weight:600;font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:#2e2e2e}
+.mm-k{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;padding:22px 0;text-align:center}
+.mm-c{display:flex;flex-direction:column;align-items:center;gap:2px}
+.mm-c small{font-size:11px;color:#8a8f98}
+#coord-liquidaciones .mm-v{width:130px;max-width:100%;border:none!important;border-bottom:1px solid transparent!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center;font-family:inherit;font-size:28px!important;font-weight:400;color:#2e2e2e;padding:2px 0!important;outline:none;box-sizing:border-box}
+#coord-liquidaciones .mm-v:hover{border-bottom-color:#e6e6e6!important}
+#coord-liquidaciones .mm-v:focus{border-bottom-color:#2e2e2e!important}
+#coord-liquidaciones .mm-v::placeholder{color:#c9c9c9}
+.mm-adm{cursor:pointer;color:#c4c4c4;font-weight:600}.mm-adm.on{color:#1f9d55}
+.mm-sum{border-top:1px solid #e6e6e6;padding-top:20px;text-align:center}
+.mm-h{font-weight:700;font-size:16px;margin-bottom:12px}
+.mm-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mm-4>div{display:flex;flex-direction:column;gap:2px;align-items:center}
+.mm-4 b{font-weight:400;font-size:16px}
+.mm-big{font-weight:700;font-size:24px;margin:10px 0 14px}
+.mm-lin{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;max-width:340px;margin:0 auto}
+.mm-fin{font-weight:700;font-size:15px;border-top:1px solid #e6e6e6;margin-top:6px;padding-top:8px}
+.mm-nota{font-size:10px;color:#8a8f98;margin-top:8px}
+.mm-mas{margin-top:14px}.mm-mas>summary{cursor:pointer;font-size:12px;color:#8a8f98;text-align:center;list-style:none}
+.mm-mas>summary::-webkit-details-marker{display:none}
+.mm-chk{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin:12px 0 4px}
+#coord-liquidaciones .mm-chk input{width:auto!important;-webkit-appearance:checkbox;appearance:auto}
+.mm-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:10px}
+.mm-f{font-size:10px;font-weight:700;color:#8a8f98;text-transform:uppercase;display:flex;flex-direction:column;gap:2px}
+#coord-liquidaciones .mm-in{width:100%;border:none!important;border-bottom:1px solid #e6e6e6!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:6px 2px!important;font-size:14px!important;text-align:right;font-family:inherit;outline:none;box-sizing:border-box}
 #coord-liquidaciones .mm-in:focus{border-bottom-color:#2e2e2e!important}
 #coord-liquidaciones .mm-in[type=date]{text-align:left}
-.mm-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.mm-g label{font-size:10px;font-weight:700;color:#8a8f98;text-transform:uppercase;display:flex;flex-direction:column;gap:2px}
-.mm-sum{margin-top:18px;padding-top:12px;border-top:1px solid #ececec;display:flex;flex-direction:column;gap:6px}
-.mm-sum>div{display:flex;justify-content:space-between;font-size:13px}
-.mm-sum .mm-sub{font-size:10px;color:#8a8f98;margin-top:-4px;justify-content:flex-start}
-.mm-sum .mm-total{font-size:17px;font-weight:800;border-top:1px solid #ececec;padding-top:8px}
-@media(max-width:600px){.mm-r{grid-template-columns:1fr 72px 50px 70px}}
+@media(max-width:600px){.mm-4{grid-template-columns:1fr 1fr;gap:12px 8px}.mm-card>summary,.mm-body{padding-left:16px;padding-right:16px}}
 
 #coord-liquidaciones .lq-cfg .lq-llave input{width:auto;-webkit-appearance:checkbox;appearance:auto}
 .lq-x{background:none;border:none;cursor:pointer;color:#ccc;font-size:13px;padding-bottom:6px}
@@ -6652,51 +6663,55 @@ function mmCambiaMes(d){
   _mmMes=Y+"-"+String(M).padStart(2,"0");renderLiquidaciones();
 }
 const _mmIn=(i,k,v,ph,w)=>`<input class="mm-in" type="number" min="0" step="any" inputmode="decimal" value="${v===undefined||v===null||v===0?"":v}" placeholder="${ph||"0"}" onchange="lqSetCampo(${i},'${k}',this.value===''?undefined:+this.value)" style="${w?"width:"+w:""}">`;
+const _mmAmt=n=>lqMoney(Math.round(n||0));
 function mmCardHtml(l,i){
   const r=lqCalc(l), c=lqCierre(l), pd=l.pagoDom||{}, s=r.sueldoInfo;
   const kp=r.det.filter(x=>lqEsMeta(x.m));
-  const fila=(x,k)=>{const m=x.m,ok=lqCumple(m),pct=/audit|%/i.test(m.ind||"");
-    return `<div class="mm-r"><div class="mm-n">${lqNom(m)}<small>meta ${m.meta}${pct?"%":""}</small></div>
-      <input class="mm-in" type="number" min="0" step="any" inputmode="decimal" value="${m.logrado||""}" placeholder="0" onchange="lqSetMeta(${i},${k},'logrado',+this.value)">
-      <label class="mm-ad" title="Cuenta como cumplida aunque no llegue"><input type="checkbox" ${m.admin?"checked":""} onchange="lqSetMeta(${i},${k},'admin',this.checked)">Admin</label>
-      <b class="mm-a ${ok?"ok":""}" id="mm-a-${i}-${k}">${ok?"✓ ":""}${lqMoney(x.pago)}</b></div>`;};
   const qpIdx=l.metas.findIndex(m=>m.regla==="pct"&&/membres/i.test(m.ind||"")), dtIdx=l.metas.findIndex(m=>m.regla==="pct"&&!/membres/i.test(m.ind||""));
+  const celda=(lbl,inp,sub)=>`<div class="mm-c"><span class="mm-l">${lbl}</span>${inp}<small>${sub||"&nbsp;"}</small></div>`;
+  const num=(onch,val,ph)=>`<input class="mm-v" type="number" min="0" step="any" inputmode="decimal" value="${val||""}" placeholder="${ph||"—"}" onchange="${onch}">`;
+  const kpiCel=x=>{const m=x.m,k=l.metas.indexOf(m),pct=/audit|%/i.test(m.ind||"");
+    return celda(lqNom(m),num(`lqSetMeta(${i},${k},'logrado',+this.value)`,m.logrado),
+      `de ${m.meta}${pct?"%":""} · <label class="mm-adm${m.admin?" on":""}" title="Cuenta como cumplida aunque no llegue"><input type="checkbox" hidden ${m.admin?"checked":""} onchange="this.parentNode.classList.toggle('on',this.checked);lqSetMeta(${i},${k},'admin',this.checked)">admin</label>`);};
+  const lab=(t,inner)=>`<label class="mm-f">${t}${inner}</label>`;
+  const inp=(k,v,ph)=>`<input class="mm-in" type="number" min="0" step="any" inputmode="decimal" value="${v===undefined||v===null||v===0?"":v}" placeholder="${ph||"0"}" onchange="lqSetCampo(${i},'${k}',this.value===''?undefined:+this.value)">`;
   return `<details class="mm-card" id="mm-det-${i}">
     <summary><div><b>${esc(l.nombre)}</b><small>${esc(lqSucursal(l))||"—"}</small></div>
-      <div class="mm-tot"><span id="mm-tot-${i}">${lqMoney(c.total)}</span><button class="mm-btn" onclick="event.preventDefault();event.stopPropagation();lqVistaImagen(${i})">Imagen</button></div></summary>
+      <div class="mm-tot"><span id="mm-tot-${i}">${_mmAmt(c.total)}</span><button class="mm-btn" onclick="event.preventDefault();event.stopPropagation();lqVistaImagen(${i})">Imagen</button></div></summary>
     <div class="mm-body">
-      <div class="mm-sec">Metas</div>
-      <div class="mm-r"><div class="mm-n">Ventas del mes<small>base del bono y del 1.5%</small></div>${_mmIn(i,"ventas",l.ventas,"$")}<span></span><span></span></div>
-      ${kp.map((x,k)=>fila(x,l.metas.indexOf(x.m))).join("")}
-      <div class="mm-sec">Comisiones por pieza</div>
-      <div class="mm-r"><div class="mm-n">Quick Pass vendidos<small>20% de $${l.metas[qpIdx]?l.metas[qpIdx].precio:487}</small></div>
-        <input class="mm-in" type="number" min="0" inputmode="numeric" value="${qpIdx>=0&&l.metas[qpIdx].logrado||""}" placeholder="0" onchange="lqSetMeta(${i},${qpIdx},'logrado',+this.value)"><span></span><b class="mm-a" id="mm-a-${i}-${qpIdx}">${lqMoney(qpIdx>=0?(r.det[qpIdx]||{}).pago:0)}</b></div>
-      <div class="mm-r"><div class="mm-n">Detallados vendidos $<small>5% del precio</small></div>
-        <input class="mm-in" type="number" min="0" step="any" inputmode="decimal" value="${dtIdx>=0&&l.metas[dtIdx].logrado||""}" placeholder="$" onchange="lqSetMeta(${i},${dtIdx},'logrado',+this.value)"><span></span><b class="mm-a" id="mm-a-${i}-${dtIdx}">${lqMoney(dtIdx>=0?(r.det[dtIdx]||{}).pago:0)}</b></div>
-      <label class="mm-chk"><input type="checkbox" ${l.tiene15?"checked":""} onchange="lqSetCampo(${i},'tiene15',this.checked)">Tiene 1.5% de lavados</label>
-      <div class="mm-sec">Para la imagen</div>
-      <div class="mm-g">
-        <label>Reseñas de 1 ★${_mmIn(i,"res1",l.res1)}</label>
-        <label>Auditorías hechas${_mmIn(i,"nAud",l.nAud)}</label>
-        <label>Abonos del mes $${_mmIn(i,"abonosMes",l.abonosMes,String(s.abonos||0))}</label>
-        <label>Ventas estimadas (metas)${_mmIn(i,"ventasEst",l.ventasEst,"200000")}</label>
-        <label style="grid-column:1/3">Etiqueta bajo el nombre<input class="mm-in" type="text" style="text-align:left" value="${esc(l.concepto||"")}" placeholder="PC Álamos" onchange="lqSetCampo(${i},'concepto',this.value)"></label>
-      </div>
-      <div class="mm-sec">Pago del domingo de cierre</div>
-      <div class="mm-g">
-        <label>Fecha<input class="mm-in" type="date" value="${esc(pd.fecha||"")}" onchange="lqSetPago(${i},'fecha',this.value)"></label>
-        <label>Semana (sueldo + abono) $<input class="mm-in" type="number" min="0" step="any" value="${pd.semana||""}" placeholder="0" onchange="lqSetPago(${i},'semana',+this.value)"></label>
-        <label>Comisiones pagadas $<input class="mm-in" type="number" min="0" step="any" value="${pd.com===undefined||pd.com===""?"":pd.com}" placeholder="${c.comPorCobrar}" onchange="lqSetPago(${i},'com',this.value===''?'':+this.value)"></label>
+      <div class="mm-k">
+        ${celda("VENTAS DEL MES",num(`lqSetCampo(${i},'ventas',+this.value)`,l.ventas,"$"))}
+        ${kp[0]?kpiCel(kp[0]):""}${kp[1]?kpiCel(kp[1]):""}${kp[2]?kpiCel(kp[2]):""}${kp[3]?kpiCel(kp[3]):""}
+        ${celda("QUICK PASS",num(`lqSetMeta(${i},${qpIdx},'logrado',+this.value)`,qpIdx>=0?l.metas[qpIdx].logrado:0),"vendidos")}
+        ${celda("DETALLADOS $",num(`lqSetMeta(${i},${dtIdx},'logrado',+this.value)`,dtIdx>=0?l.metas[dtIdx].logrado:0,"$"),"vendidos")}
       </div>
       <div class="mm-sum" id="mm-sum-${i}">${mmSumHtml(l,r,c,s)}</div>
+      <details class="mm-mas"><summary>más</summary>
+        <label class="mm-chk"><input type="checkbox" ${l.tiene15?"checked":""} onchange="lqSetCampo(${i},'tiene15',this.checked)">1.5% de lavados</label>
+        <div class="mm-g">
+          ${lab("Reseñas de 1 ★",inp("res1",l.res1))}
+          ${lab("Auditorías hechas",inp("nAud",l.nAud))}
+          ${lab("Abonos del mes $",inp("abonosMes",l.abonosMes,String(s.abonos||0)))}
+          ${lab("Ventas estimadas",inp("ventasEst",l.ventasEst,"200000"))}
+          ${lab("Etiqueta bajo el nombre",`<input class="mm-in" type="text" style="text-align:left" value="${esc(l.concepto||"")}" placeholder="PC Álamos" onchange="lqSetCampo(${i},'concepto',this.value)">`)}
+          ${lab("Pago del domingo",`<input class="mm-in" type="date" value="${esc(pd.fecha||"")}" onchange="lqSetPago(${i},'fecha',this.value)">`)}
+          ${lab("Semana (sueldo + abono) $",`<input class="mm-in" type="number" min="0" step="any" value="${pd.semana||""}" placeholder="0" onchange="lqSetPago(${i},'semana',+this.value)">`)}
+          ${lab("Comisiones pagadas $",`<input class="mm-in" type="number" min="0" step="any" value="${pd.com===undefined||pd.com===""?"":pd.com}" placeholder="${c.comPorCobrar}" onchange="lqSetPago(${i},'com',this.value===''?'':+this.value)">`)}
+        </div>
+      </details>
     </div></details>`;
 }
 function mmSumHtml(l,r,c,s){
-  const rango=s.semanas?`${s.semanas} semana${s.semanas>1?"s":""} de Sueldos · ${s.desde.getDate()}/${s.desde.getMonth()+1} al ${s.hasta.getDate()}/${s.hasta.getMonth()+1}`:"Aún no hay semanas guardadas en Sueldos de este mes";
-  return `<div><span>Sueldo</span><b>${lqMoney(c.sueldo)}</b></div>
-    <div class="mm-sub">${rango}${c.faltas.length?` · ${c.faltas.length} falta${c.faltas.length>1?"s":""} injustificada${c.faltas.length>1?"s":""}`:""}</div>
-    <div><span>Comisiones por cobrar</span><b>${lqMoney(c.comPorCobrar)}</b></div>
-    <div class="mm-total"><span>Total del mes</span><b>${lqMoney(c.total)}</b></div>`;
+  const nota=s.semanas?`${s.semanas} semana${s.semanas>1?"s":""} de Sueldos${c.faltas.length?` · ${c.faltas.length} falta${c.faltas.length>1?"s":""} injustificada${c.faltas.length>1?"s":""}`:""}`:"Aún no hay semanas guardadas en Sueldos este mes";
+  const col=(t,v)=>`<div><span class="mm-l">${t}</span><b>${_mmAmt(v)}</b></div>`;
+  const bruto=c.lavados+c.det+c.mem+c.bono+c.otras;
+  return `<div class="mm-h">$ COMISIÓN</div>
+    <div class="mm-4">${col("LAVADOS (1.5%)",c.lavados)}${col("DETALLADOS (5%)",c.det)}${col("MEMBRESÍAS (20%)",c.mem)}${col("KPIS (2%)",c.bono)}</div>
+    <div class="mm-big">${_mmAmt(bruto)}</div>
+    <div class="mm-lin"><span>Sueldo</span><b>${_mmAmt(c.sueldo)}</b></div>
+    ${c.abonos?`<div class="mm-lin"><span>Abonos</span><b>−${_mmAmt(c.abonos)}</b></div>`:""}
+    <div class="mm-lin mm-fin"><span>Total del mes</span><b>${_mmAmt(c.total)}</b></div>
+    <div class="mm-nota">${nota}</div>`;
 }
 function renderLiquidaciones(){
   const el=document.getElementById("coord-liquidaciones");if(!el)return;
