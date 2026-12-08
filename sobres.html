@@ -6599,12 +6599,14 @@ function lqIso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"
 // Sueldo del mes a partir de las semanas guardadas en Sueldos. Cada semana guardada cubre dom–sáb ANTES de la fecha en que se guardó.
 function lqSueldoMes(l){
   const [Y,M]=String(l.mes||"").split("-").map(Number);
-  const out={monto:0,dias:0,tarifa:0,faltas:[],semanas:0,desde:null,hasta:null};
+  const out={monto:0,dias:0,tarifa:0,faltas:[],semanas:0,desde:null,hasta:null,abonos:0};
   const key=normN(l.nombre);
   (coordHist||[]).forEach(h=>{
     const f=lqParseF(h.fecha);if(!f)return;
     const o=(h.coords||[]).find(x=>(l.cid&&x.id===l.cid)||normN(x.nombre)===key);if(!o)return;
     const ini=new Date(f);ini.setDate(ini.getDate()-1);ini.setDate(ini.getDate()-ini.getDay());
+    // Abonos: lo que se registró como "Comisión" en su sueldo de la semana, en el mes en que se guardó (se pagó)
+    if(f.getFullYear()===Y&&f.getMonth()+1===M)out.abonos+=(+o.comision||0);
     const t=o.tarifas||{}, hab=+t[o.habitual]||0;
     if(!(Array.isArray(o.dias)&&o.dias.length===7)){
       const fin=new Date(ini);fin.setDate(fin.getDate()+6);
@@ -6629,7 +6631,7 @@ function lqSueldoMes(l){
     });
     if(used)out.semanas++;
   });
-  out.monto=Math.round(out.monto);
+  out.monto=Math.round(out.monto);out.abonos=Math.round(out.abonos);
   out.tarifa=out.dias?Math.round(out.monto/out.dias):0;
   const c=lqCoordDe(l);
   out.tarifaCfg=c&&c.tarifas?(+c.tarifas[c.habitual]||+c.tarifas["11"]||+c.tarifas["8"]||0):0;
@@ -6676,7 +6678,7 @@ function mmCardHtml(l,i){
       <div class="mm-g">
         <label>Reseñas de 1 ★${_mmIn(i,"res1",l.res1)}</label>
         <label>Auditorías hechas${_mmIn(i,"nAud",l.nAud)}</label>
-        <label>Abonos del mes $${_mmIn(i,"abonosMes",l.abonosMes,"0")}</label>
+        <label>Abonos del mes $${_mmIn(i,"abonosMes",l.abonosMes,String(s.abonos||0))}</label>
         <label>Ventas estimadas (metas)${_mmIn(i,"ventasEst",l.ventasEst,"200000")}</label>
         <label style="grid-column:1/3">Etiqueta bajo el nombre<input class="mm-in" type="text" style="text-align:left" value="${esc(l.concepto||"")}" placeholder="PC Álamos" onchange="lqSetCampo(${i},'concepto',this.value)"></label>
       </div>
@@ -6769,7 +6771,7 @@ function lqCalc(l){
   const lav15=l.tiene15?Math.round(ventas*0.015):0;
   const totalCom=Math.round(metasPago+manual+lav15);
   const totalPagar=sueldo+totalCom;
-  const totalAbonos=l.abonosMes!==undefined&&l.abonosMes!==null&&l.abonosMes!==""?(+l.abonosMes||0):(l.abonos||[]).reduce((s,a)=>s+(+a.monto||0),0);
+  const totalAbonos=l.abonosMes!==undefined&&l.abonosMes!==null&&l.abonosMes!==""?(+l.abonosMes||0):(sInfo?sInfo.abonos:(l.abonos||[]).reduce((s,a)=>s+(+a.monto||0),0));
   return {sueldo,sueldoInfo:sInfo,lav15,nFaltas,ventas,det,metasPago,metasMax,indPago,cumpl,
     llaveFalla,manual,totalCom,totalPagar,totalAbonos,saldo:totalPagar-totalAbonos};
 }
