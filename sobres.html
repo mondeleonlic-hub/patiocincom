@@ -7045,12 +7045,13 @@ function lqImgMetas(l){
   lineas.push([`${kp.length} metas cumplidas`,tot4],[`${LQ_EJ.qp} Quick Pass × ${lqMoney(qp)}`,LQ_EJ.qp*qp]);
   dets.forEach(d=>lineas.push([`${d[1]} ${d[0]} × ${lqMoney(d[2])}`,d[1]*d[2]]));
   const tot=lineas.reduce((a,x)=>a+x[1],0);
+  const aviso=`<div style="background:#fff6d6;border-radius:14px;padding:14px 22px;font-size:22px;line-height:30px;font-weight:600;color:${LQ_C.ink}">*Los montos con asterisco son un ejemplo: aplican si vendes <b style="font-weight:800">${lqMoney(ventas)}</b> con tu usuario. Si vendes más, ganas más; si vendes menos, es menos.</div>`;
   return lqWrapImg(lqImgBase(l,"TUS METAS DEL MES",Mes+" · "+lqSucursal(l))
+    +aviso
     +`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">${tarj}</div>`
     +lqFranja(`GANAS ${lqMoney(vm)}* POR CADA META QUE CUMPLAS`,`Cumple las ${kp.length} y son ${lqMoney(tot4)}.`)
     +comi
-    +lqCaja("ESTO ES LO QUE PUEDES GANAR",lineas.map(x=>lqRow(x[0],lqMoney(x[1],2))).join("")+lqTotal("TOTAL",lqMoney(tot,2),LQ_C.azul,LQ_C.azul),LQ_C.rojo)
-    +`<div style="font-size:20px;color:${LQ_C.gris}">*Es un ejemplo. El bono es aprox. si vendes ${lqMoney(ventas)} con tu usuario: si vendes más, ganas más; si vendes menos, es menos.</div>`);
+    +lqCaja("ESTO ES LO QUE PUEDES GANAR",lineas.map(x=>lqRow(x[0],lqMoney(x[1],2))).join("")+lqTotal("TOTAL",lqMoney(tot,2),LQ_C.azul,LQ_C.azul),LQ_C.rojo));
 }
 function lqImgNombreArchivo(l,tipo){
   const {mes,anio}=lqMesAnio(l);
