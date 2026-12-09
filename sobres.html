@@ -6662,6 +6662,11 @@ function lqRegistro(c,mes){
     if(vacio&&!(+l.ventas))l.metas=lqPlanBase(c.nombre);
     l.metasPersonal=true;
   }
+  // Tomás (horario corto: 3 días de 8 h a $450 y 3 de 11 h a $550 por semana): ejemplo realista para la imagen de Metas
+  if(normN(c.nombre||"").includes("tomas")){
+    if(!(+l.ventasEst))l.ventasEst=100000;
+    if(!l.ejSueldo)l.ejSueldo=[[13,450],[13,550]];
+  }
   return l;
 }
 function mmCambiaMes(d){
@@ -7034,7 +7039,8 @@ function lqImgMetas(l){
     <div><div style="font-size:40px;font-weight:700;color:${LQ_C.azul}">+ ${lqMoney(qp)}</div><div style="font-size:22px;color:${LQ_C.gris}">por cada Quick Pass</div></div>
     <div><div style="font-size:40px;font-weight:700;color:${LQ_C.azul}">+ desde ${lqMoney(dets[0][2])}</div><div style="font-size:22px;color:${LQ_C.gris}">5% de cada Detallado, Estética o Full Detail</div></div></div>`;
   const dias=LQ_EJ.dias, tarifa=lqSueldoMes(l).tarifaCfg||+l.tarifaDia||0;
-  const lineas=[[`Sueldo (${dias} días × ${lqMoney(tarifa)})`,dias*tarifa]];
+  const mix=Array.isArray(l.ejSueldo)&&l.ejSueldo.length?l.ejSueldo:null;
+  const lineas=[mix?[`Sueldo (${mix.map(x=>x[0]+" días × "+lqMoney(x[1])).join(" + ")})`,mix.reduce((a,x)=>a+x[0]*x[1],0)]:[`Sueldo (${dias} días × ${lqMoney(tarifa)})`,dias*tarifa]];
   if(l.tiene15)lineas.push(["1.5% de las ventas del mes",Math.round(ventas*0.015)]);
   lineas.push([`${kp.length} metas cumplidas`,tot4],[`${LQ_EJ.qp} Quick Pass × ${lqMoney(qp)}`,LQ_EJ.qp*qp]);
   dets.forEach(d=>lineas.push([`${d[1]} ${d[0]} × ${lqMoney(d[2])}`,d[1]*d[2]]));
