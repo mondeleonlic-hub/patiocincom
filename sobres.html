@@ -7031,7 +7031,7 @@ function lqImgMetas(l){
   const semana=m=>{if(/\(\$\)/.test(m.ind||""))return "≈ "+lqMoney((+m.meta||0)/4)+" por semana";if(/%/.test(m.ind||"")||/audit/i.test(m.ind||""))return "cada semana";const p=(+m.meta||0)/4;return p>=2?"≈ "+Math.round(p)+" por semana":p>1?"1 a 2 por semana":"≈ 1 por semana";};
   const tarj=kp.map((m,i)=>{const pct=/%/.test(m.ind||"")||/audit/i.test(m.ind||"");const nombre=lqNom(m);
     return `<div style="border:1px solid ${LQ_C.borde};border-radius:18px;padding:18px 28px;display:flex;flex-direction:column;gap:4px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:64px;font-weight:800;line-height:68px;color:${LQ_C.amar}">${/\(\$\)/.test(m.ind||"")?lqMoney(m.meta):m.meta+(pct?"%":"")}</span><span style="font-size:26px;font-weight:700">${lqMoney(val[i])}*</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="font-size:64px;font-weight:800;line-height:68px;color:${LQ_C.amar}">${/\(\$\)/.test(m.ind||"")?lqMoney(m.meta):m.meta+(pct?"%":"")}</span><span style="text-align:right;padding-top:30px"><span style="display:block;font-size:26px;line-height:30px;font-weight:700">${lqMoney(val[i])}*</span><span style="display:block;font-size:19px;line-height:22px;color:${LQ_C.gris}">aprox.</span></span></div>
       <div style="font-size:${nombre.length>22?26:28}px;font-weight:700">${nombre}</div>
       <div style="font-size:24px;color:${LQ_C.gris}">${semana(m)}</div></div>`;}).join("");
   const qpM=l.metas.find(m=>m.regla==="pct"&&/membres/i.test(m.ind||""));
