@@ -6660,6 +6660,8 @@ function lqRegistro(c,mes){
   if(!l.metasPersonal){
     const vacio=(l.metas||[]).every(m=>!(+m.logrado)&&!m.admin);
     if(vacio&&!(+l.ventas))l.metas=lqPlanBase(c.nombre);
+    // El 1.5% de las ventas del mes solo lo tiene Hugo; Jesús y Tomás no
+    if(l.tiene15===undefined){const nn=normN(c.nombre||"");l.tiene15=!(nn.includes("jesus")||nn.includes("tomas"));}
     l.metasPersonal=true;
   }
   // Tomás (horario corto: 3 días de 8 h a $450 y 3 de 11 h a $550 por semana): ejemplo realista para la imagen de Metas
