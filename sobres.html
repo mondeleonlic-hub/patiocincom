@@ -6653,8 +6653,14 @@ function lqRegistro(c,mes){
   let l=liquidaciones.find(x=>x.v2&&x.cid===cid&&x.mes===mes);
   if(!l){
     const [Y,M]=mes.split("-").map(Number);
-    l={v2:true,metasV2:true,cid,mes,nombre:c.nombre||"",periodo:cap_(LQ_MESES[M-1])+" "+Y,concepto:_mmDefSuc(c.nombre),metas:lqPlanBase()};
+    l={v2:true,metasV2:true,cid,mes,nombre:c.nombre||"",periodo:cap_(LQ_MESES[M-1])+" "+Y,concepto:_mmDefSuc(c.nombre),metas:lqPlanBase(c.nombre)};
     liquidaciones.push(l);
+  }
+  // Metas por persona: si el registro aún no tiene nada capturado, toma el plan de su puesto
+  if(!l.metasPersonal){
+    const vacio=(l.metas||[]).every(m=>!(+m.logrado)&&!m.admin);
+    if(vacio&&!(+l.ventas))l.metas=lqPlanBase(c.nombre);
+    l.metasPersonal=true;
   }
   return l;
 }
@@ -6670,9 +6676,9 @@ function mmCardHtml(l,i){
   const qpIdx=l.metas.findIndex(m=>m.regla==="pct"&&/membres/i.test(m.ind||"")), dtIdx=l.metas.findIndex(m=>m.regla==="pct"&&!/membres/i.test(m.ind||""));
   const celda=(lbl,inp,sub)=>`<div class="mm-c"><span class="mm-l">${lbl}</span>${inp}<small>${sub||"&nbsp;"}</small></div>`;
   const num=(onch,val,ph)=>`<input class="mm-v" type="number" min="0" step="any" inputmode="decimal" value="${val||""}" placeholder="${ph||"—"}" onchange="${onch}">`;
-  const kpiCel=x=>{const m=x.m,k=l.metas.indexOf(m),pct=/audit|%/i.test(m.ind||"");
-    return celda(lqNom(m),num(`lqSetMeta(${i},${k},'logrado',+this.value)`,m.logrado),
-      `de ${m.meta}${pct?"%":""} · <label class="mm-adm${m.admin?" on":""}" title="Cuenta como cumplida aunque no llegue"><input type="checkbox" hidden ${m.admin?"checked":""} onchange="this.parentNode.classList.toggle('on',this.checked);lqSetMeta(${i},${k},'admin',this.checked)">admin</label>`);};
+  const kpiCel=x=>{const m=x.m,k=l.metas.indexOf(m),pct=/audit|%/i.test(m.ind||""),$m=/\(\$\)/.test(m.ind||"");
+    return celda(lqNom(m),num(`lqSetMeta(${i},${k},'logrado',+this.value)`,m.logrado,$m?"$":""),
+      `de ${$m?lqMoney(m.meta):m.meta+(pct?"%":"")} · <label class="mm-adm${m.admin?" on":""}" title="Cuenta como cumplida aunque no llegue"><input type="checkbox" hidden ${m.admin?"checked":""} onchange="this.parentNode.classList.toggle('on',this.checked);lqSetMeta(${i},${k},'admin',this.checked)">admin</label>`);};
   const lab=(t,inner)=>`<label class="mm-f">${t}${inner}</label>`;
   const inp=(k,v,ph)=>`<input class="mm-in" type="number" min="0" step="any" inputmode="decimal" value="${v===undefined||v===null||v===0?"":v}" placeholder="${ph||"0"}" onchange="lqSetCampo(${i},'${k}',this.value===''?undefined:+this.value)">`;
   return `<details class="mm-card" id="mm-det-${i}">
@@ -6683,7 +6689,7 @@ function mmCardHtml(l,i){
         ${celda("VENTAS DEL MES",num(`lqSetCampo(${i},'ventas',+this.value)`,l.ventas,"$"))}
         ${kp[0]?kpiCel(kp[0]):""}${kp[1]?kpiCel(kp[1]):""}${kp[2]?kpiCel(kp[2]):""}${kp[3]?kpiCel(kp[3]):""}
         ${celda("QUICK PASS",num(`lqSetMeta(${i},${qpIdx},'logrado',+this.value)`,qpIdx>=0?l.metas[qpIdx].logrado:0),"vendidos")}
-        ${celda("DETALLADOS $",num(`lqSetMeta(${i},${dtIdx},'logrado',+this.value)`,dtIdx>=0?l.metas[dtIdx].logrado:0,"$"),"vendidos")}
+        ${kp.some(x=>/\(\$\)/.test(x.m.ind||""))?"":celda("DETALLADOS $",num(`lqSetMeta(${i},${dtIdx},'logrado',+this.value)`,dtIdx>=0?l.metas[dtIdx].logrado:0,"$"),"vendidos")}
       </div>
       <div class="mm-sum" id="mm-sum-${i}">${mmSumHtml(l,r,c,s)}</div>
       <details class="mm-mas"><summary>más</summary>
@@ -6736,11 +6742,14 @@ function renderLiquidaciones(){
 //   (las comisiones de membresías y detallados se pagan igual).
 // Compatibilidad: metas viejas con "monto" fijo y sin % de ventas siguen pagando ese monto.
 const LQ_REGLAS={prop:"Proporcional",todo:"Todo o nada",exc:"% sobre excedente",pct:"Comisión de venta"};
-function lqPlanBase(){
+function lqPlanBase(nombre){
+  const n=normN(nombre||""), tomas=n.includes("tomas"), hugo=n.includes("hugo")||!(n.includes("jesus")||tomas);
+  const m20=hugo?20:10;
   return [
-    {ind:"Membresías vendidas",regla:"todo",meta:20,pv:0.5,logrado:0},
+    {ind:"Membresías vendidas",regla:"todo",meta:m20,pv:0.5,logrado:0},
     {ind:"Detallados Patio Cinco",regla:"todo",meta:5,pv:0.5,logrado:0},
-    {ind:"Reseñas 5 estrellas",regla:"todo",meta:20,pv:0.5,logrado:0},
+    tomas?{ind:"Venta de detallados ($)",regla:"todo",meta:5000,pv:0.5,logrado:0}
+         :{ind:"Reseñas 5 estrellas",regla:"todo",meta:m20,pv:0.5,logrado:0},
     {ind:"Auditorías (%)",regla:"todo",meta:80,pv:0.5,logrado:0},
     {ind:"Membresías Quick Pass",regla:"pct",pct:20,precio:487,logrado:0},
     {ind:"Detallados (5% del precio)",regla:"pct",pct:5,logrado:0}
@@ -6748,7 +6757,7 @@ function lqPlanBase(){
 }
 function lqPlanPara(nombre,excluir){
   const prev=[...liquidaciones].reverse().find(x=>x!==excluir&&x.metas&&x.metas.length&&normN(x.nombre||"")===normN(nombre||""));
-  return (prev?prev.metas:lqPlanBase()).filter(m=>m.regla!=="fija").map(m=>({...m,logrado:0}));
+  return (prev?prev.metas:lqPlanBase(nombre)).filter(m=>m.regla!=="fija").map(m=>({...m,logrado:0}));
 }
 const lqEsMeta=m=>m.regla==="prop"||m.regla==="todo";
 const lqCumple=m=>!!(lqEsMeta(m)&&m.meta&&(m.admin||(+m.logrado||0)>=(+m.meta||0)));
@@ -6973,21 +6982,21 @@ const lqTotal=(lbl,m,col,lin)=>`<div style="border-top:2px solid ${lin};margin-t
 const lqCaja=(tit,cuerpo,col,bor)=>`<div style="border:1px solid ${bor||LQ_C.borde};border-radius:18px;padding:22px 28px;display:flex;flex-direction:column;gap:9px"><div style="font-size:20px;font-weight:700;letter-spacing:.2em;color:${col||LQ_C.ink};margin-bottom:4px">${tit}</div>${cuerpo}</div>`;
 const lqFranja=(a,b)=>`<div style="border:3px solid ${LQ_C.amar};border-radius:18px;padding:16px 28px;text-align:center"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:42px;line-height:46px">${a}</div><div style="font-size:22px;font-weight:600;margin-top:4px">${b}</div></div>`;
 const lqWrapImg=inner=>`<div id="lq-img" style="width:1080px;box-sizing:border-box;padding:70px 48px 48px;background:#fff;color:${LQ_C.ink};font-family:Montserrat,Arial,sans-serif;display:flex;flex-direction:column;gap:18px">${inner}</div>`;
-const lqNom=m=>esc(String(m.ind||"").replace(/\s*vendid[oa]s?/i,"").replace(/\(%\)/,"").replace(/\bbien\b/i,"").trim().toUpperCase().replace(/(\d) ESTRELLAS/,"$1 ★").replace(/\s+/g," "));
+const lqNom=m=>esc(String(m.ind||"").replace(/\s*vendid[oa]s?/i,"").replace(/\(%\)/,"").replace(/\(\$\)/,"").replace(/\bbien\b/i,"").trim().toUpperCase().replace(/(\d) ESTRELLAS/,"$1 ★").replace(/\s+/g," "));
 function lqImgCierre(l){
   const c=lqCierre(l), {mes}=lqMesAnio(l), Mes=cap_(mes);
   const tarj=c.kpis.map(x=>{const m=x.m,ok=lqCumple(m),col=ok?LQ_C.verde:LQ_C.rojo,pct=/%/.test(m.ind||"");
-    const logr=(+m.logrado||0), falta=Math.max(0,(+m.meta||0)-logr);
+    const logr=(+m.logrado||0), falta=Math.max(0,(+m.meta||0)-logr), $m=/\(\$\)/.test(m.ind||"");
     const esRes=/rese/i.test(m.ind||""), esAud=/audit/i.test(m.ind||"");
     let nota;
     if(m.admin&&!(logr>=(+m.meta||0)))nota="Aprobada por admin";
     else if(esRes&&(+l.res1||0)>0)nota=`y <b style="color:${LQ_C.rojo}">${+l.res1}</b> reseñas de 1 ★`;
     else if(esAud&&ok)nota=(+l.nAud||0)>0?`<b style="color:${LQ_C.ink}">${+l.nAud} auditorías</b>`:"Meta cumplida";
     else if(ok)nota="Meta cumplida";
-    else nota="Faltaron "+falta+(pct?"%":"");
-    const nombre=lqNom(m), raw=String(m.meta)+(pct?"%":"");
+    else nota="Faltaron "+($m?lqMoney(falta):falta+(pct?"%":""));
+    const nombre=lqNom(m), raw=$m?lqMoney(m.meta):String(m.meta)+(pct?"%":"");
     return `<div style="border:1px solid ${LQ_C.borde};border-radius:18px;padding:18px 28px;display:flex;flex-direction:column;gap:4px">
-      <div style="font-size:${pct?56:64}px;font-weight:800;line-height:68px;white-space:nowrap"><span style="color:${col}">${logr}${pct?"%":""}</span><span style="font-weight:400"> de ${raw}</span></div>
+      <div style="font-size:${$m?44:pct?56:64}px;font-weight:800;line-height:68px;white-space:nowrap"><span style="color:${col}">${$m?lqMoney(logr):logr+(pct?"%":"")}</span><span style="font-weight:400"> de ${raw}</span></div>
       <div style="font-size:${nombre.length>22?26:28}px;font-weight:700">${nombre}</div>
       <div style="font-size:24px;color:${LQ_C.gris}">${nota}</div></div>`;}).join("");
   const faltasHtml=c.faltas.length?`<div style="font-size:20px;color:${LQ_C.rojo}">−${c.faltas.length} día${c.faltas.length>1?"s":""} por falta injustificada (${c.faltas.map(f=>lqFechaLarga(f.f)).join(", ")})</div>`:"";
@@ -6997,7 +7006,7 @@ function lqImgCierre(l){
     +lqRow("Membresías (20%)",lqMoney(c.mem))
     +(c.otras?lqRow("Otras comisiones",lqMoney(c.otras)):"")
     +lqRow(`Bono por metas (${c.cumplidas} de ${c.kpis.length})`,lqMoney(c.bono))
-    +lqRow(`Abonos de ${mes}`,"−"+lqMoney(c.abonos),`color:${LQ_C.rojo}`)
+    +(c.abonos?lqRow(`Abonos de ${mes}`,"−"+lqMoney(c.abonos),`color:${LQ_C.rojo}`):"")
     +lqTotal("TOTAL",lqMoney(c.total),LQ_C.azul,LQ_C.azul);
   const pago=c.pago?lqCaja(`TU PAGO DEL DOMINGO ${esc(lqFechaLarga(c.pago.fecha).toUpperCase())}`,
     lqRow("Semana (sueldo + abono)",lqMoney(c.pago.semana))+lqRow(`Comisiones de ${mes} (ya sin abonos)`,lqMoney(c.pago.com))
@@ -7012,10 +7021,10 @@ function lqImgMetas(l){
   const ventas=+l.ventasEst||200000, kp=(l.metas||[]).filter(lqEsMeta);
   const val=kp.map(m=>Math.round(lqValor(m,ventas)));
   const vm=val[0]||0, tot4=val.reduce((a,b)=>a+b,0);
-  const semana=m=>{if(/%/.test(m.ind||"")||/audit/i.test(m.ind||""))return "cada semana";const p=(+m.meta||0)/4;return p>=2?"≈ "+Math.round(p)+" por semana":p>1?"1 a 2 por semana":"≈ 1 por semana";};
+  const semana=m=>{if(/\(\$\)/.test(m.ind||""))return "≈ "+lqMoney((+m.meta||0)/4)+" por semana";if(/%/.test(m.ind||"")||/audit/i.test(m.ind||""))return "cada semana";const p=(+m.meta||0)/4;return p>=2?"≈ "+Math.round(p)+" por semana":p>1?"1 a 2 por semana":"≈ 1 por semana";};
   const tarj=kp.map((m,i)=>{const pct=/%/.test(m.ind||"")||/audit/i.test(m.ind||"");const nombre=lqNom(m);
     return `<div style="border:1px solid ${LQ_C.borde};border-radius:18px;padding:18px 28px;display:flex;flex-direction:column;gap:4px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:64px;font-weight:800;line-height:68px;color:${LQ_C.amar}">${m.meta}${pct?"%":""}</span><span style="font-size:26px;font-weight:700">${lqMoney(val[i])}*</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:64px;font-weight:800;line-height:68px;color:${LQ_C.amar}">${/\(\$\)/.test(m.ind||"")?lqMoney(m.meta):m.meta+(pct?"%":"")}</span><span style="font-size:26px;font-weight:700">${lqMoney(val[i])}*</span></div>
       <div style="font-size:${nombre.length>22?26:28}px;font-weight:700">${nombre}</div>
       <div style="font-size:24px;color:${LQ_C.gris}">${semana(m)}</div></div>`;}).join("");
   const qpM=l.metas.find(m=>m.regla==="pct"&&/membres/i.test(m.ind||""));
@@ -7119,6 +7128,11 @@ function lqSetVentas(i,v){liquidaciones[i].ventas=v;sv("pc4_liquidaciones",liqui
 function lqSetMeta(i,mi,k,v){
   const m=liquidaciones[i].metas[mi];
   m[k]=v;
+  if(k==="logrado"){ // la venta de detallados es un solo dato: alimenta la meta y la comisión del 5%
+    const ms=liquidaciones[i].metas, vd=x=>/venta de detallados/i.test(x.ind||"");
+    if(vd(m)){const q=ms.find(x=>x.regla==="pct"&&!/membres/i.test(x.ind||""));if(q)q.logrado=v;}
+    else if(m.regla==="pct"&&!/membres/i.test(m.ind||"")){const q=ms.find(vd);if(q)q.logrado=v;}
+  }
   if(k==="pv"&&v>0)delete m.monto; // ya paga por % de ventas
   if(k==="regla"){lqSave();return;} // cambia qué campos se muestran
   sv("pc4_liquidaciones",liquidaciones);lqRefresh(i);
@@ -7133,7 +7147,7 @@ function lqRefresh(i){
 }
 function lqDelMeta(i,mi){liquidaciones[i].metas.splice(mi,1);lqSave();}
 function lqAddMeta(i){liquidaciones[i].metas.push({ind:"Nueva meta",regla:"prop",meta:1,pv:0.5,logrado:0});lqSave();}
-function lqResetPlan(i){if(!confirm("¿Reemplazar las metas de esta liquidación por el plan base?"))return;liquidaciones[i].metas=lqPlanBase();lqSave();}
+function lqResetPlan(i){if(!confirm("¿Reemplazar las metas de esta liquidación por el plan base?"))return;liquidaciones[i].metas=lqPlanBase(liquidaciones[i].nombre);lqSave();}
 
 function editLiq(i,campo,val){liquidaciones[i][campo]=val;sv("pc4_liquidaciones",liquidaciones);lqRefresh(i);}
 function editComLiq(i,ci,campo,val){liquidaciones[i].comisiones[ci][campo]=val;sv("pc4_liquidaciones",liquidaciones);lqRefresh(i);}
