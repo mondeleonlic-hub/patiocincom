@@ -5839,6 +5839,11 @@ function actDeudaMpp(nombre, mpp){
 }
 function _dRefresh(n){renderD();renderT();if(esDeudaCoord(n)&&typeof renderCoords==="function")renderCoords();}
 function borrarDeuda(n){if(!confirm("¿Eliminar deuda de "+dNom(n)+"?"))return;delete deudas[n];sv("pc4_deudas",deudas);_dRefresh(n)}
+// Deuda pausada: lo que falta = total − pagos ya hechos (los anteriores al pago en curso)
+function dSaldoPausada(d){
+  const prev=d._pagoPrev||1, mpp=+d.montoPorPago||((+d.total||0)/((+d.numPagos)||1));
+  return Math.max(0,Math.round(((+d.total||0)-mpp*(prev-1))*100)/100);
+}
 function pausarDeuda(n){deudas[n]._pagoPrev=deudas[n].pagoActual||1;deudas[n].pagoActual=0;sv("pc4_deudas",deudas);_dRefresh(n);flash("⏸ Deuda de "+dNom(n)+" pausada esta semana")}
 function reanudarDeuda(n){deudas[n].pagoActual=deudas[n]._pagoPrev||1;delete deudas[n]._pagoPrev;sv("pc4_deudas",deudas);_dRefresh(n);flash("▶ Deuda de "+dNom(n)+" se cobra esta semana")}
 
@@ -6021,7 +6026,9 @@ function bsobreTermica(row, sem){
   dActivas(row.nombre).forEach(([,d])=>{
     const v=getDesc1(d), pl=d.numPagos>1?` (P${d.pagoActual||1}/${d.numPagos})`:"", rs=Math.max(0,d.total-v*(d.pagoActual||1));
     if(d.pagoActual===0){
-      dc+=`<div style="${rowS}"><span>${d.concepto||"Deuda"} (no cobrada esta sem.)</span><span>${fmt(d.total)}</span></div>`;
+      const _sp=dSaldoPausada(d);
+      dc+=`<div style="${rowS}"><span>${d.concepto||"Deuda"} (no se cobra esta sem.)</span><span>$0.00</span></div>`;
+      if(_sp>0)dc+=`<div style="${subS}"><span>Saldo pendiente</span><span>${fmt(_sp)}</span></div>`;
     } else if(v>0){
       dc+=`<div style="${rowS}"><span>${d.comoMerch?"Merch "+d.concepto:(d.concepto||"Deuda")}${pl}</span><span>-${fmt(v)}</span></div>`;
       if(rs>0)dc+=`<div style="${subS}"><span>Saldo pendiente</span><span>${fmt(rs)}</span></div>`;
@@ -6229,7 +6236,9 @@ function bsobre(row,sem){
   dActivas(row.nombre).forEach(([,d])=>{
     const v=getDesc1(d), pl=d.numPagos>1?` (Pago ${d.pagoActual||1} de ${d.numPagos})`:"", rs=Math.max(0,d.total-v*(d.pagoActual||1));
     if(d.pagoActual===0){
-      dc+=`<div class="sr ssm"><span>${d.concepto||"Deuda"} (no cobrada esta semana)</span><span>${fmt(d.total)}</span></div>`;
+      const _sp=dSaldoPausada(d);
+      dc+=`<div class="sr ssm"><span>${d.concepto||"Deuda"} (no se cobra esta semana)</span><span>$0.00</span></div>`;
+      if(_sp>0)dc+=`<div class="sr ssm"><span>Saldo pendiente</span><span>${fmt(_sp)}</span></div>`;
     } else if(v>0){
       dc+=`<div class="sr"><span class="sl2">${d.comoMerch?"Merch "+d.concepto:(d.concepto||"Deuda")}${pl}</span><span class="sv">-${fmt(v)}</span></div>`;
       if(rs>0)dc+=`<div class="sr ssm"><span>Saldo pendiente</span><span>${fmt(rs)}</span></div>`;
