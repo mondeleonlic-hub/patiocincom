@@ -2524,6 +2524,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
         <button class="fbtn" data-m="coord" onclick="setTicketsModo('coord')">Coordinadores</button>
       </div>
       <div class="bg">
+        <select id="tk-lav-sem" onchange="setTkLavSem(this.value)" style="padding:6px 10px;border-radius:8px;border:1px solid #ddd;font-size:12px;font-family:inherit;background:#fff"></select>
         <select id="tk-coord-sem" onchange="setTkCoordSem(this.value)" style="display:none;padding:6px 10px;border-radius:8px;border:1px solid #ddd;font-size:12px;font-family:inherit;background:#fff"></select>
         <button class="fbtn on" id="fs-all" onclick="setFS('all')">Todos</button>
         <button class="fbtn ref" id="fs-ref" onclick="setFS('PC Refugio')">PC Refugio</button>
@@ -5998,7 +5999,7 @@ function bsobreTermica(row, sem){
   const com=num(row.comision),food=num(row.food),merch=num(row.merch),bono=num(row.bono),ahorro=Math.abs(num(row.ahorro||0));
   const entrena=num(row.extra||0);
   const foodEf=foodEfectivo(row);
-  const total=com+entrena+bono-foodEf-merch-ahorro-desc;   // igual que la tabla (calcT): el bono se suma
+  const total=(window._tkHist&&row._totH!=null)?row._totH:com+entrena+bono-foodEf-merch-ahorro-desc;   // igual que la tabla (calcT): el bono se suma; semana del historial: lo que se pagó
   const pagoLabel=d&&d.numPagos>1?` (P${d.pagoActual||1}/${d.numPagos})`:"";
   const resta=d?Math.max(0,d.total-desc*(d.pagoActual||1)):0;
   const DASH="------------------------------------";
@@ -6035,7 +6036,7 @@ function bsobreTermica(row, sem){
     }
   });
 
-  const saldoAcum = (typeof saldoAhorroDe==='function') ? saldoAhorroDe(row.nombre) : 0;
+  const saldoAcum = (!window._tkHist&&typeof saldoAhorroDe==='function') ? saldoAhorroDe(row.nombre) : 0;
 
   const W="260px";
   const FONT=TKF;
@@ -6078,14 +6079,11 @@ function printTermica(){
     colaImpresion=L.list.map(t=>({nombre:t.nombre,html:bcoordTicket(t,L.sem)}));
     colaIndex=0;mostrarCola();return;
   }
-  let act=rows.filter(r=>r.nombre&&(num(r.comision)>0||num(r.autos)>0)&&!esCoordLavador(r.nombre));
-  if(filtroS!=="all")act=act.filter(r=>r.sucursal===filtroS);
-  if(!act.length){alert("No hay sobres para imprimir.");return;}
-  const sem=document.getElementById("sem").value;
-  act=mergeRows(act); // 1 ticket por lavador
+  const _cola=tkConSemana(()=>{const sem=document.getElementById("sem").value;return tkLavActivos().map(r=>({nombre:r.nombre, html:bsobreTermica(r,sem)}));});
+  if(!_cola.length){alert("No hay sobres para imprimir.");return;}
 
   // Generar cola con todos los sobres
-  colaImpresion = act.map(r=>({nombre:r.nombre, html:bsobreTermica(r,sem)}));
+  colaImpresion = _cola;
   colaIndex = 0;
 
   // Mostrar modal de cola
@@ -6214,7 +6212,7 @@ function bsobre(row,sem){
   const entrena=num(row.extra||0);
   const bruto=com;
   const foodEf=foodEfectivo(row);
-  const total=com+entrena+bono-foodEf-merch-ahorro-desc;   // igual que la tabla (calcT): el bono se suma
+  const total=(window._tkHist&&row._totH!=null)?row._totH:com+entrena+bono-foodEf-merch-ahorro-desc;   // igual que la tabla (calcT): el bono se suma; semana del historial: lo que se pagó
   const pagoLabel=d&&d.numPagos>1?` (Pago ${d.pagoActual||1} de ${d.numPagos})`:"";
   const resta=d?Math.max(0,d.total-desc*(d.pagoActual||1)):0;
   let dc="";
@@ -6244,7 +6242,7 @@ function bsobre(row,sem){
       if(rs>0)dc+=`<div class="sr ssm"><span>Saldo pendiente</span><span>${fmt(rs)}</span></div>`;
     }
   });
-  const saldoAcum = (typeof saldoAhorroDe==='function') ? saldoAhorroDe(row.nombre) : 0;
+  const saldoAcum = (!window._tkHist&&typeof saldoAhorroDe==='function') ? saldoAhorroDe(row.nombre) : 0;
   const _sucHead=row._suc_lines
     ? row._suc_lines.map(l=>`<div class="s-suc" style="font-size:10px">${l.suc}: ${l.autos} autos · ${fmt(l.com)}</div>`).join("")
       +`<div class="s-autos">${row.autos} autos</div>`
@@ -6266,13 +6264,48 @@ let ticketsModo="lav";   // "lav" | "coord"
 let tkCoordSem="";       // "" = semana en captura; si no, índice en coordHist
 let rolData=null, rolSuc="PC Refugio", rolModo="rol", horQuien="lav", chEdit=null, chFiltro=new Set(), chEditNom=false, chUltimoCi=null;
 
-function renderS(){
-  if(ticketsModo==="coord"){renderSCoord();return;}
-  const sem=document.getElementById("sem").value,g=document.getElementById("sg");
+// ── Tickets de lavadores de semanas cerradas (desde el Historial) ──
+let tkLavSem="";   // "" = semana en captura; si no, índice en historial
+function tkHistLav(){return (ticketsModo!=="coord"&&tkLavSem!==""&&historial&&historial[+tkLavSem])||null;}
+// Deudas de esa semana tal como quedaron guardadas en el historial (lo cobrado ese día)
+function tkDeudasDeHist(h){
+  const D={};
+  (h.rows||[]).forEach(r=>{const v=num(r.deudaDesc);if(v>0&&r.nombre&&!D[r.nombre]){const nP=+r.pagoTot||1,pA=+r.pagoPago||1;
+    D[r.nombre]={concepto:r.deudaCon||"Deuda",total:v*nP,numPagos:nP,pagoActual:pA,montoPorPago:v};}});
+  return D;
+}
+// Corre fn con los datos de la semana elegida (si es del historial) y luego regresa todo como estaba
+function tkConSemana(fn){
+  const h=tkHistLav();if(!h)return fn();
+  const semEl=document.getElementById("sem"),s0={rows,deudas,sem:semEl.value};
+  rows=(h.rows||[]).map(r=>({...r}));deudas=tkDeudasDeHist(h);semEl.value=h.semana||"";window._tkHist=true;
+  try{return fn();}finally{rows=s0.rows;deudas=s0.deudas;semEl.value=s0.sem;window._tkHist=false;}
+}
+function tkLavActivos(){
   let act=rows.filter(r=>r.nombre&&(num(r.comision)>0||num(r.autos)>0)&&!esCoordLavador(r.nombre));
   if(filtroS!=="all")act=act.filter(r=>r.sucursal===filtroS);
-  if(!act.length){g.innerHTML='<p class="nd">Sin datos.</p>';return;}
   act=mergeRows(act); // 1 ticket por lavador aunque trabaje en 2 sucursales
+  if(window._tkHist)act.forEach(m=>{const t=rows.filter(r=>normN(r.nombre||"")===normN(m.nombre)&&r.total!=null&&r.total!=="");if(t.length)m._totH=t.reduce((a,r)=>a+num(r.total),0);});
+  return act;
+}
+function tkLavSemSel(){
+  const sel=document.getElementById("tk-lav-sem");if(!sel)return;
+  sel.style.display=ticketsModo==="coord"?"none":"";
+  const semAct=document.getElementById("sem").value;
+  sel.innerHTML=`<option value="">Semana en captura${semAct?" (S"+esc(semAct)+")":""}</option>`+
+    (historial||[]).map((e,i)=>`<option value="${i}">S${esc(String(e.semana||"?"))}${e.fecha?" · cerrada "+esc(e.fecha):""}</option>`).join("");
+  sel.value=tkLavSem;if(sel.value!==tkLavSem){tkLavSem="";sel.value="";}
+}
+function setTkLavSem(v){tkLavSem=v;sobreSeleccionado=null;const b=document.getElementById("btn-imprimir-sel");if(b)b.style.display="none";renderS();}
+function renderS(){
+  tkLavSemSel();
+  {const st=document.getElementById("stit"),h=tkHistLav(),sa=document.getElementById("sem").value;if(st&&ticketsModo!=="coord")st.textContent=h?"Tickets — Semana "+h.semana:(sa?"Tickets — Semana "+sa:"Tickets");}
+  if(ticketsModo==="coord"){renderSCoord();return;}
+  const g=document.getElementById("sg");
+  tkConSemana(()=>{
+  const sem=document.getElementById("sem").value;
+  const act=tkLavActivos();
+  if(!act.length){g.innerHTML='<p class="nd">Sin datos.</p>';return;}
   g.innerHTML=act.map(r=>bsobre(r,sem)).join("");
   // agregar click a cada sobre
   g.querySelectorAll(".sobre").forEach((el,i)=>{
@@ -6293,6 +6326,7 @@ function renderS(){
       }
     });
   });
+  });
 }
 
 function printSeleccionado(){
@@ -6304,10 +6338,14 @@ function printSeleccionado(){
     const L=tkCoordLista();const t=L.list.find(x=>normN(x.nombre)===normN(sobreSeleccionado));
     if(!t)return; _tkH=bcoordTicket(t,L.sem);
   } else {
-    const allMatch=rows.filter(r=>normN(r.nombre)===normN(sobreSeleccionado)&&(num(r.comision)>0||num(r.autos)>0));
-    if(!allMatch.length) return;
-    const row=mergeRows(allMatch)[0]; // ticket combinado si es dual-sucursal
-    _tkH=bsobreTermica(row,sem);
+    _tkH=tkConSemana(()=>{
+      const allMatch=rows.filter(r=>normN(r.nombre)===normN(sobreSeleccionado)&&(num(r.comision)>0||num(r.autos)>0));
+      if(!allMatch.length) return null;
+      const row=mergeRows(allMatch)[0]; // ticket combinado si es dual-sucursal
+      if(window._tkHist)row._totH=allMatch.reduce((a,r)=>a+num(r.total),0);
+      return bsobreTermica(row,document.getElementById("sem").value);
+    });
+    if(!_tkH)return;
   }
   const pa=document.getElementById("print-area");
   pa.style.cssText="display:block;position:fixed;top:0;left:0;width:58mm;background:#fff;padding:0;z-index:9999";
@@ -6324,13 +6362,10 @@ function printSeleccionado(){
 
 function printSobres(){
   if(ticketsBloqueados())return;
-  const sem=document.getElementById("sem").value;
-  let act=rows.filter(r=>r.nombre&&(num(r.comision)>0||num(r.autos)>0)&&!esCoordLavador(r.nombre));
-  if(filtroS!=="all")act=act.filter(r=>r.sucursal===filtroS);
-  if(!act.length){alert("No hay sobres para imprimir con este filtro.");return;}
-  act=mergeRows(act); // 1 ticket por lavador
+  const _html=tkConSemana(()=>{const sem=document.getElementById("sem").value;return tkLavActivos().map(r=>bsobre(r,sem));});
+  if(!_html.length){alert("No hay sobres para imprimir con este filtro.");return;}
   const pa=document.getElementById("print-area");
-  pa.innerHTML=act.map(r=>bsobre(r,sem)).join("")+
+  pa.innerHTML=_html.join("")+
     `<div style="position:fixed;bottom:16px;right:16px;z-index:999;display:flex;gap:8px" id="print-btns">
       <button onclick="window.print()" style="padding:10px 20px;background:#e0a614;color:#2E2E2E;border:none;border-radius:6px;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit">Imprimir ahora</button>
       <button onclick="document.getElementById('print-area').innerHTML=''" style="padding:10px 16px;background:#2E2E2E;color:#fff;border:none;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Cerrar</button>
@@ -6346,10 +6381,8 @@ async function guardarTicketsHTML(){
   if(ticketsModo==="coord"){
     const L=tkCoordLista(); sem=String(L.sem||""); act=L.list; _tkHtml=t=>bcoordTicket(t,sem); _tkPref="tickets-coordinadores";
   } else {
-    act=rows.filter(r=>r.nombre&&(num(r.comision)>0||num(r.autos)>0)&&!esCoordLavador(r.nombre));
-    if(filtroS!=="all")act=act.filter(r=>r.sucursal===filtroS);
-    act=mergeRows(act); // 1 ticket por lavador
-    _tkHtml=r=>bsobreTermica(r,sem);
+    const _pre=tkConSemana(()=>{const s=document.getElementById("sem").value;return {sem:s,list:tkLavActivos().map(r=>({r,h:bsobreTermica(r,s)}))};});
+    sem=_pre.sem; act=_pre.list.map(x=>x.r); _tkHtml=r=>(_pre.list.find(x=>x.r===r)||{}).h||"";
   }
   if(!act.length){flash("Sin tickets para guardar");return;}
 
@@ -14560,6 +14593,7 @@ document.addEventListener("click",e=>{const el=document.getElementById("cierre-i
 // Tickets de la semana en curso: no se imprimen ni se guardan hasta tener las 4 áreas marcadas.
 // (Los de una semana de coordinadores ya guardada, vista desde el historial, sí se pueden sacar.)
 function ticketsBloqueados(){
+  if(typeof tkHistLav==="function"&&tkHistLav())return false;
   if(typeof ticketsModo!=="undefined"&&ticketsModo==="coord"&&typeof tkCoordSem!=="undefined"&&tkCoordSem!==""&&coordHist[+tkCoordSem])return false;
   if(cierreListo())return false;
   flash("🔒 Marca primero: "+cierreFaltan().join(", "));
