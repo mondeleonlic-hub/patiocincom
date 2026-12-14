@@ -5119,8 +5119,8 @@ function svQ(k,v){
 // Pago por transferencia: no sale del efectivo de los sobres
 function trTogHtml(row,i){
   if(!row||!row.nombre||esCoordLavador(row.nombre)) return "";
-  const ico=`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M4 10h16"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/><path d="M3 20h18"/></svg>`;
-  return `<button type="button" class="tr-tog${row.transfer?" on":""}" onclick="ufTransfer(${i})" title="${row.transfer?"Pagado por transferencia — clic para quitar":"Marcar: se le paga por transferencia"}">${ico}${row.transfer?"<span>Transferencia</span>":""}</button>`;
+  const ico=`<svg width="22" height="18" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5l8-5.5 8 5.5"/><path d="M3 9.5h14"/><path d="M5 9.5v8M8.5 9.5v8M11.5 9.5v8M15 9.5v8"/><path d="M2 19.5h16"/><path d="M21 13h7"/><path d="M25 10l3 3-3 3"/></svg>`;
+  return `<button type="button" class="tr-tog${row.transfer?" on":""}" onclick="ufTransfer(${i})" title="${row.transfer?"Pagado por transferencia — clic para quitar":"Marcar: se le paga por transferencia"}">${ico}</button>`;
 }
 function ufTransfer(i){
   const k=normN(rows[i].nombre), v=!rows[i].transfer;
