@@ -801,6 +801,15 @@ details.rl-av summary{cursor:pointer;font-weight:800;margin-bottom:4px}
 .va-est-pend{background:#f3f1ec;color:#888}
 .va-est-conf{background:#eafaf1;color:#1B5E20}
 .va-est-riesgo{background:#fdecea;color:#c0392b}
+.va-de{font-size:10px;font-weight:700;color:#aaa;letter-spacing:.3px}
+.va-mas{background:none;border:none;color:#bbb;font-size:18px;line-height:1;padding:2px 6px;cursor:pointer;font-family:inherit;border-radius:8px}
+.va-mas:hover,.va-mas.on{color:#2E2E2E;background:#f3f1ec}
+.va-mas-bar{display:flex;gap:8px;padding:0 16px 12px}
+.va-mas-bar button{border:none;background:#f3f1ec;color:#555;border-radius:10px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+.va-mas-bar button:hover{background:#e9e6de;color:#2E2E2E}
+.va-bajas-t{display:block;margin:10px 0 0;border:none;background:none;color:#aaa;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;font-family:inherit;padding:4px 2px}
+.va-bajas-l{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.va-bajas-l button{border:none;background:#f3f1ec;color:#777;border-radius:10px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 .va-cal{display:grid;gap:6px}
 .va-d{background:#fff;border:0.5px solid #e0ddd4;border-radius:10px;padding:8px 2px 6px;text-align:center;display:flex;flex-direction:column;gap:2px;border-top:3px solid #e0ddd4}
 .va-in-nav{border-top-color:#e0a614}
@@ -2662,6 +2671,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
       </div>
       <div id="va-kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:18px"></div>
       <div id="va-lista"></div>
+      <div id="va-bajas"></div>
       <div class="dsec">Lavadores disponibles por día</div>
       <p class="it" id="va-nomin">Pon tu mínimo de lavadores abajo para saber cuántos te faltan.</p>
       <div class="tw" id="va-cob"></div>
@@ -14367,7 +14377,7 @@ async function chImagen(){
 // ══ PERMISOS DE FIESTAS: 2 periodos de 6 días (Navidad / Año Nuevo) ═══════════
 // Por lavador: viaja (se va a su tierra), anio (+1 año → le tocan 12 días),
 // per ("nav" | "ano" | "ambos" | ""), est ("pend" | "conf" | "riesgo"), otros (cuándo toma los otros 6 días).
-// Cobertura: cada día cuenta los lavadores que NO están de permiso y no descansan por rol.
+// Cobertura: en fiestas vienen todos (sin descanso semanal); cada día cuenta los que NO están de permiso. Los días cerrados no cuentan.
 // "En riesgo" = puede no regresar: deja de contarse desde que sale.
 const VA_EST={pend:"Pendiente",conf:"Confirmó",riesgo:"En riesgo"};
 let vaSuc="PC Refugio";
@@ -14375,12 +14385,13 @@ function vaBase(){
   return {periodos:[
     {id:"nav",nombre:"Navidad",ini:"2026-12-21",fin:"2026-12-26"},
     {id:"ano",nombre:"Año Nuevo",ini:"2026-12-28",fin:"2027-01-02"}],
-    desde:"2026-12-20",hasta:"2027-01-04",pers:{}};
+    desde:"2026-12-20",hasta:"2027-01-04",pers:{},cerrados:["2026-12-25","2027-01-01"]};
 }
 function vaData(){
   const d=rlLoad();
   if(!d.vac)d.vac=vaBase();
   if(!d.vac.pers)d.vac.pers={};
+  if(!d.vac.cerrados)d.vac.cerrados=["2026-12-25","2027-01-01"]; // no se abre: nadie trabaja ni cuenta como falta
   return d.vac;
 }
 function vaF(f){const [y,m,dd]=f.split("-").map(Number);return new Date(y,m-1,dd);}
@@ -14398,11 +14409,25 @@ function vaPersPers(p){
   if(p.per==="otra")return p.otraIni?[{ini:p.otraIni,fin:vaMas(p.otraIni,Math.max(1,+p.otraDias||6)-1)}]:[];
   return p.per==="ambos"?vaData().periodos:[vaPer(p.per)].filter(Boolean);
 }
+// Quién cuenta en cada sucursal SOLO para fiestas (no cambia el rol de Horarios):
+// p.suc = sucursal donde cuenta (si cambió), p.baja = ya no sigue.
+function vaTodos(){
+  const out=[];
+  RL_SUCS.forEach(s=>(rlLoad().sucs[s].lavs||[]).filter(l=>l.nombre).forEach(l=>out.push({l,orig:s})));
+  return out;
+}
+function vaSucDe(id,orig){const p=vaData().pers[id];return (p&&p.suc&&RL_SUCS.includes(p.suc))?p.suc:orig;}
+function vaLavs(sucN){
+  const V=vaData();
+  return vaTodos().filter(x=>!(V.pers[x.l.id]||{}).baja&&vaSucDe(x.l.id,x.orig)===sucN).map(x=>x.l);
+}
+function vaBajas(){return vaTodos().filter(x=>(vaData().pers[x.l.id]||{}).baja).map(x=>x.l);}
 // Lavadores disponibles en un día cualquiera
 function vaDia(sucN,f){
-  const suc=rlLoad().sucs[sucN], lavs=(suc.lavs||[]).filter(l=>l.nombre), dowRol=(vaF(f).getDay()+6)%7;
+  const suc=rlLoad().sucs[sucN], lavs=vaLavs(sucN);
+  if(vaData().cerrados.includes(f))return {f,hay:0,riesgo:0,min:0,cerrado:true};
   let hay=0,riesgo=0;
-  lavs.forEach(l=>{if(l.descanso===dowRol)return;const x=vaFuera(l.id,f);if(!x)hay++;else if(x==="R")riesgo++;});
+  lavs.forEach(l=>{const x=vaFuera(l.id,f);if(!x)hay++;else if(x==="R")riesgo++;});
   return {f,hay,riesgo,min:vaMin(suc,f)};
 }
 function vaFuera(id,f){
@@ -14415,7 +14440,7 @@ function vaFuera(id,f){
 }
 function vaMin(suc,f){const dow=vaF(f).getDay();return dow===0||dow>=5?(+suc.minFin||0):(+suc.minSem||0);}
 function vaCobertura(sucN){
-  const suc=rlLoad().sucs[sucN], lavs=(suc.lavs||[]).filter(l=>l.nombre);
+  const suc=rlLoad().sucs[sucN];
   return vaDias().map(f=>vaDia(sucN,f));
 }
 function vaOtraHtml(l,x){
@@ -14423,7 +14448,8 @@ function vaOtraHtml(l,x){
   let info="";
   if(r){
     const dd=[];for(let f=r.ini;f<=r.fin;f=vaMas(f,1))dd.push(vaDia(vaSuc,f));
-    const quedan=Math.min(...dd.map(c=>c.hay)), falta=Math.max(0,...dd.map(c=>c.min?c.min-c.hay:0));
+    const ab=dd.filter(c=>!c.cerrado);
+    const quedan=ab.length?Math.min(...ab.map(c=>c.hay)):0, falta=Math.max(0,...ab.map(c=>c.min?c.min-c.hay:0));
     info=`<span class="va-otra-info">regresa ${vaLbl(vaMas(r.fin,1),true)} · te quedan ${quedan}${falta?` · <b style="color:#c0392b">faltan ${falta}</b>`:""}</span>`;
   }
   return `<span class="va-otra">
@@ -14433,7 +14459,7 @@ function vaOtraHtml(l,x){
 }
 function vaRango(p){return `${vaLbl(p.ini,true)} – ${vaLbl(p.fin,true)}`;}
 function renderVac(){
-  const V=vaData(), suc=rlLoad().sucs[vaSuc], lavs=(suc.lavs||[]).filter(l=>l.nombre);
+  const V=vaData(), suc=rlLoad().sucs[vaSuc], lavs=vaLavs(vaSuc);
   document.querySelectorAll("#va-sucs .fbtn").forEach(b=>b.classList.toggle("on",b.dataset.s===vaSuc));
   const cob=vaCobertura(vaSuc), sinMin=!suc.minSem&&!suc.minFin;
   // ── Resumen (mismo estilo que los KPIs de Ahorros)
@@ -14459,6 +14485,7 @@ function renderVac(){
     return `<div class="ah-card"><div class="ah-header va-row">
       <div class="va-who">
         <span class="ah-name">${esc(l.nombre)}</span>
+        ${vaOrig(l.id)!==vaSuc?`<span class="va-de">de ${vaOrig(l.id).replace("PC ","")}</span>`:""}
         <button class="ah-tag va-anio${x.anio?" on":""}" onclick="vaSet('${l.id}','anio',${!x.anio})" title="Lleva más de un año (le tocan 12 días)">+1 año</button>
         ${per==="otra"?vaOtraHtml(l,x):""}
         ${x.anio&&per&&per!=="ambos"&&per!=="otra"?`<input class="va-otros" value="${esc(x.otros||"")}" placeholder="¿Cuándo los otros 6?" onchange="vaSet('${l.id}','otros',this.value)">`:""}
@@ -14466,21 +14493,29 @@ function renderVac(){
       <div class="va-acts">
         ${ops.map(([k,t])=>`<button class="va-op${per===k?" on va-op-"+(k||"no"):""}" onclick="vaSet('${l.id}','per','${k}')">${t}</button>`).join("")}
         ${per?`<button class="va-est va-est-${est}" onclick="vaSet('${l.id}','est','${est==="pend"?"conf":est==="conf"?"riesgo":"pend"}')" title="Toca para cambiar">${VA_EST[est]}</button>`:""}
+        <button class="va-mas${vaMasId===l.id?" on":""}" onclick="vaMasTog('${l.id}')" aria-label="Más">⋯</button>
       </div>
-    </div></div>`;}).join("")
+    </div>${vaMasId===l.id?`<div class="va-mas-bar">
+      <button onclick="vaMover('${l.id}')">→ ${(RL_SUCS.find(q=>q!==vaSuc)||"").replace("PC ","")}</button>
+      <button onclick="vaBaja('${l.id}',true)">Ya no sigue</button></div>`:""}</div>`;}).join("")
     :`<p style="text-align:center;color:#ccc;padding:30px;font-size:13px">Sin lavadores en el rol de ${vaSuc.replace("PC ","")}.</p>`;
+  // ── Bajas (ya no siguen): discreto, con un toque se reactivan
+  const bj=vaBajas();
+  document.getElementById("va-bajas").innerHTML=bj.length?`<button class="va-bajas-t" onclick="vaBajasAbierto=!vaBajasAbierto;renderVac()">Bajas · ${bj.length}</button>${vaBajasAbierto?`<div class="va-bajas-l">${bj.map(l=>`<button onclick="vaBaja('${l.id}',false)">↺ ${esc(l.nombre)}</button>`).join("")}</div>`:""}`:"";
   // ── Disponibles por día
   document.getElementById("va-cob").innerHTML=`<div class="va-cal" style="grid-template-columns:repeat(${cob.length},minmax(40px,1fr));min-width:${cob.length*44}px">${cob.map(c=>{
       const falta=c.min?Math.max(0,c.min-c.hay):0, p=V.periodos.find(q=>c.f>=q.ini&&c.f<=q.fin), dow=vaF(c.f).getDay();
       const fiesta=["12-24","12-25","12-31","01-01"].includes(c.f.slice(5));
       return `<div class="va-d${p?" va-in-"+p.id:""}">
         <span class="va-dn">${VA_DS[dow]} ${vaF(c.f).getDate()}${fiesta?" ★":""}</span>
-        <b style="${falta?"color:#c0392b":""}">${c.hay}</b>
-        <i>${falta?"faltan "+falta:c.riesgo?"?"+c.riesgo:"&nbsp;"}</i>
+        <b style="${falta?"color:#c0392b":c.cerrado?"color:#ccc":""}">${c.cerrado?"—":c.hay}</b>
+        <i style="${c.cerrado?"color:#aaa":""}">${c.cerrado?"cerrado":falta?"faltan "+falta:c.riesgo?"?"+c.riesgo:"&nbsp;"}</i>
       </div>`;}).join("")}</div>`;
   // ── Fechas y mínimos
   document.getElementById("va-cfg").innerHTML=V.periodos.map((p,i)=>`<label class="va-cfg-f"><span>${p.nombre}</span>
       <input type="date" value="${p.ini}" onchange="vaSetPer(${i},'ini',this.value)"> al <input type="date" value="${p.fin}" onchange="vaSetPer(${i},'fin',this.value)"></label>`).join("")+
+    `<label class="va-cfg-f"><span>Cerrado</span>
+      ${[0,1].map(i=>`<input type="date" value="${V.cerrados[i]||""}" onchange="vaSetCerrado(${i},this.value)">`).join(" y ")}</label>`+
     `<label class="va-cfg-f"><span>Mínimo de lavadores</span>
       Lun–Jue <input type="number" min="0" value="${suc.minSem||""}" placeholder="—" onchange="vaSetMin('minSem',this.value)">
       Vie–Dom <input type="number" min="0" value="${suc.minFin||""}" placeholder="—" onchange="vaSetMin('minFin',this.value)"></label>`;
@@ -14494,7 +14529,23 @@ function vaSet(id,k,v){
   if(k==="anio"&&!v&&p.per==="ambos")p.per="";
   rlSave();renderVac();
 }
-function vaSetSuc(s){vaSuc=s;renderVac();}
+function vaSetCerrado(i,v){const V=vaData();V.cerrados[i]=v||"";V.cerrados=V.cerrados.filter(Boolean);rlSave();renderVac();}
+function vaSetSuc(s){vaSuc=s;vaMasId="";renderVac();}
+let vaMasId="", vaBajasAbierto=false;
+function vaOrig(id){const x=vaTodos().find(q=>q.l.id===id);return x?x.orig:vaSuc;}
+function vaMasTog(id){vaMasId=vaMasId===id?"":id;renderVac();}
+function vaMover(id){
+  const x=vaTodos().find(q=>q.l.id===id);if(!x)return;
+  const dest=RL_SUCS.find(q=>q!==vaSucDe(id,x.orig));
+  const p=vaP(id);p.suc=(dest===x.orig)?"":dest; // si vuelve a su sucursal original, se quita el cambio
+  vaMasId="";rlSave();renderVac();
+  flash("✓ "+(x.l.nombre||"")+" cuenta en "+dest.replace("PC ",""));
+}
+function vaBaja(id,v){
+  const p=vaP(id);p.baja=!!v;vaMasId="";
+  if(!vaBajas().length)vaBajasAbierto=false;
+  rlSave();renderVac();
+}
 function vaSetPer(i,k,v){if(!v)return;vaData().periodos[i][k]=v;
   const V=vaData();V.desde=vaMas(V.periodos.reduce((a,p)=>p.ini<a?p.ini:a,"9"),-1);V.hasta=vaMas(V.periodos.reduce((a,p)=>p.fin>a?p.fin:a,"0"),2);
   rlSave();renderVac();}
@@ -14502,7 +14553,7 @@ function vaSetMin(k,v){rlLoad().sucs[vaSuc][k]=+v||0;rlSave();renderVac();}
 function vaImgHtml(){
   const V=vaData();
   const bloques=RL_SUCS.map(s=>{
-    const lavs=(rlLoad().sucs[s].lavs||[]).filter(l=>l.nombre);
+    const lavs=vaLavs(s);
     const col=p=>lavs.filter(l=>{const x=V.pers[l.id];return x&&(x.per===p.id||x.per==="ambos");}).map(l=>esc(l.nombre)).join("<br>")||"—";
     return `<div class="ch-img-suc">${s.replace("PC ","").toUpperCase()}</div><table>
       <tr class="rl-img-dias">${V.periodos.map(p=>`<th>${p.nombre}<div class="fi-img-op">${vaLbl(p.ini,true)} al ${vaLbl(p.fin,true)} · regresan ${vaLbl(vaMas(p.fin,1),true)}</div></th>`).join("")}</tr>
