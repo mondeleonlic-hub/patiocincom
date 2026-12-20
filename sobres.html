@@ -677,6 +677,12 @@ input[type=checkbox]{accent-color:var(--gold);width:15px;height:15px;}
 .rl-as[data-v="A"]{background:#e6f6ec;color:#2f855a;border-color:#b7e2c6}
 .rl-as[data-v="R"]{background:#fff6dc;color:#8a6500;border-color:#f3dfa0}
 .rl-as[data-v="FJ"]{background:#efe7fb;color:#6b46c1;border-color:#d6c5f3}
+.rl-as[data-v="P"],.rl-as[data-v=""][data-plan="P"]{background:#eef3f8;color:#7a8ea6;border-color:#dbe5ef}
+.rl-dh small{display:block;font-size:9px;font-weight:600;color:#aaa;letter-spacing:0;margin-top:1px}
+.rl-semnav{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:13px}
+.rl-semnav button{border:none;background:none;cursor:pointer;font-size:16px;padding:2px 8px;color:#888;font-family:inherit}
+.rl-semnav button:hover{color:#2E2E2E}
+.rl-semnav .rl-semhoy{font-size:11px;font-weight:700;text-decoration:underline}
 .rl-as[data-v="F"]{background:#fde8e8;color:#c53030;border-color:#f5bcbc}
 .rl-as[data-v="D"]{background:#2E2E2E;color:#fff;border-color:#2E2E2E}
 .rl-as[data-v="X"]{background:#1c3a61;color:#fff;border-color:#1c3a61}
@@ -2642,7 +2648,7 @@ input[type=checkbox],input[type=radio]{-webkit-appearance:auto;appearance:auto}
     </div>
     <div class="rl-tools" id="rl-tools-asis" style="display:none">
       <button class="ph-btn ph-dark" onclick="rlMarcarHoy()">✓ Marcar hoy según el rol</button>
-      <span class="rl-help">Toca cada día para marcar: ✓ asistió · Ret. · Just. · Falta · Desc. · Cubrió (trabajó en su descanso = +1 hit). La semana es la del recuadro de arriba.</span>
+      <span class="rl-help">Toca cada día para marcar: ✓ asistió · Ret. · Just. · Fuera · Falta · Desc. · Cubrió (+1 hit). Con ‹ › cambias de semana para planear.</span>
     </div>
     <p class="rl-help" id="rl-help-rol" style="margin:0 0 10px">Toca el día en que descansa cada lavador. El conteo y la lista de quién descansa se arman solos.</p>
     <div id="rl-avisos"></div>
@@ -6272,7 +6278,7 @@ function bsobre(row,sem){
 let sobreSeleccionado = null; // nombre del lavador seleccionado
 let ticketsModo="lav";   // "lav" | "coord"
 let tkCoordSem="";       // "" = semana en captura; si no, índice en coordHist
-let rolData=null, rolSuc="PC Refugio", rolModo="rol", horQuien="lav", chEdit=null, chFiltro=new Set(), chEditNom=false, chUltimoCi=null;
+let rolData=null, rolSuc="PC Refugio", rolModo="rol", rolSemVer="", horQuien="lav", chEdit=null, chFiltro=new Set(), chEditNom=false, chUltimoCi=null;
 
 // ── Tickets de lavadores de semanas cerradas (desde el Historial) ──
 let tkLavSem="";   // "" = semana en captura; si no, índice en historial
@@ -13864,6 +13870,7 @@ const RL_AS=[
   {v:"A", s:"✓",       l:"Asistió"},
   {v:"R", s:"Ret.",    l:"Retardo"},
   {v:"FJ",s:"Just.",   l:"Falta justificada"},
+  {v:"P", s:"Fuera",   l:"Fuera / permiso (no cuenta ese día)"},
   {v:"F", s:"Falta",   l:"Falta"},
   {v:"D", s:"Desc.",   l:"Descansó"},
   {v:"X", s:"Cubrió",  l:"Trabajó en su descanso (+1 hit)"}
@@ -13895,7 +13902,23 @@ function rlLoad(){
 }
 function rlSave(){sv("pc4_rol",rolData);}
 function rlSuc(){return rlLoad().sucs[rolSuc];}
-function rlSem(){return (document.getElementById("sem")?.value||"").trim()||"sin-semana";}
+function rlSemActual(){return (document.getElementById("sem")?.value||"").trim()||"sin-semana";}
+function rlSem(){return rolSemVer||rlSemActual();}
+// Semana Dom–Sáb (la de la nómina) ± n semanas
+function rlSemMas(sem,n){
+  const dom=fdDomingoDeSemana(sem);if(!dom)return sem;
+  const lun=new Date(dom);lun.setDate(lun.getDate()+1+7*n);
+  const t=new Date(Date.UTC(lun.getFullYear(),lun.getMonth(),lun.getDate()));
+  const dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);
+  const y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));
+  return Math.ceil(((t-y0)/864e5+1)/7)+"/"+t.getUTCFullYear();
+}
+function rlVerSem(n){const a=rlSemActual();if(a==="sin-semana")return;const v=n===0?"":rlSemMas(rlSem(),n);rolSemVer=(v===a?"":v);renderRol();}
+// Fecha (AAAA-MM-DD) de cada columna: d 0=Lun … 5=Sáb, 6=Dom (el domingo con que arranca la semana de nómina)
+function rlFecha(d){const dom=fdDomingoDeSemana(rlSem());if(!dom)return null;const f=new Date(dom);f.setDate(f.getDate()+(d===6?0:d+1));return vaISO(f);}
+// ¿Tiene permiso en Fiestas ese día?
+function rlFueraFiestas(lav,d){try{const f=rlFecha(d);return !!(f&&typeof vaFuera==="function"&&vaFuera(lav.id,f)==="P");}catch(e){return false;}}
+const RL_ORDEN_ASIS=[6,0,1,2,3,4,5]; // en asistencia: Dom → Sáb, como la semana de nómina
 function rlAsis(lav,crear){
   const d=rlLoad(), s=rlSem();
   if(!d.asis[s]){if(!crear)return null;d.asis[s]={};}
@@ -13909,7 +13932,8 @@ function rlMin(suc,d){return d>=4?(+suc.minFin||0):(+suc.minSem||0);}
 function rlTrabaja(lav,d,usarAsis){
   if(usarAsis){const a=rlAsis(lav,false);const v=a?a[d]:"";
     if(v==="A"||v==="R"||v==="X")return true;
-    if(v==="F"||v==="FJ"||v==="D")return false;}
+    if(v==="F"||v==="FJ"||v==="D"||v==="P")return false;
+    if(!v&&rlFueraFiestas(lav,d))return false;}
   return lav.descanso!==d;
 }
 
@@ -13920,18 +13944,20 @@ function renderRol(){
   document.querySelectorAll("#rl-modos .fbtn").forEach(b=>b.classList.toggle("on",b.dataset.m===rolModo));
   const sem=rlSem();
   const lblSem=document.getElementById("rl-sem-lbl");
-  if(lblSem)lblSem.textContent=asis?("Semana "+(sem==="sin-semana"?"—":sem)):"";
+  if(lblSem)lblSem.innerHTML=asis?`<span class="rl-semnav"><button onclick="rlVerSem(-1)" title="Semana anterior">‹</button>Semana ${sem==="sin-semana"?"—":esc(sem)}<button onclick="rlVerSem(1)" title="Semana siguiente">›</button>${rolSemVer?`<button class="rl-semhoy" onclick="rlVerSem(0)">actual</button>`:""}</span>`:"";
+  const btnHoy=document.querySelector('#rl-tools-asis [onclick="rlMarcarHoy()"]');if(btnHoy)btnHoy.style.display=rolSemVer?"none":"";
   document.getElementById("rl-tools-rol").style.display=asis?"none":"flex";
   document.getElementById("rl-tools-asis").style.display=asis?"flex":"none";
   document.getElementById("rl-help-rol").style.display=asis?"none":"";
   document.getElementById("rl-min-sem").value=suc.minSem||"";
   document.getElementById("rl-min-fin").value=suc.minFin||"";
 
-  const hoy=rlHoy();
+  const hoy=rolSemVer?-1:rlHoy();
   const lavs=suc.lavs;
+  const ORD=asis?RL_ORDEN_ASIS:[0,1,2,3,4,5,6];
   const grupos=[["8","8:00 am"],["corto","Horario corto · tope comisión 35%"]];
   let h=`<table class="rl-tab"><thead><tr><th class="rl-nh">Lavador</th>${asis?"":`<th class="rl-th-t">Turno</th>`}
-    ${RL_DIAS.map((d,i)=>`<th class="rl-dh${asis&&i===hoy?" rl-hoy":""}">${d}</th>`).join("")}
+    ${ORD.map(i=>{const f=asis?rlFecha(i):null;return `<th class="rl-dh${asis&&i===hoy?" rl-hoy":""}">${RL_DIAS[i]}${f?`<small>${vaF(f).getDate()} ${VA_MS[vaF(f).getMonth()]}</small>`:""}</th>`;}).join("")}
     ${asis?`<th class="rl-sh" title="Días trabajados">Trab.</th><th class="rl-sh">Ret.</th><th class="rl-sh">Faltas</th>`:""}<th></th></tr></thead><tbody>`;
   grupos.forEach(([t,lbl])=>{
     const g=lavs.map((l,i)=>({l,i})).filter(x=>(x.l.turno||"8")===t);
@@ -13943,7 +13969,7 @@ function renderRol(){
   h+=`</tbody><tfoot>`;
   // Conteo por día
   const cuenta=RL_DIAS.map((_,d)=>lavs.filter(l=>rlTrabaja(l,d,asis)).length);
-  h+=`<tr class="rl-cnt"><td>${asis?"Trabajaron":"En turno"}</td>${asis?"":"<td></td>"}${cuenta.map((n,d)=>{
+  h+=`<tr class="rl-cnt"><td>${asis?"Disponibles":"En turno"}</td>${asis?"":"<td></td>"}${ORD.map(d=>[cuenta[d],d]).map(([n,d])=>{
     const m=rlMin(suc,d), bajo=m&&n<m;
     return `<td class="${bajo?"rl-bajo":""}" title="${bajo?"Debajo del mínimo ("+m+")":""}">${n}${bajo?`<small>mín ${m}</small>`:""}</td>`;}).join("")}${asis?"<td></td><td></td><td></td>":""}<td></td></tr>`;
   if(!asis){
@@ -13971,10 +13997,10 @@ function rlFilaAsis(l,i,hoy){
   const a=rlAsis(l,false)||["","","","","","",""];
   let tr=0,ret=0,fal=0,fj=0,hit=0;
   a.forEach(v=>{if(v==="A"||v==="R"||v==="X")tr++;if(v==="R")ret++;if(v==="F")fal++;if(v==="FJ")fj++;if(v==="X")hit++;});
-  const cells=RL_DIAS.map((_,d)=>{
-    const v=a[d]||"", desc=l.descanso===d;
-    const ph=desc?"Desc.":"·";
-    return `<td class="rl-c${d===hoy?" rl-hoy":""}"><select class="rl-as" data-v="${v}" data-plan="${desc?"D":"T"}" onchange="rlSetAs(${i},${d},this)" title="${RL_DIAS_L[d]}${desc?" · le toca descanso":""}">
+  const cells=RL_ORDEN_ASIS.map(d=>{
+    const v=a[d]||"", desc=l.descanso===d, fies=!desc&&rlFueraFiestas(l,d);
+    const ph=desc?"Desc.":(fies?"Fuera":"·");
+    return `<td class="rl-c${d===hoy?" rl-hoy":""}"><select class="rl-as" data-v="${v}" data-plan="${desc?"D":(fies?"P":"T")}" onchange="rlSetAs(${i},${d},this)" title="${RL_DIAS_L[d]}${desc?" · le toca descanso":(fies?" · tiene permiso en Fiestas":"")}">
       ${RL_AS.map(o=>`<option value="${o.v}" ${o.v===v?"selected":""}>${o.v===""?ph:o.s}</option>`).join("")}</select></td>`;
   }).join("");
   return `<tr class="rl-row"><td class="rl-name"><b>${esc(l.nombre)}</b>${hit?`<div class="rl-hit">+${hit} hit sin descanso</div>`:""}</td>
@@ -13991,7 +14017,7 @@ function rlAvisos(cuenta,asis){
     suc.lavs.forEach(l=>{const k=normN(l.nombre||"");if(!k)return;if(vistos[k])dup.push(l.nombre);vistos[k]=1;});
     if(dup.length)av.push(`<b>Repetido en el rol:</b> ${dup.map(esc).join(", ")}`);
   }
-  cuenta.forEach((n,d)=>{const m=rlMin(suc,d);if(m&&n<m)av.push(`<b>${RL_DIAS_L[d]}:</b> ${n} ${asis?"trabajaron":"en turno"}, el mínimo es ${m}`);});
+  cuenta.forEach((n,d)=>{const m=rlMin(suc,d);if(m&&n<m)av.push(`<b>${RL_DIAS_L[d]}:</b> ${n} ${asis?"disponibles":"en turno"}, el mínimo es ${m}`);});
   const box=document.getElementById("rl-avisos");
   box.innerHTML=av.length?`<div class="rl-av">${av.join("<br>")}</div>`:"";
 }
