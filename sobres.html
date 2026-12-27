@@ -13898,9 +13898,23 @@ function rlLoad(){
   rolData=(v&&v.sucs)?v:rlSeed(); // la semilla no se guarda hasta el primer cambio
   RL_SUCS.forEach(s=>{if(!rolData.sucs[s])rolData.sucs[s]={minSem:0,minFin:0,lavs:[]};});
   if(!rolData.asis)rolData.asis={};
+  rlRegistrarIds();
   return rolData;
 }
-function rlSave(){sv("pc4_rol",rolData);}
+function rlSave(){rlRegistrarIds();sv("pc4_rol",rolData);}
+// Registro nombre → id: si alguien sale del rol y luego se vuelve a agregar con el mismo nombre,
+// recupera su id y con él sus permisos de Fiestas y su asistencia (antes se creaba uno nuevo y se perdían).
+function rlRegistrarIds(){
+  const d=rolData;if(!d)return;if(!d.ids)d.ids={};
+  Object.values(d.sucs||{}).forEach(x=>(x.lavs||[]).forEach(l=>{const k=normN(l.nombre||"");if(k&&l.id)d.ids[k]=l.id;}));
+}
+function rlNuevo(nombre,descanso,turno){
+  const l=rlL(nombre,descanso,turno), d=rlLoad();
+  const prev=d.ids&&d.ids[normN(nombre||"")];
+  const enUso=prev&&Object.values(d.sucs).some(x=>(x.lavs||[]).some(o=>o.id===prev));
+  if(prev&&!enUso)l.id=prev;
+  return l;
+}
 function rlSuc(){return rlLoad().sucs[rolSuc];}
 function rlSemActual(){return (document.getElementById("sem")?.value||"").trim()||"sin-semana";}
 function rlSem(){return rolSemVer||rlSemActual();}
@@ -14029,7 +14043,7 @@ function rlSetDescanso(i,d){const l=rlSuc().lavs[i];l.descanso=l.descanso===d?-1
 function rlSetMin(k,v){rlSuc()[k]=+v||0;rlSave();renderRol();}
 function rlAdd(){
   const n=prompt("Nombre del lavador:");if(!n||!n.trim())return;
-  rlSuc().lavs.push(rlL(n.trim(),-1,"8"));rlSave();renderRol();
+  rlSuc().lavs.push(rlNuevo(n.trim(),-1,"8"));rlSave();renderRol();
   flash("✓ "+n.trim()+" agregado — toca el día que descansa");
 }
 function rlDel(i){
@@ -14043,7 +14057,7 @@ function rlTraerNomina(){
   const nuevos=[...new Set((rows||[]).filter(r=>r.nombre&&r.sucursal===rolSuc).map(r=>r.nombre.trim()))].filter(n=>!ya.has(normN(n)));
   if(!nuevos.length){flash("Todos los de nómina de "+rolSuc.replace("PC ","")+" ya están en el rol");return;}
   if(!confirm("Agregar al rol de "+rolSuc.replace("PC ","")+":\n\n"+nuevos.join(", ")+"\n\n(Quedan sin día de descanso; tócalo en la tabla)"))return;
-  nuevos.forEach(n=>suc.lavs.push(rlL(n,-1,"8")));
+  nuevos.forEach(n=>suc.lavs.push(rlNuevo(n,-1,"8")));
   rlSave();renderRol();
 }
 function rlSetAs(i,d,sel){
