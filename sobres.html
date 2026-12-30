@@ -4193,7 +4193,8 @@ function pcFoodMerchUnaVez(lista){
 function dMpp(d){return (d&&(d.montoPorPago||d.total/d.numPagos))||0;}
 function getDesc1(d){if(!d||!d.total)return 0;if(d.pagoActual===0)return 0;if(d.pagoActual>d.numPagos)return 0;return dMpp(d);}
 function dBase(k){return String(k).split("##")[0];}
-function dKeys(n){return Object.keys(deudas||{}).filter(k=>k===n||k.indexOf(n+"##")===0);}
+// Deudas de una persona: sin importar mayúsculas, acentos o espacios ("ALEXIS" = "Alexis")
+function dKeys(n){const t=normN(String(n||"")).trim();return Object.keys(deudas||{}).filter(k=>k===n||(t&&!k.startsWith("coord:")&&normN(k.split("##")[0]).trim()===t));}
 function dActivas(n){return dKeys(n).map(k=>[k,deudas[k]]).filter(([,d])=>d&&d.total>0);}
 function getDesc(n){if(String(n).indexOf("##")>=0)return getDesc1(deudas[n]);return dKeys(n).reduce((s,k)=>s+getDesc1(deudas[k]),0);}
 // Food que sí se descuenta del pago:
